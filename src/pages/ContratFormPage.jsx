@@ -440,13 +440,15 @@ function BaremeCessionsTab({ contratId, isNew, statut }) {
             </div>
             <div>
               <label className="mb-1 block text-[11px] font-medium uppercase tracking-wide text-ink-500">Unité</label>
-              <input list="unites-bareme-contrat" value={nouveau.unite}
-                onChange={e => setNouveau(n => ({ ...n, unite: e.target.value.toUpperCase() }))}
+              <SearchSelect value={nouveau.unite}
+                onChange={e => setNouveau(n => ({ ...n, unite: e.target.value }))}
                 placeholder="Unité X3"
-                className="h-9 w-full rounded-md border border-line-200 bg-white px-2.5 text-[13px] uppercase text-ink-900 placeholder:text-ink-400 focus:border-green-500 focus:outline-none focus:ring-2 focus:ring-green-100" />
-              <datalist id="unites-bareme-contrat">
-                {["T","KG","L","M3","M2","ML","M","SAC","U","PC","BARRE","H","JOUR","MOIS"].map(u => <option key={u} value={u} />)}
-              </datalist>
+                className="h-9 w-full rounded-md border border-line-200 bg-white px-2.5 text-[13px] text-ink-900 focus:border-green-500 focus:outline-none focus:ring-2 focus:ring-green-100">
+                <option value="">— Unité —</option>
+                {["T","KG","L","M3","M2","ML","M","SAC","U","PC","BARRE","H","JOUR","MOIS"].map(u => (
+                  <option key={u} value={u}>{u}</option>
+                ))}
+              </SearchSelect>
             </div>
             <div>
               <label className="mb-1 block text-[11px] font-medium uppercase tracking-wide text-ink-500">Prix chantier = Prix appliqué (FCFA)</label>
