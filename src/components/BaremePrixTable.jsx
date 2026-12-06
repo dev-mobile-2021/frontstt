@@ -22,7 +22,6 @@ export default function BaremePrixTable({
   selected = [], onSelectChange,
 }) {
   const [search, setSearch] = useState("");
-  const [onlyEcarts, setOnlyEcarts] = useState(false);
   const [editing, setEditing] = useState(null);
   const [value, setValue] = useState("");
   const [dateEffet, setDateEffet] = useState("");
@@ -30,7 +29,6 @@ export default function BaremePrixTable({
   const isEcart = (r) => r.source === level || r.prix_propose != null;
 
   const visibles = rows.filter((r) => {
-    if (onlyEcarts && !isEcart(r)) return false;
     if (!search.trim()) return true;
     const q = search.trim().toLowerCase();
     return r.designation?.toLowerCase().includes(q) || r.code?.toLowerCase().includes(q);
@@ -81,10 +79,6 @@ export default function BaremePrixTable({
           <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Rechercher un article (code ou désignation)…"
             className="w-full pl-8 pr-3 py-2 border border-line-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-green-600/30 focus:border-green-600" />
         </div>
-        <label className="inline-flex items-center gap-2 text-sm text-ink-500 cursor-pointer">
-          <input type="checkbox" checked={onlyEcarts} onChange={(e) => setOnlyEcarts(e.target.checked)} />
-          Écarts seulement
-        </label>
         <span className="text-xs text-ink-400">
           {rows.length} article{rows.length > 1 ? "s" : ""} · {ecarts} écart{ecarts > 1 ? "s" : ""}
           {attente > 0 && <span className="text-amber-600 font-medium"> · {attente} en attente de validation</span>}
