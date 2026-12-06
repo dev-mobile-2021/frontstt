@@ -374,7 +374,7 @@ export default function ImportDqeModal({ contratId, onImported, onClose }) {
         {/* Header */}
         <div className="flex items-center justify-between px-6 py-4 border-b border-line-100">
           <h2 className="text-base font-bold text-ink-900 flex items-center gap-2">
-            <FileSpreadsheet size={17} className="text-[green-600]" />
+            <FileSpreadsheet size={17} className="text-green-600" />
             Importer un DQE
           </h2>
           <button onClick={onClose} className="p-1.5 rounded-lg hover:bg-line-100 text-ink-400"><X size={18} /></button>
@@ -392,7 +392,7 @@ export default function ImportDqeModal({ contratId, onImported, onClose }) {
             <button
               onClick={() => inputRef.current?.click()}
               disabled={etat === "parsing" || etat === "importing"}
-              className="inline-flex items-center gap-2 bg-[green-600] text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-[green-700] disabled:opacity-60"
+              className="inline-flex items-center gap-2 bg-green-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-green-700 disabled:opacity-60"
             >
               {etat === "parsing" ? <Loader2 size={14} className="animate-spin" /> : <Upload size={14} />}
               {fichier ? "Choisir un autre fichier" : "Choisir un fichier (CSV, Excel)"}
@@ -428,9 +428,9 @@ export default function ImportDqeModal({ contratId, onImported, onClose }) {
               <div className="bg-surface-50 rounded-xl border border-line-200 p-4 space-y-2">
                 <p className="text-xs font-semibold text-ink-700 uppercase tracking-wide">Aperçu</p>
                 <div className="flex gap-6 text-sm">
-                  <div><span className="font-bold text-[green-600]">{parsed.stats.rubriques}</span> <span className="text-ink-500">rubrique{parsed.stats.rubriques > 1 ? "s" : ""}</span></div>
-                  <div><span className="font-bold text-[green-600]">{parsed.stats.postes}</span> <span className="text-ink-500">poste{parsed.stats.postes > 1 ? "s" : ""}</span></div>
-                  <div><span className="font-bold text-[green-600]">{parsed.stats.lignes}</span> <span className="text-ink-500">ligne{parsed.stats.lignes > 1 ? "s" : ""}</span></div>
+                  <div><span className="font-bold text-green-600">{parsed.stats.rubriques}</span> <span className="text-ink-500">rubrique{parsed.stats.rubriques > 1 ? "s" : ""}</span></div>
+                  <div><span className="font-bold text-green-600">{parsed.stats.postes}</span> <span className="text-ink-500">poste{parsed.stats.postes > 1 ? "s" : ""}</span></div>
+                  <div><span className="font-bold text-green-600">{parsed.stats.lignes}</span> <span className="text-ink-500">ligne{parsed.stats.lignes > 1 ? "s" : ""}</span></div>
                 </div>
                 {parsed.stats.orphelines > 0 && (
                   <p className="text-xs text-amber-600">{parsed.stats.orphelines} ligne(s) sans poste parent ignorée(s).</p>
@@ -445,11 +445,11 @@ export default function ImportDqeModal({ contratId, onImported, onClose }) {
               {/* Option remplacer / ajouter */}
               <div className="flex gap-4 text-sm">
                 <label className="flex items-center gap-2 cursor-pointer">
-                  <input type="radio" checked={remplacer} onChange={() => setRemplacer(true)} className="accent-[green-600]" />
+                  <input type="radio" checked={remplacer} onChange={() => setRemplacer(true)} className="accent-green-600" />
                   <span>Remplacer le DQE existant</span>
                 </label>
                 <label className="flex items-center gap-2 cursor-pointer">
-                  <input type="radio" checked={!remplacer} onChange={() => setRemplacer(false)} className="accent-[green-600]" />
+                  <input type="radio" checked={!remplacer} onChange={() => setRemplacer(false)} className="accent-green-600" />
                   <span>Ajouter au DQE existant</span>
                 </label>
               </div>
@@ -466,7 +466,7 @@ export default function ImportDqeModal({ contratId, onImported, onClose }) {
             <button
               onClick={importer}
               disabled={!parsed || etat === "importing"}
-              className="inline-flex items-center gap-2 bg-[green-600] text-white px-5 py-2 rounded-lg text-sm font-medium hover:bg-[green-700] disabled:opacity-50"
+              className="inline-flex items-center gap-2 bg-green-600 text-white px-5 py-2 rounded-lg text-sm font-medium hover:bg-green-700 disabled:opacity-50"
             >
               {etat === "importing" && <Loader2 size={14} className="animate-spin" />}
               Importer {parsed ? `(${parsed.stats.lignes} ligne${parsed.stats.lignes > 1 ? "s" : ""})` : ""}

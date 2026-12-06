@@ -25,7 +25,7 @@ export default function ImportFileButton({ label = "Parcourir…", onImport, nAj
       <button
         onClick={handleImport}
         disabled={loading}
-        className="flex items-center gap-1.5 text-xs border border-[green-600] text-[green-600] px-3 py-1.5 rounded-lg hover:bg-[green-50] disabled:opacity-60 transition-colors"
+        className="flex items-center gap-1.5 text-xs border border-green-600 text-green-600 px-3 py-1.5 rounded-lg hover:bg-green-50 disabled:opacity-60 transition-colors"
       >
         {loading ? <Loader2 size={12} className="animate-spin" /> : <Upload size={12} />}
         {loading ? "Import en cours…" : label}

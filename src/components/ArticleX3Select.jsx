@@ -37,7 +37,7 @@ export default function ArticleX3Select({ value, onSelect, classe = "", placehol
         onChange={(e) => { setSearch(e.target.value); setOpen(true); }}
         onFocus={() => setOpen(true)}
         placeholder={placeholder}
-        className="w-full pl-9 pr-3 py-2 border border-line-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[green-600]/30 focus:border-[green-600]"
+        className="w-full pl-9 pr-3 py-2 border border-line-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-green-600/30 focus:border-green-600"
       />
       {open && debounced.length >= 2 && (
         <div className="absolute z-10 mt-1 w-full bg-white border border-line-200 rounded-lg shadow-lg max-h-56 overflow-y-auto">

@@ -66,7 +66,7 @@ export default function ParametresPage() {
             <button
               onClick={handleSaveAll}
               disabled={updateMut.isPending}
-              className="flex items-center gap-1.5 bg-[green-600] hover:bg-[green-700] text-white px-4 py-2 rounded-lg text-sm font-medium disabled:opacity-50"
+              className="flex items-center gap-1.5 bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg text-sm font-medium disabled:opacity-50"
             >
               {updateMut.isPending ? <Loader2 size={14} className="animate-spin" /> : <Save size={14} />}
               Enregistrer tout
@@ -92,20 +92,20 @@ export default function ParametresPage() {
                           type="checkbox"
                           checked={edited[p.cle] === "1" || edited[p.cle] === true || edited[p.cle] === "true"}
                           onChange={e => setEdited(prev => ({ ...prev, [p.cle]: e.target.checked ? "1" : "0" }))}
-                          className="w-4 h-4 accent-[green-600]"
+                          className="w-4 h-4 accent-green-600"
                         />
                       ) : (
                         <input
                           type={p.type === "decimal" || p.type === "integer" ? "number" : "text"}
                           value={edited[p.cle] ?? ""}
                           onChange={e => setEdited(prev => ({ ...prev, [p.cle]: e.target.value }))}
-                          className="w-40 border border-line-200 rounded-lg px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-[green-600]/30 focus:border-[green-600]"
+                          className="w-40 border border-line-200 rounded-lg px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-green-600/30 focus:border-green-600"
                         />
                       )}
                       <button
                         onClick={() => handleSave(p)}
                         disabled={updateMut.isPending}
-                        className="flex items-center gap-1 border border-[green-600] text-[green-600] px-2.5 py-1.5 rounded-lg text-xs hover:bg-[green-50] disabled:opacity-50"
+                        className="flex items-center gap-1 border border-green-600 text-green-600 px-2.5 py-1.5 rounded-lg text-xs hover:bg-green-50 disabled:opacity-50"
                       >
                         <Save size={12} /> Sauvegarder
                       </button>

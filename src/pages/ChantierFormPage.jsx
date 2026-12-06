@@ -37,7 +37,7 @@ const fmtDate = d => d ? new Date(d).toLocaleDateString("fr-FR") : "—";
 function RoleCard({ badge, role, level, nom, color }) {
   const colors = {
     amber: { wrap: "bg-amber-50 border-amber-200", badge: "bg-amber-100 text-amber-800 border-amber-300" },
-    green: { wrap: "bg-[green-50] border-[#b5ddc8]", badge: "bg-[#d4edd9] text-[green-700] border-[#b5ddc8]" },
+    green: { wrap: "bg-green-50 border-[#b5ddc8]", badge: "bg-[#d4edd9] text-green-700 border-[#b5ddc8]" },
   };
   const c = colors[color] ?? colors.amber;
   if (!nom) return null;
@@ -66,7 +66,7 @@ function BudgetFamille({ icon: Icon, label, depense, budget, color }) {
           <span className="text-xs font-semibold text-ink-500">{pct}%</span>
         </div>
         <div className="h-1.5 bg-line-100 rounded-full overflow-hidden">
-          <div className="h-full bg-[green-600] rounded-full" style={{ width: `${Math.min(100, pct)}%` }} />
+          <div className="h-full bg-green-600 rounded-full" style={{ width: `${Math.min(100, pct)}%` }} />
         </div>
         <div className="flex justify-between text-xs text-ink-400 mt-1 gap-2">
           <span className="truncate">{fmt(depense)} engagé</span>
@@ -107,7 +107,7 @@ function TabContrats({ chantierId }) {
     <div className="space-y-4">
       <div className="flex items-center gap-3">
         <SearchSelect value={statut} onChange={e => setStatut(e.target.value)}
-          className="border border-line-200 rounded-lg px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-[green-600]/30 focus:border-[green-600]">
+          className="border border-line-200 rounded-lg px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-green-600/30 focus:border-green-600">
           {STATUT_OPTIONS.map(o => <option key={o.value} value={o.value}>{o.label}</option>)}
         </SearchSelect>
         <span className="text-xs text-ink-400">{contrats.length} contrat(s)</span>
@@ -146,7 +146,7 @@ function TabContrats({ chantierId }) {
                         </button>
                       )}
                     </td>
-                    <td className="px-3 py-3 font-mono text-xs text-[green-600] font-semibold whitespace-nowrap">{c.code}</td>
+                    <td className="px-3 py-3 font-mono text-xs text-green-600 font-semibold whitespace-nowrap">{c.code}</td>
                     <td className="px-3 py-3 text-sm text-ink-900">{c.soustraitant?.raison_sociale ?? "—"}</td>
                     <td className="px-3 py-3"><span className="block max-w-[200px] truncate text-sm text-ink-500">{c.objet ?? "—"}</span></td>
                     <td className="px-3 py-3 text-right">
@@ -154,7 +154,7 @@ function TabContrats({ chantierId }) {
                     </td>
                     <td className="px-3 py-3"><StatusBadge statut={c.statut} /></td>
                     <td className="px-3 py-3">
-                      <button onClick={() => navigate(`/contrats/${c.id}`)} className="text-ink-400 hover:text-[green-600]" title="Ouvrir">
+                      <button onClick={() => navigate(`/contrats/${c.id}`)} className="text-ink-400 hover:text-green-600" title="Ouvrir">
                         <ExternalLink size={14} />
                       </button>
                     </td>
@@ -169,7 +169,7 @@ function TabContrats({ chantierId }) {
                       <td className="px-3 py-2 text-xs text-ink-500 italic" colSpan={2}>{a.objet}</td>
                       <td className="px-3 py-2 text-right">
                         <MoneyDisplay amount={a.montant} sign={a.montant >= 0 ? "+" : "-"} variant="small"
-                          className={a.montant >= 0 ? "text-[green-600]" : "text-red-600"} />
+                          className={a.montant >= 0 ? "text-green-600" : "text-red-600"} />
                       </td>
                       <td className="px-3 py-2"><StatusBadge statut={a.statut} /></td>
                       <td className="px-3 py-2" />
@@ -219,7 +219,7 @@ function TabDecomptes({ chantierId }) {
           {decomptes.map(d => (
             <tr key={d.id} onClick={() => navigate(`/decomptes/${d.id}`)}
               className="hover:bg-surface-50 cursor-pointer transition-colors">
-              <td className="px-4 py-3 font-mono text-xs text-[green-600] font-semibold">{d.code}</td>
+              <td className="px-4 py-3 font-mono text-xs text-green-600 font-semibold">{d.code}</td>
               <td className="px-4 py-3 text-sm text-ink-700">{d.contrat?.soustraitant?.raison_sociale ?? "—"}</td>
               <td className="px-4 py-3 text-sm text-ink-500">{fmtPeriode(d)}</td>
               <td className="px-4 py-3 text-right">
@@ -268,7 +268,7 @@ function TabBareme({ chantierId }) {
           <Download size={14} /> Exporter en Excel
         </button>
         <button onClick={() => setShowImport(true)}
-          className="inline-flex items-center gap-1.5 text-sm text-[green-600] font-medium border border-[green-600]/40 px-3 py-1.5 rounded-lg hover:bg-[green-50]">
+          className="inline-flex items-center gap-1.5 text-sm text-green-600 font-medium border border-green-600/40 px-3 py-1.5 rounded-lg hover:bg-green-50">
           <Upload size={14} /> Importer un fichier
         </button>
       </div>
@@ -340,7 +340,7 @@ function SectionAffectationDTCT({ chantierId, chantier, isDacc }) {
     { badge: "CT", label: "Conducteur de Travaux", user: ctUser, userList: ctUsers, accent: "amber",
       colors: { avatar: "bg-amber-100 text-amber-700", badge: "bg-amber-100 text-amber-700 border-amber-200", ring: "ring-amber-300", btn: "text-amber-600 hover:bg-amber-50 border-amber-200" } },
     { badge: "DT", label: "Directeur de Travaux",  user: dtUser, userList: dtUsers, accent: "green",
-      colors: { avatar: "bg-[green-50] text-[green-600]", badge: "bg-[green-50] text-[green-700] border-[#b5ddc8]", ring: "ring-[green-600]", btn: "text-[green-600] hover:bg-[green-50] border-[#b5ddc8]" } },
+      colors: { avatar: "bg-green-50 text-green-600", badge: "bg-green-50 text-green-700 border-[#b5ddc8]", ring: "ring-green-600", btn: "text-green-600 hover:bg-green-50 border-[#b5ddc8]" } },
   ];
 
   const roleEditing = editing ? ROLES.find(r => r.badge === editing) : null;
@@ -400,7 +400,7 @@ function SectionAffectationDTCT({ chantierId, chantier, isDacc }) {
             onChange={e => http.patch(`/chantier/${chantierId}/validateur-final`, { validateur_final: e.target.value })
               .then(() => qc.invalidateQueries({ queryKey: ["chantier", String(chantierId)] }))
             }
-            className="border border-line-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[green-600]/30 focus:border-[green-600] bg-white"
+            className="border border-line-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-green-600/30 focus:border-green-600 bg-white"
           >
             <option value="asst_dacc">Assistant DACC</option>
             <option value="DT">DT</option>
@@ -451,7 +451,7 @@ function SectionAffectationDTCT({ chantierId, chantier, isDacc }) {
               <div className="space-y-1">
                 <label className="text-xs font-semibold text-ink-500">Nouveau {roleEditing.badge}</label>
                 <select value={form.user_id} onChange={e => setForm(f => ({ ...f, user_id: e.target.value }))}
-                  className="w-full border border-line-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[green-600]/30 bg-white">
+                  className="w-full border border-line-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-green-600/30 bg-white">
                   <option value="">— Sélectionner un utilisateur —</option>
                   {roleEditing.userList.map(u => (
                     <option key={u.id} value={u.id}>{u.prenom} {u.nom}</option>
@@ -463,7 +463,7 @@ function SectionAffectationDTCT({ chantierId, chantier, isDacc }) {
                 <label className="text-xs font-semibold text-ink-500">Motif <span className="font-normal text-ink-400">(optionnel)</span></label>
                 <input type="text" value={form.note} onChange={e => setForm(f => ({ ...f, note: e.target.value }))}
                   placeholder="Ex : remplacement, mutation, fin de mission…"
-                  className="w-full border border-line-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[green-600]/30" />
+                  className="w-full border border-line-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-green-600/30" />
               </div>
             </div>
 
@@ -474,7 +474,7 @@ function SectionAffectationDTCT({ chantierId, chantier, isDacc }) {
               </button>
               <button onClick={() => affecterMut.mutate({ role: editing, user_id: parseInt(form.user_id), note: form.note || null })}
                 disabled={!form.user_id || affecterMut.isPending}
-                className="inline-flex items-center gap-2 px-4 py-2 bg-[green-600] text-white text-sm font-medium rounded-xl hover:bg-[green-700] disabled:opacity-50 transition-colors">
+                className="inline-flex items-center gap-2 px-4 py-2 bg-green-600 text-white text-sm font-medium rounded-xl hover:bg-green-700 disabled:opacity-50 transition-colors">
                 {affecterMut.isPending ? <Loader2 size={13} className="animate-spin" /> : <UserCheck size={13} />}
                 Confirmer l'affectation
               </button>
@@ -495,7 +495,7 @@ function SectionAffectationDTCT({ chantierId, chantier, isDacc }) {
               {history.map((h, i) => (
                 <li key={h.id} className="flex items-start gap-3">
                   <div className="flex flex-col items-center">
-                    <div className={`w-7 h-7 rounded-full flex items-center justify-center text-[10px] font-bold flex-shrink-0 ${h.role === "DT" ? "bg-[green-50] text-[green-700]" : "bg-amber-100 text-amber-700"}`}>{h.role}</div>
+                    <div className={`w-7 h-7 rounded-full flex items-center justify-center text-[10px] font-bold flex-shrink-0 ${h.role === "DT" ? "bg-green-50 text-green-700" : "bg-amber-100 text-amber-700"}`}>{h.role}</div>
                     {i < history.length - 1 && <div className="w-px flex-1 bg-line-200 mt-1 min-h-[16px]" />}
                   </div>
                   <div className="flex-1 pb-3">
@@ -576,7 +576,7 @@ function SectionPortefeuillesCT({ chantierId, chantier, isDacc }) {
         </div>
         {isDacc && (
           <button onClick={() => setShowModal(true)}
-            className="flex-shrink-0 flex items-center gap-1.5 text-xs font-medium px-3 py-1.5 rounded-lg border border-[green-600] text-[green-600] hover:bg-[green-50] transition-colors">
+            className="flex-shrink-0 flex items-center gap-1.5 text-xs font-medium px-3 py-1.5 rounded-lg border border-green-600 text-green-600 hover:bg-green-50 transition-colors">
             <UserCheck size={13} /> Assigner un marché
           </button>
         )}
@@ -658,7 +658,7 @@ function SectionPortefeuillesCT({ chantierId, chantier, isDacc }) {
                 <label className="text-xs font-semibold text-ink-500">Conducteur de Travaux (CT)</label>
                 <SearchSelect value={form.ct_user_id} onChange={e => setForm(f => ({ ...f, ct_user_id: e.target.value }))}
                   placeholder="— Sélectionner un CT —"
-                  className="w-full border border-line-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[green-600]/30">
+                  className="w-full border border-line-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-green-600/30">
                   <option value="">— Sélectionner un CT —</option>
                   {ctUsers.map(u => <option key={u.id} value={u.id}>{u.prenom} {u.nom}</option>)}
                 </SearchSelect>
@@ -667,7 +667,7 @@ function SectionPortefeuillesCT({ chantierId, chantier, isDacc }) {
                 <label className="text-xs font-semibold text-ink-500">Marché (contrat)</label>
                 <SearchSelect value={form.contrat_id} onChange={e => setForm(f => ({ ...f, contrat_id: e.target.value }))}
                   placeholder="— Sélectionner un contrat —"
-                  className="w-full border border-line-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[green-600]/30">
+                  className="w-full border border-line-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-green-600/30">
                   <option value="">— Sélectionner un contrat —</option>
                   {availableContrats.map(c => <option key={c.id} value={c.id}>{c.code} — {c.soustraitant?.raison_sociale ?? ""}</option>)}
                 </SearchSelect>
@@ -680,7 +680,7 @@ function SectionPortefeuillesCT({ chantierId, chantier, isDacc }) {
               </button>
               <button onClick={() => addMut.mutate({ ct_user_id: parseInt(form.ct_user_id), contrat_id: parseInt(form.contrat_id) })}
                 disabled={!form.ct_user_id || !form.contrat_id || addMut.isPending}
-                className="inline-flex items-center gap-2 px-4 py-2 bg-[green-600] text-white text-sm font-medium rounded-xl hover:bg-[green-700] disabled:opacity-50 transition-colors">
+                className="inline-flex items-center gap-2 px-4 py-2 bg-green-600 text-white text-sm font-medium rounded-xl hover:bg-green-700 disabled:opacity-50 transition-colors">
                 {addMut.isPending ? <Loader2 size={13} className="animate-spin" /> : <Save size={13} />}
                 Assigner
               </button>
@@ -764,7 +764,7 @@ export default function ChantierFormPage() {
     return (
       <div className="flex flex-col items-center justify-center py-24 text-ink-400">
         <p className="text-lg font-semibold">Chantier introuvable</p>
-        <button onClick={() => navigate("/chantiers")} className="mt-4 text-sm text-[green-600] hover:underline">
+        <button onClick={() => navigate("/chantiers")} className="mt-4 text-sm text-green-600 hover:underline">
           Retour à la liste
         </button>
       </div>
@@ -786,7 +786,7 @@ export default function ChantierFormPage() {
     { icon: Package,   label: "Matériaux & Fournitures",   depense: 0,         budget: chantier.budget_fournitures ?? 0,    color: "bg-orange-100 text-orange-600" },
     { icon: Truck,     label: "Transports",                depense: 0,         budget: 0,                                   color: "bg-teal-100 text-teal-600" },
     { icon: Layers,    label: "Services extérieurs",       depense: 0,         budget: chantier.budget_divers ?? 0,         color: "bg-violet-100 text-violet-600" },
-    { icon: Building2, label: "Sous-traitants",            depense: sttEngage, budget: chantier.budget_sous_traitance ?? 0, color: "bg-[green-50] text-[green-600]" },
+    { icon: Building2, label: "Sous-traitants",            depense: sttEngage, budget: chantier.budget_sous_traitance ?? 0, color: "bg-green-50 text-green-600" },
   ];
   const totalDepense = familles.reduce((s, f) => s + f.depense, 0);
   const totalBudget  = familles.reduce((s, f) => s + f.budget, 0);
@@ -805,7 +805,7 @@ export default function ChantierFormPage() {
       <div className="bg-white border border-line-200 rounded-2xl px-6 py-5">
         {/* Breadcrumb */}
         <div className="flex items-center gap-2 text-xs text-ink-400 mb-3">
-          <button onClick={() => navigate("/chantiers")} className="hover:text-[green-600] flex items-center gap-1 transition-colors">
+          <button onClick={() => navigate("/chantiers")} className="hover:text-green-600 flex items-center gap-1 transition-colors">
             <ArrowLeft size={12} /> Chantiers
           </button>
           <ChevronRight size={12} />
@@ -851,7 +851,7 @@ export default function ChantierFormPage() {
           {peutSynchro && (
             <button onClick={handleSync} disabled={syncMut.isPending || !chantier.code_x3}
               title={chantier.code_x3 ? undefined : "Ce chantier n'a pas de code Sage X3"}
-              className="flex-shrink-0 inline-flex items-center gap-1.5 text-xs text-[green-600] border border-[green-600] px-3 py-2 rounded-xl hover:bg-[green-50] transition-colors font-medium disabled:opacity-50 whitespace-nowrap">
+              className="flex-shrink-0 inline-flex items-center gap-1.5 text-xs text-green-600 border border-green-600 px-3 py-2 rounded-xl hover:bg-green-50 transition-colors font-medium disabled:opacity-50 whitespace-nowrap">
               {syncMut.isPending ? <Loader2 size={12} className="animate-spin" /> : <RefreshCw size={12} />}
               {syncMut.isPending ? "Synchronisation…" : "Sync Sage X3"}
             </button>
@@ -863,7 +863,7 @@ export default function ChantierFormPage() {
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
         {[
           { label: "Budget", value: budgetTotal, sub: null, color: "text-ink-900", icon: "💰" },
-          { label: "Contrats STT", value: sttEngage, sub: `${contrats.length} contrat${contrats.length > 1 ? "s" : ""}`, color: "text-[green-600]", icon: "📋" },
+          { label: "Contrats STT", value: sttEngage, sub: `${contrats.length} contrat${contrats.length > 1 ? "s" : ""}`, color: "text-green-600", icon: "📋" },
           { label: "Réalisé", value: realise, sub: `${nbRealise} décompte${nbRealise > 1 ? "s" : ""} validé${nbRealise > 1 ? "s" : ""}`, color: "text-blue-600", icon: "✅" },
           { label: "En cours", value: decomptesEnCours.reduce((s,d) => s + parseFloat(d.montant_ht ?? 0), 0), sub: `${decomptesEnCours.length} décompte${decomptesEnCours.length > 1 ? "s" : ""}`, color: "text-amber-600", icon: "⏳" },
         ].map(({ label, value, sub, color, icon }) => (

@@ -52,7 +52,7 @@ export default function RolesPage() {
         <div className="space-y-5 pt-4">
           <div className="flex items-center justify-between">
             <p className="text-sm text-ink-500">{roles.length} rôle(s)</p>
-            <button onClick={openNew} className="flex items-center gap-1.5 text-xs text-[green-600] font-medium border border-[green-600] px-3 py-1.5 rounded-lg hover:bg-[green-50] transition-colors">
+            <button onClick={openNew} className="flex items-center gap-1.5 text-xs text-green-600 font-medium border border-green-600 px-3 py-1.5 rounded-lg hover:bg-green-50 transition-colors">
               <Plus size={12} /> Nouveau rôle
             </button>
           </div>
@@ -86,7 +86,7 @@ export default function RolesPage() {
                         />
                       ) : (
                         <div className="flex items-center gap-2">
-                          <button onClick={() => openEdit(r)} className="text-ink-400 hover:text-[green-600]"><Edit2 size={14} /></button>
+                          <button onClick={() => openEdit(r)} className="text-ink-400 hover:text-green-600"><Edit2 size={14} /></button>
                           <button onClick={() => setConfirmDeleteId(r.id)} className="text-ink-400 hover:text-red-500"><Trash2 size={14} /></button>
                         </div>
                       )}
@@ -112,7 +112,7 @@ export default function RolesPage() {
                       <input
                         value={form.designation}
                         onChange={e => setForm(f => ({ ...f, designation: e.target.value }))}
-                        className="w-full border border-line-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[green-600]/30 focus:border-[green-600]"
+                        className="w-full border border-line-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-green-600/30 focus:border-green-600"
                         placeholder="Ex. Directeur Général"
                       />
                     </div>
@@ -121,7 +121,7 @@ export default function RolesPage() {
                       <input
                         value={form.description}
                         onChange={e => setForm(f => ({ ...f, description: e.target.value }))}
-                        className="w-full border border-line-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[green-600]/30 focus:border-[green-600]"
+                        className="w-full border border-line-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-green-600/30 focus:border-green-600"
                         placeholder="Description du rôle"
                       />
                     </div>
@@ -130,7 +130,7 @@ export default function RolesPage() {
                     <button
                       onClick={handleSave}
                       disabled={saveMut.isPending || !form.designation}
-                      className="flex-1 flex items-center justify-center gap-1.5 bg-[green-600] hover:bg-[green-700] text-white px-4 py-2 rounded-lg text-sm font-medium disabled:opacity-50"
+                      className="flex-1 flex items-center justify-center gap-1.5 bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg text-sm font-medium disabled:opacity-50"
                     >
                       {saveMut.isPending ? <Loader2 size={14} className="animate-spin" /> : <Save size={14} />}
                       Enregistrer

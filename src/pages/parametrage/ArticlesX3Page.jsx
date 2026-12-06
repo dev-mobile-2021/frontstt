@@ -34,12 +34,12 @@ export default function ArticlesX3Page() {
               placeholder="Code ou désignation…"
               value={search}
               onChange={e => setSearch(e.target.value)}
-              className="border border-line-200 rounded-lg px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-[green-600]/30 focus:border-[green-600] w-64"
+              className="border border-line-200 rounded-lg px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-green-600/30 focus:border-green-600 w-64"
             />
             <SearchSelect
               value={classe}
               onChange={e => setClasse(e.target.value)}
-              className="border border-line-200 rounded-lg px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-[green-600]/30 focus:border-[green-600]"
+              className="border border-line-200 rounded-lg px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-green-600/30 focus:border-green-600"
             >
               <option value="">Toutes les classes</option>
               {CLASSES_X3.map(c => <option key={c} value={c}>{c}</option>)}

@@ -218,7 +218,7 @@ export default function AttachementNewPage() {
           <button
             onClick={handleCreer}
             disabled={!contratId || !periodeDebut || !periodeFin || loading}
-            className="inline-flex items-center gap-2 px-5 py-2.5 bg-[green-600] text-white text-sm font-semibold rounded-xl hover:bg-[green-700] disabled:opacity-40 transition-colors"
+            className="inline-flex items-center gap-2 px-5 py-2.5 bg-green-600 text-white text-sm font-semibold rounded-xl hover:bg-green-700 disabled:opacity-40 transition-colors"
           >
             {loading ? <><Loader2 size={14} className="animate-spin" /> Création…</> : "Créer le dossier"}
           </button>

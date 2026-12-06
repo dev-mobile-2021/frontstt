@@ -80,7 +80,7 @@ function PortalSearchSelect({ value, onChange, options, placeholder, labelKey = 
   return (
     <>
       <button ref={btnRef} type="button" onClick={handleOpen}
-        className="w-full flex items-center justify-between border border-line-200 rounded-lg px-3 py-2 text-sm bg-white hover:border-[green-600] focus:outline-none focus:ring-2 focus:ring-[green-600] transition-colors">
+        className="w-full flex items-center justify-between border border-line-200 rounded-lg px-3 py-2 text-sm bg-white hover:border-green-600 focus:outline-none focus:ring-2 focus:ring-green-600 transition-colors">
         <span className={selected ? "text-ink-900 truncate" : "text-ink-400"}>
           {selected ? selected[labelKey] : placeholder}
         </span>
@@ -101,13 +101,13 @@ function PortalSearchSelect({ value, onChange, options, placeholder, labelKey = 
           </div>
           <ul className="max-h-52 overflow-y-auto py-1">
             <li onClick={() => pick("")}
-              className={`px-3 py-2 text-sm cursor-pointer hover:bg-green-50 hover:text-[green-600] ${!value ? "bg-green-50 text-[green-600] font-medium" : "text-ink-500"}`}>
+              className={`px-3 py-2 text-sm cursor-pointer hover:bg-green-50 hover:text-green-600 ${!value ? "bg-green-50 text-green-600 font-medium" : "text-ink-500"}`}>
               {placeholder}
             </li>
             {filtered.length === 0 && <li className="px-3 py-3 text-sm text-ink-400 text-center">Aucun résultat</li>}
             {filtered.map(o => (
               <li key={o[valueKey]} onClick={() => pick(String(o[valueKey]))}
-                className={`px-3 py-2 text-sm cursor-pointer hover:bg-green-50 hover:text-[green-600] transition-colors ${String(value) === String(o[valueKey]) ? "bg-green-50 text-[green-600] font-medium" : "text-ink-700"}`}>
+                className={`px-3 py-2 text-sm cursor-pointer hover:bg-green-50 hover:text-green-600 transition-colors ${String(value) === String(o[valueKey]) ? "bg-green-50 text-green-600 font-medium" : "text-ink-700"}`}>
                 {o[labelKey]}
               </li>
             ))}
@@ -297,18 +297,18 @@ export default function ConsultationEtatsCessionPage() {
   }
 
   const hasActiveFilters = Object.values(applied).some(v => !!v);
-  const inputCls = "w-full border border-line-200 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-[green-600] outline-none";
+  const inputCls = "w-full border border-line-200 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-green-600 outline-none";
 
   function SortIcon({ col }) {
     if (sortCol !== col) return <ChevronDown size={12} className="text-ink-300" />;
-    return sortDir === "asc" ? <ChevronUp size={12} className="text-[green-600]" /> : <ChevronDown size={12} className="text-[green-600]" />;
+    return sortDir === "asc" ? <ChevronUp size={12} className="text-green-600" /> : <ChevronDown size={12} className="text-green-600" />;
   }
 
   return (
     <div className="space-y-4">
       {/* Breadcrumb */}
       <div className="flex items-center gap-2 text-sm text-ink-500">
-        <button onClick={() => navigate("/etats-cession")} className="hover:text-[green-600] flex items-center gap-1">
+        <button onClick={() => navigate("/etats-cession")} className="hover:text-green-600 flex items-center gap-1">
           <ArrowLeft size={14} /> États de cession
         </button>
         <ChevronRight size={14} />
@@ -333,7 +333,7 @@ export default function ConsultationEtatsCessionPage() {
               <FileDown size={13} /> PDF Cumul
             </button>
             <button onClick={handleExcel} disabled={lignes.length === 0}
-              className="inline-flex items-center gap-1.5 bg-[green-600] text-white px-3 py-1.5 rounded-lg text-xs hover:bg-[green-700] disabled:opacity-40">
+              className="inline-flex items-center gap-1.5 bg-green-600 text-white px-3 py-1.5 rounded-lg text-xs hover:bg-green-700 disabled:opacity-40">
               <FileSpreadsheet size={13} /> Excel Récap / Période
             </button>
             <button onClick={handleExcelCumul} disabled={lignes.length === 0}
@@ -403,7 +403,7 @@ export default function ConsultationEtatsCessionPage() {
                 </button>
               )}
               <button onClick={handleApply}
-                className="flex-1 inline-flex items-center justify-center gap-1.5 bg-[green-600] hover:bg-[green-700] text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors">
+                className="flex-1 inline-flex items-center justify-center gap-1.5 bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors">
                 <Search size={13} /> Appliquer
               </button>
             </div>
@@ -429,7 +429,7 @@ export default function ConsultationEtatsCessionPage() {
       {/* KPIs */}
       {lignes.length > 0 && (
         <div className="grid grid-cols-2 md:grid-cols-5 gap-3">
-          <div className="md:col-span-1 bg-[green-600] text-white rounded-2xl p-4 flex flex-col justify-between">
+          <div className="md:col-span-1 bg-green-600 text-white rounded-2xl p-4 flex flex-col justify-between">
             <div className="flex items-center gap-2 text-green-100 text-xs font-medium uppercase tracking-wide">
               <TrendingUp size={13} /> Total
             </div>
@@ -465,7 +465,7 @@ export default function ConsultationEtatsCessionPage() {
           <>
             <table className="w-full text-sm">
               <thead>
-                <tr className="bg-[green-700]">
+                <tr className="bg-green-700">
                   <th className="px-4 py-3 text-left text-xs font-semibold text-white">Chantier</th>
                   <th className="px-4 py-3 text-left text-xs font-semibold text-white">Sous-traitant</th>
                   <th className="px-4 py-3 text-left text-xs font-semibold text-white">Poste</th>
@@ -483,7 +483,7 @@ export default function ConsultationEtatsCessionPage() {
               </thead>
               <tbody>
                 {lignes.map((l, i) => (
-                  <tr key={l.id ?? i} className={`border-b border-line-100 hover:bg-[green-50] transition-colors ${i % 2 === 0 ? "bg-white" : "bg-surface-50/40"}`}>
+                  <tr key={l.id ?? i} className={`border-b border-line-100 hover:bg-green-50 transition-colors ${i % 2 === 0 ? "bg-white" : "bg-surface-50/40"}`}>
                     <td className="px-4 py-2.5 text-xs text-ink-700">{l.chantier?.code_x3 || l.chantier?.designation || "—"}</td>
                     <td className="px-4 py-2.5 text-xs text-ink-700">{l.soustraitant?.raison_sociale || "—"}</td>
                     <td className="px-4 py-2.5 text-xs">
@@ -507,7 +507,7 @@ export default function ConsultationEtatsCessionPage() {
                     <td className="px-4 py-2.5 text-right text-xs font-semibold text-ink-900">{l.montant != null ? fmtNum(l.montant, 0) : "—"}</td>
                     <td className="px-2 py-2">
                       <Link to={`/etats-cession/${l.etat_cession_id}`}
-                        className="text-ink-300 hover:text-[green-600] transition-colors inline-flex">
+                        className="text-ink-300 hover:text-green-600 transition-colors inline-flex">
                         <Eye size={12} />
                       </Link>
                     </td>

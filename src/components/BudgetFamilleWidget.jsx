@@ -11,13 +11,13 @@ function pct(engage, budget) {
 function barColor(p) {
   if (p > 100) return "bg-red-500";
   if (p > 80)  return "bg-amber-400";
-  return "bg-[green-600]";
+  return "bg-green-600";
 }
 
 function textColor(p) {
   if (p > 100) return "text-red-600 font-bold";
   if (p > 80)  return "text-amber-600 font-semibold";
-  return "text-[green-600]";
+  return "text-green-600";
 }
 
 function SourceBadge({ famille }) {
@@ -25,7 +25,7 @@ function SourceBadge({ famille }) {
     return (
       <span
         title="Calculé en temps réel depuis les décomptes approuvés/payés du module Sous-traitance"
-        className="inline-flex items-center gap-0.5 text-[10px] font-medium text-[green-700] bg-[green-50] border border-[#b5ddc8] rounded px-1.5 py-0.5 cursor-default select-none"
+        className="inline-flex items-center gap-0.5 text-[10px] font-medium text-green-700 bg-green-50 border border-[#b5ddc8] rounded px-1.5 py-0.5 cursor-default select-none"
       >
         <RefreshCw size={9} className="flex-shrink-0" />
         Temps réel

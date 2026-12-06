@@ -53,12 +53,12 @@ export default function SousTraitantSelect({
               ? <>
                   {list.length} sous-traitant{list.length > 1 ? "s" : ""} rattaché{list.length > 1 ? "s" : ""} à ce chantier dans Sage X3
                   {" · "}
-                  <button type="button" onClick={() => setShowAll(true)} className="text-[green-600] hover:underline">Afficher tous</button>
+                  <button type="button" onClick={() => setShowAll(true)} className="text-green-600 hover:underline">Afficher tous</button>
                 </>
               : <>
                   Tous les sous-traitants affichés
                   {" · "}
-                  <button type="button" onClick={() => setShowAll(false)} className="text-[green-600] hover:underline">Seulement ceux du chantier</button>
+                  <button type="button" onClick={() => setShowAll(false)} className="text-green-600 hover:underline">Seulement ceux du chantier</button>
                 </>}
         </p>
       ) : (

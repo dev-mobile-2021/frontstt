@@ -79,7 +79,7 @@ export default function BaremePrixTable({
         <div className="relative flex-1 min-w-[220px]">
           <Search size={13} className="absolute left-3 top-1/2 -translate-y-1/2 text-ink-400" />
           <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Rechercher un article (code ou désignation)…"
-            className="w-full pl-8 pr-3 py-2 border border-line-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[green-600]/30 focus:border-[green-600]" />
+            className="w-full pl-8 pr-3 py-2 border border-line-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-green-600/30 focus:border-green-600" />
         </div>
         <label className="inline-flex items-center gap-2 text-sm text-ink-500 cursor-pointer">
           <input type="checkbox" checked={onlyEcarts} onChange={(e) => setOnlyEcarts(e.target.checked)} />
@@ -100,7 +100,7 @@ export default function BaremePrixTable({
                   {lignesEnAttente.length > 0 && (
                     <input type="checkbox" checked={allSelected} onChange={toggleAll}
                       title="Tout sélectionner / désélectionner"
-                      className="accent-[green-600] cursor-pointer" />
+                      className="accent-green-600 cursor-pointer" />
                   )}
                 </th>
               )}
@@ -130,7 +130,7 @@ export default function BaremePrixTable({
                     <td className="px-3 py-3">
                       {enAttente && (
                         <input type="checkbox" checked={isSelected} onChange={() => toggleRow(r)}
-                          className="accent-[green-600] cursor-pointer" />
+                          className="accent-green-600 cursor-pointer" />
                       )}
                     </td>
                   )}
@@ -142,28 +142,30 @@ export default function BaremePrixTable({
                   {level === "chantier" && <td className="px-3 py-3 text-right font-mono text-ink-500">{fmt(r.prix_base)}</td>}
                   <td className="px-3 py-3 text-right">
                     {isEditing ? (
-                      <div className="flex flex-col items-end gap-1">
-                        <div className="flex items-center gap-1.5">
-                          <input type="number" min="0" step="any" value={value} autoFocus
-                            onChange={(e) => setValue(e.target.value)}
-                            onKeyDown={(e) => { if (e.key === "Enter") commit(r); if (e.key === "Escape") setEditing(null); }}
-                            className="w-28 border border-line-200 rounded-lg px-2 py-1 text-sm text-right focus:ring-2 focus:ring-[green-600] outline-none" />
-                          <span className="text-[10px] text-ink-400">↵</span>
-                        </div>
-                        <div className="flex items-center gap-1.5">
-                          <label className="text-[10px] text-ink-400 whitespace-nowrap">Date d'effet</label>
-                          <input type="date" value={dateEffet} onChange={(e) => setDateEffet(e.target.value)}
-                            onKeyDown={(e) => { if (e.key === "Enter") commit(r); if (e.key === "Escape") setEditing(null); }}
-                            className="border border-line-200 rounded-lg px-2 py-1 text-xs focus:ring-2 focus:ring-[green-600] outline-none" />
-                        </div>
-                        <button onClick={() => commit(r)}
-                          className="text-xs font-medium text-white bg-[green-600] px-3 py-1 rounded-lg hover:bg-[green-700]">Enregistrer</button>
+                      <div className="inline-flex items-center gap-2 whitespace-nowrap">
+                        <input type="number" min="0" step="any" value={value} autoFocus
+                          onChange={(e) => setValue(e.target.value)}
+                          onKeyDown={(e) => { if (e.key === "Enter") commit(r); if (e.key === "Escape") setEditing(null); }}
+                          placeholder="Prix"
+                          className="h-8 w-24 rounded-md border border-line-200 px-2 text-right text-sm tabular-nums focus:border-green-500 focus:outline-none focus:ring-2 focus:ring-green-100" />
+                        <input type="date" value={dateEffet} onChange={(e) => setDateEffet(e.target.value)}
+                          onKeyDown={(e) => { if (e.key === "Enter") commit(r); if (e.key === "Escape") setEditing(null); }}
+                          title="Date d'effet (optionnel)"
+                          className="h-8 w-32 rounded-md border border-line-200 px-2 text-xs focus:border-green-500 focus:outline-none focus:ring-2 focus:ring-green-100" />
+                        <button onClick={() => commit(r)} title="Enregistrer (Entrée)"
+                          className="inline-flex h-8 w-8 items-center justify-center rounded-md bg-green-600 text-white transition-colors hover:bg-green-700">
+                          <Check size={14} />
+                        </button>
+                        <button onClick={() => setEditing(null)} title="Annuler (Échap)"
+                          className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-line-200 text-ink-500 transition-colors hover:border-ink-300 hover:bg-surface-50 hover:text-ink-900">
+                          <X size={14} />
+                        </button>
                       </div>
                     ) : (
                       <>
-                        <span className={`font-mono font-semibold ${ecart ? "text-[green-700]" : "text-ink-900"}`}>{fmt(r.prix_effectif)}</span>
+                        <span className={`font-mono font-semibold tabular-nums ${ecart ? "text-green-700" : "text-ink-900"}`}>{fmt(r.prix_effectif)}</span>
                         {enAttente && r.prix_propose != null && (
-                          <p className="text-xs text-amber-600 mt-0.5">Proposé : {fmt(r.prix_propose)}</p>
+                          <p className="mt-0.5 text-xs text-amber-600">Proposé : {fmt(r.prix_propose)}</p>
                         )}
                       </>
                     )}
@@ -182,11 +184,11 @@ export default function BaremePrixTable({
                       {busy && <Loader2 size={14} className="animate-spin text-ink-400" />}
                       {enAttente && canValidate && (
                         <button onClick={() => onValider(r)} disabled={busy}
-                          className="text-xs font-medium text-[green-600] border border-[green-600]/40 px-2 py-1 rounded-lg hover:bg-[green-50]">Valider</button>
+                          className="text-xs font-medium text-green-600 border border-green-600/40 px-2 py-1 rounded-lg hover:bg-green-50">Valider</button>
                       )}
                       {!disabled && !isEditing && (
                         <button onClick={() => startEdit(r)} title="Modifier le prix" disabled={busy}
-                          className="p-1.5 rounded-lg border border-line-200 text-ink-500 hover:text-[green-600] hover:bg-surface-50"><Pencil size={13} /></button>
+                          className="p-1.5 rounded-lg border border-line-200 text-ink-500 hover:text-green-600 hover:bg-surface-50"><Pencil size={13} /></button>
                       )}
                       {!disabled && ecart && !isEditing && (
                         <button onClick={() => onReset(r)} title={`Rétablir le prix hérité ${heritage}`} disabled={busy}

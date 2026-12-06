@@ -10,13 +10,13 @@ export default function ReportCard({ icon: Icon, title, description, status = "d
       {/* Header */}
       <div className="flex items-start justify-between">
         <div className={`w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0 ${
-          available ? "bg-[green-50]" : "bg-line-100"
+          available ? "bg-green-50" : "bg-line-100"
         }`}>
-          <Icon size={20} className={available ? "text-[green-600]" : "text-ink-400"} />
+          <Icon size={20} className={available ? "text-green-600" : "text-ink-400"} />
         </div>
         <div className="flex items-center gap-1.5">
           {badge && (
-            <span className="text-xs font-bold bg-[green-50] text-[green-600] px-2 py-0.5 rounded-full">
+            <span className="text-xs font-bold bg-green-50 text-green-600 px-2 py-0.5 rounded-full">
               {badge}
             </span>
           )}
@@ -43,7 +43,7 @@ export default function ReportCard({ icon: Icon, title, description, status = "d
           {onView && (
             <button
               onClick={onView}
-              className="flex-1 flex items-center justify-center gap-1.5 text-xs font-medium text-[green-600] hover:bg-[green-50] py-1.5 rounded-lg transition-colors group"
+              className="flex-1 flex items-center justify-center gap-1.5 text-xs font-medium text-green-600 hover:bg-green-50 py-1.5 rounded-lg transition-colors group"
             >
               Analyser
               <ArrowRight size={11} className="group-hover:translate-x-0.5 transition-transform" />
@@ -52,7 +52,7 @@ export default function ReportCard({ icon: Icon, title, description, status = "d
           {onDownload && (
             <button
               onClick={onDownload}
-              className={`flex items-center justify-center gap-1.5 text-xs font-medium text-white bg-[green-600] hover:bg-[green-700] py-1.5 rounded-lg transition-colors ${onView ? "px-3" : "flex-1 px-3"}`}
+              className={`flex items-center justify-center gap-1.5 text-xs font-medium text-white bg-green-600 hover:bg-green-700 py-1.5 rounded-lg transition-colors ${onView ? "px-3" : "flex-1 px-3"}`}
             >
               <Download size={11} />
               {onView ? "Excel" : "Télécharger Excel"}

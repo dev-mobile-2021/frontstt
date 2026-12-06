@@ -175,7 +175,7 @@ export default function FacturesListPage() {
             )}
             <button
               onClick={() => { setForm(FORM_INIT); setShowForm(true); }}
-              className="flex items-center gap-2 bg-[green-600] text-white px-4 py-2.5 rounded-xl text-sm font-semibold hover:bg-[green-700] transition-colors"
+              className="flex items-center gap-2 bg-green-600 text-white px-4 py-2.5 rounded-xl text-sm font-semibold hover:bg-green-700 transition-colors"
             >
               <Plus size={15} /> Nouvelle facture
             </button>
@@ -199,7 +199,7 @@ export default function FacturesListPage() {
                 <div className="space-y-1">
                   <label className="text-xs font-medium text-ink-500">Type *</label>
                   <SearchSelect value={form.type} onChange={e => setForm(f => ({ ...FORM_INIT, type: e.target.value, date_facture: f.date_facture }))}
-                    className="w-full border border-line-200 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-[green-600]/30 focus:border-[green-600] outline-none">
+                    className="w-full border border-line-200 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-green-600/30 focus:border-green-600 outline-none">
                     <option value="fac_stt">Facture Sous-traitant</option>
                     <option value="fac_cse">Facture CSE</option>
                     <option value="fac_ava">Avance de démarrage</option>
@@ -208,7 +208,7 @@ export default function FacturesListPage() {
                 <div className="space-y-1">
                   <label className="text-xs font-medium text-ink-500">Date facture *</label>
                   <input type="date" value={form.date_facture} onChange={e => setForm(f => ({ ...f, date_facture: e.target.value }))}
-                    className="w-full border border-line-200 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-[green-600]/30 focus:border-[green-600] outline-none" />
+                    className="w-full border border-line-200 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-green-600/30 focus:border-green-600 outline-none" />
                 </div>
               </div>
 
@@ -227,7 +227,7 @@ export default function FacturesListPage() {
                       objet:          dec?.contrat?.objet ? `Facture travaux — ${dec.contrat.objet}` : f.objet,
                     }));
                   }}
-                    className="w-full border border-line-200 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-[green-600]/30 focus:border-[green-600] outline-none">
+                    className="w-full border border-line-200 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-green-600/30 focus:border-green-600 outline-none">
                     <option value="">— Sélectionner un décompte —</option>
                     {decompteOptions.map(d => (
                       <option key={d.id} value={d.id}>{d.code} — {d.contrat?.soustraitant?.raison_sociale ?? "?"}</option>
@@ -240,7 +240,7 @@ export default function FacturesListPage() {
                 <div className="space-y-1">
                   <label className="text-xs font-medium text-ink-500">Contrat *</label>
                   <SearchSelect value={form.contrat_id} onChange={e => setForm(f => ({ ...f, contrat_id: e.target.value }))}
-                    className="w-full border border-line-200 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-[green-600]/30 focus:border-[green-600] outline-none">
+                    className="w-full border border-line-200 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-green-600/30 focus:border-green-600 outline-none">
                     <option value="">— Sélectionner un contrat —</option>
                     {contratOptions.map(c => (
                       <option key={c.id} value={c.id}>{c.code} — {c.soustraitant?.raison_sociale ?? "?"}</option>
@@ -250,7 +250,7 @@ export default function FacturesListPage() {
                 <div className="space-y-1">
                   <label className="text-xs font-medium text-ink-500">Sous-traitant bénéficiaire *</label>
                   <SearchSelect value={form.soustraitant_id} onChange={e => setForm(f => ({ ...f, soustraitant_id: e.target.value }))}
-                    className="w-full border border-line-200 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-[green-600]/30 focus:border-[green-600] outline-none">
+                    className="w-full border border-line-200 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-green-600/30 focus:border-green-600 outline-none">
                     <option value="">— Sélectionner un sous-traitant —</option>
                     {sttOptions.map(s => <option key={s.id} value={s.id}>{s.raison_sociale}</option>)}
                   </SearchSelect>
@@ -260,29 +260,29 @@ export default function FacturesListPage() {
               <div className="space-y-1">
                 <label className="text-xs font-medium text-ink-500">Objet *</label>
                 <input type="text" value={form.objet} onChange={e => setForm(f => ({ ...f, objet: e.target.value }))}
-                  placeholder="Objet de la facture" className="w-full border border-line-200 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-[green-600]/30 focus:border-[green-600] outline-none" />
+                  placeholder="Objet de la facture" className="w-full border border-line-200 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-green-600/30 focus:border-green-600 outline-none" />
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div className="space-y-1">
                   <label className="text-xs font-medium text-ink-500">Montant HT (FCFA) *</label>
                   <input type="number" min={0} value={form.montant_ht} onChange={e => setForm(f => ({ ...f, montant_ht: e.target.value }))}
-                    placeholder="0" className="w-full border border-line-200 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-[green-600]/30 focus:border-[green-600] outline-none" />
+                    placeholder="0" className="w-full border border-line-200 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-green-600/30 focus:border-green-600 outline-none" />
                 </div>
                 <div className="space-y-1">
                   <label className="text-xs font-medium text-ink-500">Taux TVA (%)</label>
                   <input type="number" min={0} max={100} value={form.taux_tva} onChange={e => setForm(f => ({ ...f, taux_tva: e.target.value }))}
-                    className="w-full border border-line-200 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-[green-600]/30 focus:border-[green-600] outline-none" />
+                    className="w-full border border-line-200 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-green-600/30 focus:border-green-600 outline-none" />
                 </div>
                 <div className="space-y-1">
                   <label className="text-xs font-medium text-ink-500">Date d'échéance</label>
                   <input type="date" value={form.date_echeance} onChange={e => setForm(f => ({ ...f, date_echeance: e.target.value }))}
-                    className="w-full border border-line-200 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-[green-600]/30 focus:border-[green-600] outline-none" />
+                    className="w-full border border-line-200 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-green-600/30 focus:border-green-600 outline-none" />
                 </div>
                 <div className="space-y-1">
                   <label className="text-xs font-medium text-ink-500">N° facture externe</label>
                   <input type="text" value={form.numero_facture_externe} onChange={e => setForm(f => ({ ...f, numero_facture_externe: e.target.value }))}
-                    placeholder="Ex. F-2026-042" className="w-full border border-line-200 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-[green-600]/30 focus:border-[green-600] outline-none" />
+                    placeholder="Ex. F-2026-042" className="w-full border border-line-200 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-green-600/30 focus:border-green-600 outline-none" />
                 </div>
               </div>
 
@@ -292,7 +292,7 @@ export default function FacturesListPage() {
                   Annuler
                 </button>
                 <button onClick={handleCreate} disabled={saveMut.isPending}
-                  className="flex-1 py-2.5 rounded-lg bg-[green-600] text-white text-sm font-medium hover:bg-[green-700] disabled:opacity-60 flex items-center justify-center gap-2 transition-colors">
+                  className="flex-1 py-2.5 rounded-lg bg-green-600 text-white text-sm font-medium hover:bg-green-700 disabled:opacity-60 flex items-center justify-center gap-2 transition-colors">
                   {saveMut.isPending && <Loader2 size={13} className="animate-spin" />}
                   Créer la facture
                 </button>
@@ -311,31 +311,31 @@ export default function FacturesListPage() {
               placeholder="Code, contrat…"
               value={search}
               onChange={e => setSearch(e.target.value)}
-              className="w-full pl-9 pr-4 py-2 border border-line-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[green-600]/30 focus:border-[green-600]"
+              className="w-full pl-9 pr-4 py-2 border border-line-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-green-600/30 focus:border-green-600"
             />
           </div>
           <SearchSelect value={type} onChange={e => { setType(e.target.value); setPage(1); }}
-            className="border border-line-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[green-600]/30">
+            className="border border-line-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-green-600/30">
             <option value="">Tous les types</option>
             {TYPES.map(t => <option key={t.value} value={t.value}>{t.label}</option>)}
           </SearchSelect>
           <SearchSelect value={statut} onChange={e => { setStatut(e.target.value); setPage(1); }}
-            className="border border-line-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[green-600]/30">
+            className="border border-line-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-green-600/30">
             <option value="">Tous les statuts</option>
             {STATUTS.map(s => <option key={s.value} value={s.value}>{s.label}</option>)}
           </SearchSelect>
           <SearchSelect value={sttFilter} onChange={e => { setSttFilter(e.target.value); setPage(1); }}
-            className="border border-line-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[green-600]/30">
+            className="border border-line-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-green-600/30">
             <option value="">Tous les sous-traitants</option>
             {sttOptions.map(s => <option key={s.id} value={s.id}>{s.raison_sociale}</option>)}
           </SearchSelect>
           {hasFilter && (
-            <button onClick={reset} className="flex items-center gap-1 text-sm text-ink-500 hover:text-[green-600] transition-colors">
+            <button onClick={reset} className="flex items-center gap-1 text-sm text-ink-500 hover:text-green-600 transition-colors">
               <RotateCcw size={13} /> Réinitialiser
             </button>
           )}
           <button onClick={exportExcel}
-            className="ml-auto flex items-center gap-1.5 text-sm text-[green-600] border border-[green-600] px-3 py-2 rounded-lg hover:bg-[green-50] transition-colors">
+            className="ml-auto flex items-center gap-1.5 text-sm text-green-600 border border-green-600 px-3 py-2 rounded-lg hover:bg-green-50 transition-colors">
             <FileSpreadsheet size={14} /> Excel
           </button>
         </div>
@@ -375,7 +375,7 @@ export default function FacturesListPage() {
                     <TypeBadge type={f.type} />
                   </td>
                   <td className="px-4 py-3.5">
-                    <span className="font-mono text-sm text-[green-600] font-medium">{f.contrat?.code ?? "—"}</span>
+                    <span className="font-mono text-sm text-green-600 font-medium">{f.contrat?.code ?? "—"}</span>
                   </td>
                   <td className="px-4 py-3.5">
                     <p className="text-sm text-ink-700 truncate max-w-[180px]">

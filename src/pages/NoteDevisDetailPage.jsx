@@ -56,7 +56,7 @@ export default function NoteDevisDetailPage() {
   if (isError || !note) return (
     <div className="flex flex-col items-center justify-center py-24 text-ink-400">
       <p className="text-lg font-semibold">Note de débit introuvable</p>
-      <button onClick={() => navigate("/notes-debit")} className="mt-4 text-sm text-[green-600] hover:underline">Retour</button>
+      <button onClick={() => navigate("/notes-debit")} className="mt-4 text-sm text-green-600 hover:underline">Retour</button>
     </div>
   );
 
@@ -84,7 +84,7 @@ export default function NoteDevisDetailPage() {
               <Trash2 size={13} /> Supprimer
             </button>
             <button onClick={handlePdf}
-              className="inline-flex items-center gap-1.5 px-4 py-2 bg-[green-600] text-white rounded-lg text-sm font-medium hover:bg-[green-700] transition-colors">
+              className="inline-flex items-center gap-1.5 px-4 py-2 bg-green-600 text-white rounded-lg text-sm font-medium hover:bg-green-700 transition-colors">
               <FileDown size={14} /> Télécharger la note de débit
             </button>
           </div>
@@ -100,7 +100,7 @@ export default function NoteDevisDetailPage() {
           </div>
           <div>
             <p className="text-[11px] text-ink-400 uppercase tracking-wide mb-1">État de cession</p>
-            <Link to={`/etats-cession/${note.etat_cession_id}`} className="text-sm font-semibold text-[green-600] hover:underline">
+            <Link to={`/etats-cession/${note.etat_cession_id}`} className="text-sm font-semibold text-green-600 hover:underline">
               {ec?.code ?? "—"}
             </Link>
           </div>
@@ -112,9 +112,9 @@ export default function NoteDevisDetailPage() {
             <p className="text-[11px] text-ink-400 uppercase tracking-wide mb-1">Sous-traitant</p>
             <p className="text-sm text-ink-700">{stt?.raison_sociale ?? "—"}</p>
           </div>
-          <div className="bg-[green-50] rounded-xl px-4 py-3">
-            <p className="text-[11px] text-[green-600]/70 uppercase tracking-wide mb-1">Montant HT</p>
-            <p className="text-xl font-bold text-[green-600] tabular-nums">{fmtNum(Math.round(note.montant_ht))} FCFA</p>
+          <div className="bg-green-50 rounded-xl px-4 py-3">
+            <p className="text-[11px] text-green-600/70 uppercase tracking-wide mb-1">Montant HT</p>
+            <p className="text-xl font-bold text-green-600 tabular-nums">{fmtNum(Math.round(note.montant_ht))} FCFA</p>
           </div>
         </div>
       </div>
@@ -153,7 +153,7 @@ export default function NoteDevisDetailPage() {
         {lignes.length > 0 && (
           <div className="flex justify-between items-center px-3 py-2.5 border-t border-line-100">
             <span className="text-xs font-semibold text-ink-500 uppercase tracking-wide">Total HT</span>
-            <span className="font-bold text-[green-600]">{fmtNum(Math.round(note.montant_ht))} FCFA</span>
+            <span className="font-bold text-green-600">{fmtNum(Math.round(note.montant_ht))} FCFA</span>
           </div>
         )}
       </div>

@@ -27,7 +27,7 @@ function ChantierSearchSelect({ value, onChange, chantiers, placeholder = "Tous 
   return (
     <div ref={ref} className="relative w-72">
       <button type="button" onClick={() => setOpen(o => !o)}
-        className="w-full flex items-center justify-between border border-line-200 rounded-lg px-3 py-2 text-sm bg-white hover:border-[green-600] focus:outline-none focus:ring-2 focus:ring-[green-600] transition-colors">
+        className="w-full flex items-center justify-between border border-line-200 rounded-lg px-3 py-2 text-sm bg-white hover:border-green-600 focus:outline-none focus:ring-2 focus:ring-green-600 transition-colors">
         <span className={selected ? "text-ink-900 truncate" : "text-ink-400"}>
           {selected ? `${selected.code_x3 ?? selected.code} — ${selected.designation}` : `— ${placeholder} —`}
         </span>
@@ -50,7 +50,7 @@ function ChantierSearchSelect({ value, onChange, chantiers, placeholder = "Tous 
               const code = c.code_x3 ?? c.code;
               return (
                 <li key={c.id} onClick={() => { onChange(code); setOpen(false); setSearch(""); }}
-                  className={`px-3 py-2 text-sm cursor-pointer hover:bg-green-50 hover:text-[green-600] transition-colors ${value === code ? "bg-green-50 text-[green-600] font-medium" : "text-ink-700"}`}>
+                  className={`px-3 py-2 text-sm cursor-pointer hover:bg-green-50 hover:text-green-600 transition-colors ${value === code ? "bg-green-50 text-green-600 font-medium" : "text-ink-700"}`}>
                   <span className="font-mono text-xs text-ink-400 mr-2">{code}</span>{c.designation}
                 </li>
               );
@@ -133,7 +133,7 @@ export default function MtxPage() {
             <div className="flex items-center gap-2">
               <ChantierSearchSelect value={chantierCode} onChange={setChantierCode} chantiers={chantiers} placeholder="Sélectionner un chantier" />
               <button onClick={() => inputRef.current?.click()} disabled={uploading || !chantierCode}
-                className="inline-flex items-center gap-2 bg-[green-600] hover:bg-[green-700] text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors disabled:opacity-40">
+                className="inline-flex items-center gap-2 bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors disabled:opacity-40">
                 {uploading ? <Loader2 size={14} className="animate-spin" /> : <Upload size={14} />}
                 Uploader
               </button>
@@ -147,8 +147,8 @@ export default function MtxPage() {
             onDragOver={e => { e.preventDefault(); setDragOver(true); }}
             onDragLeave={() => setDragOver(false)}
             onDrop={e => { e.preventDefault(); setDragOver(false); handleUpload(e.dataTransfer.files); }}
-            className={`border-2 border-dashed rounded-xl p-8 text-center transition-colors ${dragOver && chantierCode ? "border-[green-600] bg-green-50" : "border-line-200 bg-surface-50"}`}>
-            <FolderOpen size={28} className={`mx-auto mb-2 ${dragOver && chantierCode ? "text-[green-600]" : "text-ink-300"}`} />
+            className={`border-2 border-dashed rounded-xl p-8 text-center transition-colors ${dragOver && chantierCode ? "border-green-600 bg-green-50" : "border-line-200 bg-surface-50"}`}>
+            <FolderOpen size={28} className={`mx-auto mb-2 ${dragOver && chantierCode ? "text-green-600" : "text-ink-300"}`} />
             <p className="text-sm text-ink-400">{chantierCode ? "Glissez-déposez le fichier Excel ici" : "Sélectionnez d'abord un chantier"}</p>
           </div>
 

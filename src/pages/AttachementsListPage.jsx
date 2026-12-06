@@ -52,7 +52,7 @@ export default function AttachementsListPage() {
         <div>
           <h1 className="text-2xl font-bold text-ink-900">Dossiers d'attachement</h1>
         </div>
-        <Link to="/attachements/nouveau" className="flex items-center gap-2 bg-[green-600] text-white px-4 py-2.5 rounded-xl text-sm font-semibold hover:bg-[green-700] transition-colors">
+        <Link to="/attachements/nouveau" className="flex items-center gap-2 bg-green-600 text-white px-4 py-2.5 rounded-xl text-sm font-semibold hover:bg-green-700 transition-colors">
           <Plus size={15} /> Nouvel attachement
         </Link>
       </div>
@@ -65,7 +65,7 @@ export default function AttachementsListPage() {
         </div>
         <div className="flex items-center gap-1.5 flex-wrap">
           {["Tous", ...STATUT_ORDER].map(s => (
-            <button key={s} onClick={() => setFiltrStatut(s)} className={`text-xs px-3 py-1.5 rounded-full border font-medium transition-colors ${filtrStatut === s ? "bg-[green-600] text-white border-[green-600]" : "border-line-200 text-ink-500 hover:bg-surface-50"}`}>{s}</button>
+            <button key={s} onClick={() => setFiltrStatut(s)} className={`text-xs px-3 py-1.5 rounded-full border font-medium transition-colors ${filtrStatut === s ? "bg-green-600 text-white border-green-600" : "border-line-200 text-ink-500 hover:bg-surface-50"}`}>{s}</button>
           ))}
         </div>
       </div>
@@ -111,7 +111,7 @@ export default function AttachementsListPage() {
                     <td className="px-3 py-3.5 text-center">
                       <span className={`text-xs font-medium px-2.5 py-1 rounded-full ${STATUT_COLORS[a.statut] || "bg-line-100 text-ink-500"}`}>{a.statut}</span>
                     </td>
-                    <td className="px-5 py-3.5 text-right tabular-nums font-semibold text-[green-600]">
+                    <td className="px-5 py-3.5 text-right tabular-nums font-semibold text-green-600">
                       {a.montantFinal != null ? `${num(a.montantFinal)} FCFA` : <span className="text-ink-400 font-normal">—</span>}
                     </td>
                   </tr>

@@ -65,7 +65,7 @@ export default function SyncBadge({ module, label, invalidate = [], buttonLabel 
         <button
           onClick={handleSync}
           disabled={loading}
-          className="ml-1 flex items-center gap-1.5 text-[green-600] font-medium border border-[green-600]/30 px-2.5 py-1 rounded-md hover:bg-[green-50] disabled:opacity-60 transition-colors"
+          className="ml-1 flex items-center gap-1.5 text-green-600 font-medium border border-green-600/30 px-2.5 py-1 rounded-md hover:bg-green-50 disabled:opacity-60 transition-colors"
         >
           {loading ? <Loader2 size={11} className="animate-spin" /> : <RefreshCw size={11} />}
           {loading ? "Synchronisation…" : buttonLabel}

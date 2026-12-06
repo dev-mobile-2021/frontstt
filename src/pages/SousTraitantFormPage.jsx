@@ -18,7 +18,7 @@ import SearchSelect from "../components/SearchSelect";
 
 const FORMES = ["SARL", "SA", "SUARL", "GIE", "Entreprise individuelle", "Autre"];
 
-const INPUT = "w-full border border-line-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[green-600]/30 focus:border-[green-600]";
+const INPUT = "w-full border border-line-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-green-600/30 focus:border-green-600";
 
 function Field({ label, required, error, children }) {
   return (
@@ -40,7 +40,7 @@ function InfoRow({ icon: Icon, label, value, href, always }) {
       <div className="flex-1 min-w-0">
         <p className="text-xs text-ink-400">{label}</p>
         {href ? (
-          <a href={href} className="text-sm text-[green-600] hover:underline mt-0.5 block truncate">{value}</a>
+          <a href={href} className="text-sm text-green-600 hover:underline mt-0.5 block truncate">{value}</a>
         ) : (
           <p className={`text-sm mt-0.5 ${value ? "text-ink-900 font-medium" : "text-ink-300"}`}>{value || "—"}</p>
         )}
@@ -77,12 +77,12 @@ function TabContrats({ sttId }) {
           {!isLoading && contrats.length === 0 && <tr><td colSpan={6} className="px-4 py-8 text-center text-ink-400 text-sm">Aucun contrat pour ce sous-traitant</td></tr>}
           {contrats.map(c => (
             <tr key={c.id} onClick={() => navigate(`/contrats/${c.id}`)} className="hover:bg-surface-50 cursor-pointer">
-              <td className="px-4 py-3 font-mono text-xs text-[green-600] font-semibold">{c.code}</td>
+              <td className="px-4 py-3 font-mono text-xs text-green-600 font-semibold">{c.code}</td>
               <td className="px-4 py-3 text-sm text-ink-700">{c.chantier?.designation ?? "—"}</td>
               <td className="px-4 py-3"><span className="block max-w-[180px] truncate text-sm text-ink-500">{c.objet ?? "—"}</span></td>
               <td className="px-4 py-3 text-right"><MoneyDisplay amount={c.montant_actuel ?? 0} variant="small" className="font-semibold" /></td>
               <td className="px-4 py-3"><StatusBadge statut={c.statut} /></td>
-              <td className="px-4 py-3"><ExternalLink size={14} className="text-ink-400 hover:text-[green-600]" /></td>
+              <td className="px-4 py-3"><ExternalLink size={14} className="text-ink-400 hover:text-green-600" /></td>
             </tr>
           ))}
         </tbody>
@@ -117,7 +117,7 @@ function TabDecomptes({ sttId }) {
           {!isLoading && decomptes.length === 0 && <tr><td colSpan={5} className="px-4 py-8 text-center text-ink-400 text-sm">Aucun décompte pour ce sous-traitant</td></tr>}
           {decomptes.map(d => (
             <tr key={d.id} onClick={() => navigate(`/decomptes/${d.id}`)} className="hover:bg-surface-50 cursor-pointer">
-              <td className="px-4 py-3 font-mono text-xs text-[green-600] font-semibold">{d.code}</td>
+              <td className="px-4 py-3 font-mono text-xs text-green-600 font-semibold">{d.code}</td>
               <td className="px-4 py-3 text-sm text-ink-700 font-mono">{d.contrat?.code ?? "—"}</td>
               <td className="px-4 py-3 text-sm text-ink-500">{fmtPeriode(d)}</td>
               <td className="px-4 py-3 text-right"><MoneyDisplay amount={d.montant_ht ?? 0} variant="small" className="font-semibold" /></td>
@@ -247,7 +247,7 @@ export default function SousTraitantFormPage() {
     return (
       <div className="flex flex-col items-center justify-center py-24 text-ink-400">
         <p className="text-lg font-semibold">Sous-traitant introuvable</p>
-        <button onClick={() => navigate("/sous-traitants")} className="mt-4 text-sm text-[green-600] hover:underline">
+        <button onClick={() => navigate("/sous-traitants")} className="mt-4 text-sm text-green-600 hover:underline">
           Retour à la liste
         </button>
       </div>
@@ -267,7 +267,7 @@ export default function SousTraitantFormPage() {
       {/* Breadcrumb */}
       <div className="flex items-center gap-2 text-sm text-ink-500">
         <button onClick={() => navigate("/sous-traitants")}
-          className="hover:text-[green-600] flex items-center gap-1 transition-colors">
+          className="hover:text-green-600 flex items-center gap-1 transition-colors">
           <ArrowLeft size={14} /> Sous-traitants
         </button>
         <ChevronRight size={14} />
@@ -355,7 +355,7 @@ export default function SousTraitantFormPage() {
               <Section title="Représentant / Contact principal">
                 {!stt.contact_nom && !stt.contact_telephone && !stt.contact_email ? (
                   <p className="text-xs text-ink-400 italic">Aucun contact renseigné —
-                    <button onClick={() => setIsEditing(true)} className="ml-1 text-[green-600] hover:underline">Ajouter</button>
+                    <button onClick={() => setIsEditing(true)} className="ml-1 text-green-600 hover:underline">Ajouter</button>
                   </p>
                 ) : (
                   <>
@@ -462,7 +462,7 @@ export default function SousTraitantFormPage() {
                   <X size={14} /> Annuler
                 </button>
                 <button onClick={handleSave} disabled={saveMut.isPending}
-                  className="flex items-center gap-1.5 px-5 py-2.5 rounded-lg bg-[green-600] text-white text-sm font-medium hover:bg-[green-700] transition-colors disabled:opacity-60">
+                  className="flex items-center gap-1.5 px-5 py-2.5 rounded-lg bg-green-600 text-white text-sm font-medium hover:bg-green-700 transition-colors disabled:opacity-60">
                   {saveMut.isPending ? <Loader2 size={14} className="animate-spin" /> : <Save size={14} />}
                   Enregistrer
                 </button>

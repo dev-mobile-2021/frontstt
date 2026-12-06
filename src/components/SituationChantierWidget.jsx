@@ -5,7 +5,7 @@ import { getMontantActualise } from "../utils/contratMetrics";
 import { computeNetHT } from "../utils/decompteCalcul";
 import { getBCDuContrat, getSoldeDisponible } from "../utils/bcMetrics";
 
-function ProgressBar({ value, max, colorClass = "bg-[green-600]" }) {
+function ProgressBar({ value, max, colorClass = "bg-green-600" }) {
   const rawPct = max > 0 ? Math.round((value / max) * 100) : 0;
   const pct = Math.min(rawPct, 100);
   const overflow = rawPct > 100;
@@ -36,12 +36,12 @@ function StackedBar({ paye, approuve, enValidation, max }) {
   return (
     <div className="mt-2">
       <div className="h-2 bg-line-100 rounded-full overflow-hidden flex">
-        {pctPaye > 0 && <div className="h-full bg-[green-600]" style={{ width: `${pctPaye}%` }} />}
+        {pctPaye > 0 && <div className="h-full bg-green-600" style={{ width: `${pctPaye}%` }} />}
         {pctApprouve > 0 && <div className="h-full bg-blue-500" style={{ width: `${pctApprouve}%` }} />}
         {pctEnVal > 0 && <div className="h-full bg-amber-400" style={{ width: `${pctEnVal}%` }} />}
       </div>
       <div className="flex items-center gap-3 mt-1.5 flex-wrap">
-        <span className="flex items-center gap-1 text-[10px] text-ink-500"><span className="w-2 h-2 rounded-full bg-[green-600] inline-block" />Payé</span>
+        <span className="flex items-center gap-1 text-[10px] text-ink-500"><span className="w-2 h-2 rounded-full bg-green-600 inline-block" />Payé</span>
         <span className="flex items-center gap-1 text-[10px] text-ink-500"><span className="w-2 h-2 rounded-full bg-blue-500 inline-block" />Approuvé</span>
         <span className="flex items-center gap-1 text-[10px] text-ink-500"><span className="w-2 h-2 rounded-full bg-amber-400 inline-block" />En validation</span>
       </div>
@@ -145,7 +145,7 @@ export default function SituationChantierWidget({ contrat, decomptes: allDecompt
 
         <div className="space-y-0">
           <StatRow label="Payé">
-            <MoneyDisplay amount={totalPaye} className="text-[green-600] text-xs font-bold" />
+            <MoneyDisplay amount={totalPaye} className="text-green-600 text-xs font-bold" />
           </StatRow>
           <StatRow label="Approuvé (à payer)">
             <MoneyDisplay amount={totalApprouve} className="text-blue-600 text-xs font-semibold" />
@@ -197,8 +197,8 @@ export default function SituationChantierWidget({ contrat, decomptes: allDecompt
           </StatRow>
           <StatRow label="Payés">
             <div className="flex items-center gap-1">
-              <CheckCircle2 size={12} className="text-[green-600]" />
-              <span className="text-xs font-semibold text-[green-600]">{decomptes.filter(d => d.statut === "Payé").length}</span>
+              <CheckCircle2 size={12} className="text-green-600" />
+              <span className="text-xs font-semibold text-green-600">{decomptes.filter(d => d.statut === "Payé").length}</span>
             </div>
           </StatRow>
           <StatRow label="En validation">

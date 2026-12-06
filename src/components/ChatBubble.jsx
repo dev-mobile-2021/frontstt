@@ -2,7 +2,7 @@ import { CheckCircle, AlertCircle, Info, MessageSquare, XCircle } from "lucide-r
 
 const TYPE_STYLES = {
   commentaire: { bg: "bg-blue-50", border: "border-blue-100", icon: MessageSquare, iconColor: "text-blue-500" },
-  validation:  { bg: "bg-[green-50]", border: "border-[#c6e8d4]", icon: CheckCircle, iconColor: "text-[green-600]" },
+  validation:  { bg: "bg-green-50", border: "border-[#c6e8d4]", icon: CheckCircle, iconColor: "text-green-600" },
   rejet:       { bg: "bg-red-50", border: "border-red-100", icon: XCircle, iconColor: "text-red-500" },
   action:      { bg: "bg-amber-50", border: "border-amber-100", icon: Info, iconColor: "text-amber-500" },
 };
@@ -26,7 +26,7 @@ export default function ChatBubble({ message }) {
     <div className={`rounded-xl border p-4 ${style.bg} ${style.border}`}>
       <div className="flex items-start gap-3">
         {/* Avatar */}
-        <div className="flex-shrink-0 w-8 h-8 rounded-full bg-[green-600] text-white text-xs font-bold flex items-center justify-center">
+        <div className="flex-shrink-0 w-8 h-8 rounded-full bg-green-600 text-white text-xs font-bold flex items-center justify-center">
           {auteur?.initiales || initials(auteur?.nom || "??")}
         </div>
 

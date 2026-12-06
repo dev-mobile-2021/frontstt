@@ -26,7 +26,7 @@ import SearchSelect from "../components/SearchSelect";
 
 // ─── helpers ────────────────────────────────────────────────────────────────
 function Spinner() {
-  return <Loader2 size={16} className="animate-spin text-[green-600]" />;
+  return <Loader2 size={16} className="animate-spin text-green-600" />;
 }
 
 function ConfirmDelete({ onConfirm, onCancel, loading }) {
@@ -162,7 +162,7 @@ function TabCircuit() {
         <select
           value={selectedModule ?? ""}
           onChange={e => { setSelectedModule(e.target.value); setShowForm(false); setEditId(null); }}
-          className="border border-line-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[green-600]/30 focus:border-[green-600]"
+          className="border border-line-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-green-600/30 focus:border-green-600"
         >
           {APP_MODULES.map(m => <option key={m.value} value={m.value}>{m.label}</option>)}
         </select>
@@ -179,7 +179,7 @@ function TabCircuit() {
         <p className="text-sm text-ink-500">{sortedEtapes.length} étape(s) configurée(s)</p>
         <button
           onClick={openNew}
-          className="flex items-center gap-1.5 text-xs text-[green-600] font-medium border border-[green-600] px-3 py-1.5 rounded-lg hover:bg-[green-50] transition-colors"
+          className="flex items-center gap-1.5 text-xs text-green-600 font-medium border border-green-600 px-3 py-1.5 rounded-lg hover:bg-green-50 transition-colors"
         >
           <Plus size={12} /> Ajouter une étape
         </button>
@@ -205,7 +205,7 @@ function TabCircuit() {
               <tr key={etape.id} className="hover:bg-surface-50">
                 <td className="px-4 py-3">
                   <div className="flex items-center gap-1">
-                    <span className="w-6 h-6 rounded-full bg-[green-600] text-white text-xs flex items-center justify-center font-bold">
+                    <span className="w-6 h-6 rounded-full bg-green-600 text-white text-xs flex items-center justify-center font-bold">
                       {etape.ordre}
                     </span>
                     <div className="flex flex-col">
@@ -233,7 +233,7 @@ function TabCircuit() {
                 <td className="px-4 py-3 text-sm text-ink-500">{etape.role?.designation ?? "—"}</td>
                 <td className="px-4 py-3">
                   {etape.actif
-                    ? <span className="flex items-center gap-1 text-xs bg-[green-50] text-[green-700] px-2 py-0.5 rounded-full font-medium w-fit"><CheckCircle size={10} /> Actif</span>
+                    ? <span className="flex items-center gap-1 text-xs bg-green-50 text-green-700 px-2 py-0.5 rounded-full font-medium w-fit"><CheckCircle size={10} /> Actif</span>
                     : <span className="text-xs bg-line-100 text-ink-400 px-2 py-0.5 rounded-full font-medium">Inactif</span>
                   }
                 </td>
@@ -246,7 +246,7 @@ function TabCircuit() {
                     />
                   ) : (
                     <div className="flex items-center gap-2">
-                      <button onClick={() => openEdit(etape)} className="text-ink-400 hover:text-[green-600]">
+                      <button onClick={() => openEdit(etape)} className="text-ink-400 hover:text-green-600">
                         <Edit2 size={14} />
                       </button>
                       <button onClick={() => setConfirmDeleteId(etape.id)} className="text-ink-400 hover:text-red-500">
@@ -279,7 +279,7 @@ function TabCircuit() {
                   <input
                     value={form.libelle}
                     onChange={e => setForm(f => ({ ...f, libelle: e.target.value }))}
-                    className="w-full border border-line-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[green-600]/30 focus:border-[green-600]"
+                    className="w-full border border-line-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-green-600/30 focus:border-green-600"
                     placeholder="Ex. Validation CT"
                   />
                 </div>
@@ -288,7 +288,7 @@ function TabCircuit() {
                   <input
                     value={form.profil_code}
                     onChange={e => setForm(f => ({ ...f, profil_code: e.target.value }))}
-                    className="w-full border border-line-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[green-600]/30 focus:border-[green-600]"
+                    className="w-full border border-line-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-green-600/30 focus:border-green-600"
                     placeholder="Ex. ct"
                   />
                 </div>
@@ -299,7 +299,7 @@ function TabCircuit() {
                     value={form.statut_avant}
                     onChange={e => setForm(f => ({ ...f, statut_avant: e.target.value }))}
                     placeholder="Ex. brouillon"
-                    className="w-full border border-line-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[green-600]/30 focus:border-[green-600]"
+                    className="w-full border border-line-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-green-600/30 focus:border-green-600"
                   />
                   <datalist id={`statuts-${selectedModule}-avant`}>
                     {statutsDisponibles.map(s => <option key={s} value={s} />)}
@@ -312,7 +312,7 @@ function TabCircuit() {
                     value={form.statut_apres}
                     onChange={e => setForm(f => ({ ...f, statut_apres: e.target.value }))}
                     placeholder="Ex. soumis"
-                    className="w-full border border-line-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[green-600]/30 focus:border-[green-600]"
+                    className="w-full border border-line-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-green-600/30 focus:border-green-600"
                   />
                   <datalist id={`statuts-${selectedModule}-apres`}>
                     {statutsDisponibles.map(s => <option key={s} value={s} />)}
@@ -323,7 +323,7 @@ function TabCircuit() {
                   <SearchSelect
                     value={form.role_id}
                     onChange={e => setForm(f => ({ ...f, role_id: e.target.value }))}
-                    className="w-full border border-line-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[green-600]/30 focus:border-[green-600]"
+                    className="w-full border border-line-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-green-600/30 focus:border-green-600"
                   >
                     <option value="">— Aucun —</option>
                     {roles.map(r => (
@@ -337,7 +337,7 @@ function TabCircuit() {
                     id="circuit-actif"
                     checked={form.actif}
                     onChange={e => setForm(f => ({ ...f, actif: e.target.checked }))}
-                    className="w-4 h-4 accent-[green-600]"
+                    className="w-4 h-4 accent-green-600"
                   />
                   <label htmlFor="circuit-actif" className="text-sm text-ink-700">Actif</label>
                 </div>
@@ -346,7 +346,7 @@ function TabCircuit() {
                 <button
                   onClick={handleSave}
                   disabled={saveMut.isPending || !form.libelle || !form.profil_code}
-                  className="flex-1 flex items-center justify-center gap-1.5 bg-[green-600] hover:bg-[green-700] text-white px-4 py-2 rounded-lg text-sm font-medium disabled:opacity-50"
+                  className="flex-1 flex items-center justify-center gap-1.5 bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg text-sm font-medium disabled:opacity-50"
                 >
                   {saveMut.isPending ? <Loader2 size={14} className="animate-spin" /> : <Save size={14} />}
                   Enregistrer
@@ -419,7 +419,7 @@ function TabParametres() {
         <button
           onClick={handleSaveAll}
           disabled={updateMut.isPending}
-          className="flex items-center gap-1.5 bg-[green-600] hover:bg-[green-700] text-white px-4 py-2 rounded-lg text-sm font-medium disabled:opacity-50"
+          className="flex items-center gap-1.5 bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg text-sm font-medium disabled:opacity-50"
         >
           {updateMut.isPending ? <Loader2 size={14} className="animate-spin" /> : <Save size={14} />}
           Enregistrer tout
@@ -445,20 +445,20 @@ function TabParametres() {
                       type="checkbox"
                       checked={edited[p.cle] === "1" || edited[p.cle] === true || edited[p.cle] === "true"}
                       onChange={e => setEdited(prev => ({ ...prev, [p.cle]: e.target.checked ? "1" : "0" }))}
-                      className="w-4 h-4 accent-[green-600]"
+                      className="w-4 h-4 accent-green-600"
                     />
                   ) : (
                     <input
                       type={p.type === "decimal" || p.type === "integer" ? "number" : "text"}
                       value={edited[p.cle] ?? ""}
                       onChange={e => setEdited(prev => ({ ...prev, [p.cle]: e.target.value }))}
-                      className="w-40 border border-line-200 rounded-lg px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-[green-600]/30 focus:border-[green-600]"
+                      className="w-40 border border-line-200 rounded-lg px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-green-600/30 focus:border-green-600"
                     />
                   )}
                   <button
                     onClick={() => handleSave(p)}
                     disabled={updateMut.isPending}
-                    className="flex items-center gap-1 border border-[green-600] text-[green-600] px-2.5 py-1.5 rounded-lg text-xs hover:bg-[green-50] disabled:opacity-50"
+                    className="flex items-center gap-1 border border-green-600 text-green-600 px-2.5 py-1.5 rounded-lg text-xs hover:bg-green-50 disabled:opacity-50"
                   >
                     <Save size={12} /> Sauvegarder
                   </button>
@@ -539,7 +539,7 @@ function TabUtilisateurs() {
     <div className="space-y-5 pt-4">
       <div className="flex items-center justify-between">
         <p className="text-sm text-ink-500">{users.length} utilisateur(s)</p>
-        <button onClick={openNew} className="flex items-center gap-1.5 text-xs text-[green-600] font-medium border border-[green-600] px-3 py-1.5 rounded-lg hover:bg-[green-50] transition-colors">
+        <button onClick={openNew} className="flex items-center gap-1.5 text-xs text-green-600 font-medium border border-green-600 px-3 py-1.5 rounded-lg hover:bg-green-50 transition-colors">
           <Plus size={12} /> Nouvel utilisateur
         </button>
       </div>
@@ -568,7 +568,7 @@ function TabUtilisateurs() {
                 <td className="px-4 py-3 text-sm text-ink-500">{u.role?.designation ?? "—"}</td>
                 <td className="px-4 py-3">
                   {u.etat == 1
-                    ? <span className="text-xs bg-[green-50] text-[green-700] px-2 py-0.5 rounded-full font-medium">Actif</span>
+                    ? <span className="text-xs bg-green-50 text-green-700 px-2 py-0.5 rounded-full font-medium">Actif</span>
                     : <span className="text-xs bg-red-50 text-red-600 px-2 py-0.5 rounded-full font-medium">Inactif</span>
                   }
                 </td>
@@ -581,7 +581,7 @@ function TabUtilisateurs() {
                     />
                   ) : (
                     <div className="flex items-center gap-2">
-                      <button onClick={() => openEdit(u)} className="text-ink-400 hover:text-[green-600]"><Edit2 size={14} /></button>
+                      <button onClick={() => openEdit(u)} className="text-ink-400 hover:text-green-600"><Edit2 size={14} /></button>
                       <button onClick={() => setConfirmDeleteId(u.id)} className="text-ink-400 hover:text-red-500"><Trash2 size={14} /></button>
                     </div>
                   )}
@@ -615,7 +615,7 @@ function TabUtilisateurs() {
                       type={type}
                       value={form[key]}
                       onChange={e => setForm(f => ({ ...f, [key]: e.target.value }))}
-                      className="w-full border border-line-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[green-600]/30 focus:border-[green-600]"
+                      className="w-full border border-line-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-green-600/30 focus:border-green-600"
                     />
                   </div>
                 ))}
@@ -624,7 +624,7 @@ function TabUtilisateurs() {
                   <SearchSelect
                     value={form.role_id}
                     onChange={e => setForm(f => ({ ...f, role_id: e.target.value }))}
-                    className="w-full border border-line-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[green-600]/30 focus:border-[green-600]"
+                    className="w-full border border-line-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-green-600/30 focus:border-green-600"
                   >
                     <option value="">— Choisir un rôle —</option>
                     {roles.map(r => <option key={r.id} value={r.id}>{r.designation}</option>)}
@@ -635,7 +635,7 @@ function TabUtilisateurs() {
                 <button
                   onClick={handleSave}
                   disabled={saveMut.isPending || !form.login || !form.nom}
-                  className="flex-1 flex items-center justify-center gap-1.5 bg-[green-600] hover:bg-[green-700] text-white px-4 py-2 rounded-lg text-sm font-medium disabled:opacity-50"
+                  className="flex-1 flex items-center justify-center gap-1.5 bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg text-sm font-medium disabled:opacity-50"
                 >
                   {saveMut.isPending ? <Loader2 size={14} className="animate-spin" /> : <Save size={14} />}
                   Enregistrer
@@ -696,7 +696,7 @@ function TabRoles() {
     <div className="space-y-5 pt-4">
       <div className="flex items-center justify-between">
         <p className="text-sm text-ink-500">{roles.length} rôle(s)</p>
-        <button onClick={openNew} className="flex items-center gap-1.5 text-xs text-[green-600] font-medium border border-[green-600] px-3 py-1.5 rounded-lg hover:bg-[green-50] transition-colors">
+        <button onClick={openNew} className="flex items-center gap-1.5 text-xs text-green-600 font-medium border border-green-600 px-3 py-1.5 rounded-lg hover:bg-green-50 transition-colors">
           <Plus size={12} /> Nouveau rôle
         </button>
       </div>
@@ -730,7 +730,7 @@ function TabRoles() {
                     />
                   ) : (
                     <div className="flex items-center gap-2">
-                      <button onClick={() => openEdit(r)} className="text-ink-400 hover:text-[green-600]"><Edit2 size={14} /></button>
+                      <button onClick={() => openEdit(r)} className="text-ink-400 hover:text-green-600"><Edit2 size={14} /></button>
                       <button onClick={() => setConfirmDeleteId(r.id)} className="text-ink-400 hover:text-red-500"><Trash2 size={14} /></button>
                     </div>
                   )}
@@ -756,7 +756,7 @@ function TabRoles() {
                   <input
                     value={form.designation}
                     onChange={e => setForm(f => ({ ...f, designation: e.target.value }))}
-                    className="w-full border border-line-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[green-600]/30 focus:border-[green-600]"
+                    className="w-full border border-line-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-green-600/30 focus:border-green-600"
                     placeholder="Ex. Directeur Général"
                   />
                 </div>
@@ -765,7 +765,7 @@ function TabRoles() {
                   <input
                     value={form.description}
                     onChange={e => setForm(f => ({ ...f, description: e.target.value }))}
-                    className="w-full border border-line-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[green-600]/30 focus:border-[green-600]"
+                    className="w-full border border-line-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-green-600/30 focus:border-green-600"
                     placeholder="Description du rôle"
                   />
                 </div>
@@ -774,7 +774,7 @@ function TabRoles() {
                 <button
                   onClick={handleSave}
                   disabled={saveMut.isPending || !form.designation}
-                  className="flex-1 flex items-center justify-center gap-1.5 bg-[green-600] hover:bg-[green-700] text-white px-4 py-2 rounded-lg text-sm font-medium disabled:opacity-50"
+                  className="flex-1 flex items-center justify-center gap-1.5 bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg text-sm font-medium disabled:opacity-50"
                 >
                   {saveMut.isPending ? <Loader2 size={14} className="animate-spin" /> : <Save size={14} />}
                   Enregistrer
@@ -918,20 +918,20 @@ function TabBaremeGeneral() {
               <label className="text-xs text-ink-500 block mb-1">Unité</label>
               <input list="unites-bareme" value={nouveau.unite} onChange={e => setNouveau(n => ({ ...n, unite: e.target.value.toUpperCase() }))}
                 placeholder="Unité X3"
-                className="w-full border border-line-200 rounded-lg px-3 py-2 text-sm uppercase focus:ring-2 focus:ring-[green-600]/30 focus:border-[green-600] outline-none" />
+                className="w-full border border-line-200 rounded-lg px-3 py-2 text-sm uppercase focus:ring-2 focus:ring-green-600/30 focus:border-green-600 outline-none" />
             </div>
             <div>
               <label className="text-xs text-ink-500 block mb-1">Prix de base (FCFA)</label>
               <input type="number" min="0" step="any" value={nouveau.prix} onChange={e => setNouveau(n => ({ ...n, prix: e.target.value }))}
-                className="w-full border border-line-200 rounded-lg px-3 py-2 text-sm text-right focus:ring-2 focus:ring-[green-600]/30 focus:border-[green-600] outline-none" />
+                className="w-full border border-line-200 rounded-lg px-3 py-2 text-sm text-right focus:ring-2 focus:ring-green-600/30 focus:border-green-600 outline-none" />
             </div>
             <div>
               <label className="text-xs text-ink-500 block mb-1">Date d'effet (option)</label>
               <input type="date" value={nouveau.date_effet} onChange={e => setNouveau(n => ({ ...n, date_effet: e.target.value }))}
-                className="w-full border border-line-200 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-[green-600]/30 focus:border-[green-600] outline-none" />
+                className="w-full border border-line-200 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-green-600/30 focus:border-green-600 outline-none" />
             </div>
             <button onClick={handleAdd} disabled={addMut.isPending}
-              className="inline-flex items-center gap-1.5 bg-[green-600] text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-[green-700] disabled:opacity-60">
+              className="inline-flex items-center gap-1.5 bg-green-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-green-700 disabled:opacity-60">
               {addMut.isPending ? <Loader2 size={14} className="animate-spin" /> : <Plus size={14} />} Ajouter
             </button>
           </div>
@@ -942,7 +942,7 @@ function TabBaremeGeneral() {
         <div className="relative w-72">
           <Search size={13} className="absolute left-3 top-1/2 -translate-y-1/2 text-ink-400" />
           <input value={search} onChange={e => setSearch(e.target.value)} placeholder="Rechercher…"
-            className="w-full pl-8 pr-3 py-1.5 border border-line-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[green-600]/30 focus:border-[green-600]" />
+            className="w-full pl-8 pr-3 py-1.5 border border-line-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-green-600/30 focus:border-green-600" />
         </div>
         <span className="text-xs text-ink-400">{lignes.length} article{lignes.length > 1 ? "s" : ""}</span>
         <div className="ml-auto flex items-center gap-2">
@@ -953,7 +953,7 @@ function TabBaremeGeneral() {
           </button>
           {peutModifier && (
             <button onClick={() => setShowImport(true)}
-              className="inline-flex items-center gap-1.5 text-sm text-[green-600] font-medium border border-[green-600]/40 px-3 py-1.5 rounded-lg hover:bg-[green-50]">
+              className="inline-flex items-center gap-1.5 text-sm text-green-600 font-medium border border-green-600/40 px-3 py-1.5 rounded-lg hover:bg-green-50">
               <Upload size={14} /> Importer un fichier
             </button>
           )}
@@ -1011,7 +1011,7 @@ function TabBaremeGeneral() {
                   <td className="px-3 py-3 text-ink-500">
                     {editing === l.id ? (
                       <input list="unites-bareme" value={edit.unite} onChange={e => setEdit(v => ({ ...v, unite: e.target.value.toUpperCase() }))}
-                        className="w-20 border border-line-200 rounded-lg px-2 py-1 text-sm uppercase focus:ring-2 focus:ring-[green-600] outline-none" />
+                        className="w-20 border border-line-200 rounded-lg px-2 py-1 text-sm uppercase focus:ring-2 focus:ring-green-600 outline-none" />
                     ) : (
                       <>
                         {l.unite}
@@ -1025,7 +1025,7 @@ function TabBaremeGeneral() {
                   <td className="px-3 py-3 text-right">
                     {editing === l.id ? (
                       <input type="number" min="0" step="any" value={edit.prix} autoFocus onChange={e => setEdit(v => ({ ...v, prix: e.target.value }))}
-                        className="w-28 border border-line-200 rounded-lg px-2 py-1 text-sm text-right focus:ring-2 focus:ring-[green-600] outline-none" />
+                        className="w-28 border border-line-200 rounded-lg px-2 py-1 text-sm text-right focus:ring-2 focus:ring-green-600 outline-none" />
                     ) : (
                       <span className="font-mono font-semibold text-ink-900">{fmtPrix(l.prix)}</span>
                     )}
@@ -1046,7 +1046,7 @@ function TabBaremeGeneral() {
                     <div className="flex items-center justify-end gap-1.5">
                       {editing === l.id ? (
                         <>
-                          <button onClick={() => handleSavePrix(l)} disabled={prixMut.isPending} className="p-1.5 rounded bg-[green-600] text-white hover:bg-[green-700]"><Save size={13} /></button>
+                          <button onClick={() => handleSavePrix(l)} disabled={prixMut.isPending} className="p-1.5 rounded bg-green-600 text-white hover:bg-green-700"><Save size={13} /></button>
                           <button onClick={() => setEditing(null)} className="p-1.5 rounded border border-line-200 text-ink-500 hover:bg-surface-50"><X size={13} /></button>
                         </>
                       ) : (
@@ -1058,7 +1058,7 @@ function TabBaremeGeneral() {
                           {peutModifier && (
                             <>
                               <button onClick={() => { setEditing(l.id); setEdit({ prix: String(l.prix ?? ""), unite: l.unite ?? "", date_effet: "", motif: "" }); }} title="Modifier le prix"
-                                className="p-1.5 rounded-lg border border-line-200 text-ink-500 hover:text-[green-600] hover:bg-surface-50"><Edit2 size={13} /></button>
+                                className="p-1.5 rounded-lg border border-line-200 text-ink-500 hover:text-green-600 hover:bg-surface-50"><Edit2 size={13} /></button>
                               {confirmRetrait === l.id ? (
                                 <ConfirmDelete onConfirm={() => handleRetrait(l.id)} onCancel={() => setConfirmRetrait(null)} loading={removeMut.isPending} />
                               ) : (
@@ -1109,12 +1109,12 @@ function TabArticlesX3() {
           placeholder="Code ou désignation…"
           value={search}
           onChange={e => setSearch(e.target.value)}
-          className="border border-line-200 rounded-lg px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-[green-600]/30 focus:border-[green-600] w-64"
+          className="border border-line-200 rounded-lg px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-green-600/30 focus:border-green-600 w-64"
         />
         <SearchSelect
           value={classe}
           onChange={e => setClasse(e.target.value)}
-          className="border border-line-200 rounded-lg px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-[green-600]/30 focus:border-[green-600]"
+          className="border border-line-200 rounded-lg px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-green-600/30 focus:border-green-600"
         >
           <option value="">Toutes les classes</option>
           {CLASSES_X3.map(c => <option key={c} value={c}>{c}</option>)}
@@ -1173,7 +1173,7 @@ function ChantierSearchSelect({ value, onChange, chantiers, placeholder = "Tous 
   return (
     <div ref={ref} className="relative w-72">
       <button type="button" onClick={() => setOpen(o => !o)}
-        className="w-full flex items-center justify-between border border-line-200 rounded-lg px-3 py-2 text-sm bg-white hover:border-[green-600] focus:outline-none focus:ring-2 focus:ring-[green-600] transition-colors">
+        className="w-full flex items-center justify-between border border-line-200 rounded-lg px-3 py-2 text-sm bg-white hover:border-green-600 focus:outline-none focus:ring-2 focus:ring-green-600 transition-colors">
         <span className={selected ? "text-ink-900 truncate" : "text-ink-400"}>
           {selected ? `${selected.code_x3 ?? selected.code} — ${selected.designation}` : `— ${placeholder} —`}
         </span>
@@ -1196,7 +1196,7 @@ function ChantierSearchSelect({ value, onChange, chantiers, placeholder = "Tous 
               const code = c.code_x3 ?? c.code;
               return (
                 <li key={c.id} onClick={() => { onChange(code); setOpen(false); setSearch(""); }}
-                  className={`px-3 py-2 text-sm cursor-pointer hover:bg-green-50 hover:text-[green-600] transition-colors ${value === code ? "bg-green-50 text-[green-600] font-medium" : "text-ink-700"}`}>
+                  className={`px-3 py-2 text-sm cursor-pointer hover:bg-green-50 hover:text-green-600 transition-colors ${value === code ? "bg-green-50 text-green-600 font-medium" : "text-ink-700"}`}>
                   <span className="font-mono text-xs text-ink-400 mr-2">{code}</span>{c.designation}
                 </li>
               );
@@ -1277,7 +1277,7 @@ function TabMtxUpload() {
         <div className="flex items-center gap-2">
           <ChantierSearchSelect value={chantierCode} onChange={setChantierCode} chantiers={chantiers} placeholder="Sélectionner un chantier" />
           <button onClick={() => inputRef.current?.click()} disabled={uploading || !chantierCode}
-            className="inline-flex items-center gap-2 bg-[green-600] hover:bg-[green-700] text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors disabled:opacity-40">
+            className="inline-flex items-center gap-2 bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors disabled:opacity-40">
             {uploading ? <Loader2 size={14} className="animate-spin" /> : <Upload size={14} />}
             Uploader
           </button>
@@ -1291,8 +1291,8 @@ function TabMtxUpload() {
         onDragOver={e => { e.preventDefault(); setDragOver(true); }}
         onDragLeave={() => setDragOver(false)}
         onDrop={e => { e.preventDefault(); setDragOver(false); handleUpload(e.dataTransfer.files); }}
-        className={`border-2 border-dashed rounded-xl p-8 text-center transition-colors ${dragOver && chantierCode ? "border-[green-600] bg-green-50" : "border-line-200 bg-surface-50"}`}>
-        <FolderOpen size={28} className={`mx-auto mb-2 ${dragOver && chantierCode ? "text-[green-600]" : "text-ink-300"}`} />
+        className={`border-2 border-dashed rounded-xl p-8 text-center transition-colors ${dragOver && chantierCode ? "border-green-600 bg-green-50" : "border-line-200 bg-surface-50"}`}>
+        <FolderOpen size={28} className={`mx-auto mb-2 ${dragOver && chantierCode ? "text-green-600" : "text-ink-300"}`} />
         <p className="text-sm text-ink-400">{chantierCode ? "Glissez-déposez le fichier Excel ici" : "Sélectionnez d'abord un chantier"}</p>
       </div>
 
@@ -1400,7 +1400,7 @@ function TabBtDocuments() {
           <p className="text-xs text-ink-400 mt-0.5">Format attendu : <span className="font-mono bg-line-100 px-1 rounded">CODE_CHANTIER_CODE_SOUSTRAITANT_YYYY-MM.pdf</span></p>
         </div>
         <button onClick={() => inputRef.current?.click()} disabled={uploading}
-          className="inline-flex items-center gap-2 bg-[green-600] hover:bg-[green-700] text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors disabled:opacity-50">
+          className="inline-flex items-center gap-2 bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors disabled:opacity-50">
           {uploading ? <Loader2 size={14} className="animate-spin" /> : <Upload size={14} />}
           Uploader des BT
         </button>
@@ -1413,8 +1413,8 @@ function TabBtDocuments() {
         onDragOver={e => { e.preventDefault(); setDragOver(true); }}
         onDragLeave={() => setDragOver(false)}
         onDrop={e => { e.preventDefault(); setDragOver(false); handleUpload(e.dataTransfer.files); }}
-        className={`border-2 border-dashed rounded-xl p-8 text-center transition-colors ${dragOver ? "border-[green-600] bg-green-50" : "border-line-200 bg-surface-50"}`}>
-        <FolderOpen size={28} className={`mx-auto mb-2 ${dragOver ? "text-[green-600]" : "text-ink-300"}`} />
+        className={`border-2 border-dashed rounded-xl p-8 text-center transition-colors ${dragOver ? "border-green-600 bg-green-50" : "border-line-200 bg-surface-50"}`}>
+        <FolderOpen size={28} className={`mx-auto mb-2 ${dragOver ? "text-green-600" : "text-ink-300"}`} />
         <p className="text-sm text-ink-400">Glissez-déposez vos fichiers PDF ici</p>
       </div>
 
@@ -1439,7 +1439,7 @@ function TabBtDocuments() {
                 </div>
                 <div className="flex items-center gap-2">
                   <button onClick={() => handleDownload(doc)}
-                    className="p-1.5 text-ink-400 hover:text-[green-600] hover:bg-green-50 rounded-lg transition-colors">
+                    className="p-1.5 text-ink-400 hover:text-green-600 hover:bg-green-50 rounded-lg transition-colors">
                     <Download size={14} />
                   </button>
                   <button onClick={() => deleteMut.mutate(doc.id)}
@@ -1499,7 +1499,7 @@ function TabPermissions() {
                   checked={role.actif}
                   disabled={role.designation === "Admin" || updateMut.isPending}
                   onChange={e => toggleRole(perm.cle, role.designation, e.target.checked)}
-                  className="w-4 h-4 accent-[green-600] cursor-pointer"
+                  className="w-4 h-4 accent-green-600 cursor-pointer"
                 />
                 <span className={`text-sm ${role.actif ? "text-ink-900 font-medium" : "text-ink-400"}`}>
                   {role.designation}

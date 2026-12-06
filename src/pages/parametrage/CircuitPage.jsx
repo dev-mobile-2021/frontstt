@@ -113,7 +113,7 @@ export default function CircuitPage() {
             <SearchSelect
               value={selectedModule}
               onChange={e => { setSelectedModule(e.target.value); setShowForm(false); setEditId(null); }}
-              className="border border-line-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[green-600]/30 focus:border-[green-600]"
+              className="border border-line-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-green-600/30 focus:border-green-600"
             >
               {MODULES.map(m => <option key={m.value} value={m.value}>{m.label}</option>)}
             </SearchSelect>
@@ -130,7 +130,7 @@ export default function CircuitPage() {
             <p className="text-sm text-ink-500">{sortedEtapes.length} étape(s) configurée(s)</p>
             <button
               onClick={openNew}
-              className="flex items-center gap-1.5 text-xs text-[green-600] font-medium border border-[green-600] px-3 py-1.5 rounded-lg hover:bg-[green-50] transition-colors"
+              className="flex items-center gap-1.5 text-xs text-green-600 font-medium border border-green-600 px-3 py-1.5 rounded-lg hover:bg-green-50 transition-colors"
             >
               <Plus size={12} /> Ajouter une étape
             </button>
@@ -156,7 +156,7 @@ export default function CircuitPage() {
                   <tr key={etape.id} className="hover:bg-surface-50">
                     <td className="px-4 py-3">
                       <div className="flex items-center gap-1">
-                        <span className="w-6 h-6 rounded-full bg-[green-600] text-white text-xs flex items-center justify-center font-bold">
+                        <span className="w-6 h-6 rounded-full bg-green-600 text-white text-xs flex items-center justify-center font-bold">
                           {etape.ordre}
                         </span>
                         <div className="flex flex-col">
@@ -184,7 +184,7 @@ export default function CircuitPage() {
                     <td className="px-4 py-3 text-sm text-ink-500">{etape.role?.designation ?? "—"}</td>
                     <td className="px-4 py-3">
                       {etape.actif
-                        ? <span className="flex items-center gap-1 text-xs bg-[green-50] text-[green-700] px-2 py-0.5 rounded-full font-medium w-fit"><CheckCircle size={10} /> Actif</span>
+                        ? <span className="flex items-center gap-1 text-xs bg-green-50 text-green-700 px-2 py-0.5 rounded-full font-medium w-fit"><CheckCircle size={10} /> Actif</span>
                         : <span className="text-xs bg-line-100 text-ink-400 px-2 py-0.5 rounded-full font-medium">Inactif</span>
                       }
                     </td>
@@ -197,7 +197,7 @@ export default function CircuitPage() {
                         />
                       ) : (
                         <div className="flex items-center gap-2">
-                          <button onClick={() => openEdit(etape)} className="text-ink-400 hover:text-[green-600]">
+                          <button onClick={() => openEdit(etape)} className="text-ink-400 hover:text-green-600">
                             <Edit2 size={14} />
                           </button>
                           <button onClick={() => setConfirmDeleteId(etape.id)} className="text-ink-400 hover:text-red-500">
@@ -230,7 +230,7 @@ export default function CircuitPage() {
                       <input
                         value={form.libelle}
                         onChange={e => setForm(f => ({ ...f, libelle: e.target.value }))}
-                        className="w-full border border-line-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[green-600]/30 focus:border-[green-600]"
+                        className="w-full border border-line-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-green-600/30 focus:border-green-600"
                         placeholder="Ex. Validation CT"
                       />
                     </div>
@@ -239,7 +239,7 @@ export default function CircuitPage() {
                       <input
                         value={form.profil_code}
                         onChange={e => setForm(f => ({ ...f, profil_code: e.target.value }))}
-                        className="w-full border border-line-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[green-600]/30 focus:border-[green-600]"
+                        className="w-full border border-line-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-green-600/30 focus:border-green-600"
                         placeholder="Ex. ct"
                       />
                     </div>
@@ -248,7 +248,7 @@ export default function CircuitPage() {
                       <SearchSelect
                         value={form.statut_avant}
                         onChange={e => setForm(f => ({ ...f, statut_avant: e.target.value }))}
-                        className="w-full border border-line-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[green-600]/30 focus:border-[green-600]"
+                        className="w-full border border-line-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-green-600/30 focus:border-green-600"
                       >
                         <option value="">— Choisir —</option>
                         {(MODULE_STATUTS[selectedModule] ?? []).map(s => (
@@ -261,7 +261,7 @@ export default function CircuitPage() {
                       <SearchSelect
                         value={form.statut_apres}
                         onChange={e => setForm(f => ({ ...f, statut_apres: e.target.value }))}
-                        className="w-full border border-line-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[green-600]/30 focus:border-[green-600]"
+                        className="w-full border border-line-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-green-600/30 focus:border-green-600"
                       >
                         <option value="">— Choisir —</option>
                         {(MODULE_STATUTS[selectedModule] ?? []).map(s => (
@@ -274,7 +274,7 @@ export default function CircuitPage() {
                       <SearchSelect
                         value={form.role_id}
                         onChange={e => setForm(f => ({ ...f, role_id: e.target.value }))}
-                        className="w-full border border-line-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[green-600]/30 focus:border-[green-600]"
+                        className="w-full border border-line-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-green-600/30 focus:border-green-600"
                       >
                         <option value="">— Aucun —</option>
                         {roles.map(r => (
@@ -288,7 +288,7 @@ export default function CircuitPage() {
                         id="circuit-actif"
                         checked={form.actif}
                         onChange={e => setForm(f => ({ ...f, actif: e.target.checked }))}
-                        className="w-4 h-4 accent-[green-600]"
+                        className="w-4 h-4 accent-green-600"
                       />
                       <label htmlFor="circuit-actif" className="text-sm text-ink-700">Actif</label>
                     </div>
@@ -297,7 +297,7 @@ export default function CircuitPage() {
                     <button
                       onClick={handleSave}
                       disabled={saveMut.isPending || !form.libelle || !form.profil_code}
-                      className="flex-1 flex items-center justify-center gap-1.5 bg-[green-600] hover:bg-[green-700] text-white px-4 py-2 rounded-lg text-sm font-medium disabled:opacity-50"
+                      className="flex-1 flex items-center justify-center gap-1.5 bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg text-sm font-medium disabled:opacity-50"
                     >
                       {saveMut.isPending ? <Loader2 size={14} className="animate-spin" /> : <Save size={14} />}
                       Enregistrer

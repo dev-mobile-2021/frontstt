@@ -22,7 +22,7 @@ const STATUTS = [
 ];
 
 
-function ProgressBar({ pct, color = "bg-[green-600]" }) {
+function ProgressBar({ pct, color = "bg-green-600" }) {
   const p = Math.min(100, Math.max(0, pct || 0));
   return (
     <div className="h-1.5 bg-line-100 rounded-full overflow-hidden">
@@ -40,12 +40,12 @@ function ChantierCard({ chantier, onClick }) {
 
   return (
     <div onClick={onClick}
-      className="bg-white border border-line-200 rounded-xl p-5 hover:border-[green-600] hover:shadow-md cursor-pointer transition-all duration-200 group flex flex-col gap-3">
+      className="bg-white border border-line-200 rounded-xl p-5 hover:border-green-600 hover:shadow-md cursor-pointer transition-all duration-200 group flex flex-col gap-3">
       {/* Header */}
       <div className="flex items-start justify-between gap-2">
         <div className="min-w-0">
           <span className="text-xs text-ink-400 font-mono">{chantier.code}</span>
-          <h3 className="text-sm font-bold text-ink-900 mt-0.5 group-hover:text-[green-600] transition-colors line-clamp-2">
+          <h3 className="text-sm font-bold text-ink-900 mt-0.5 group-hover:text-green-600 transition-colors line-clamp-2">
             {chantier.designation}
           </h3>
         </div>
@@ -72,9 +72,9 @@ function ChantierCard({ chantier, onClick }) {
       <div className="space-y-1 pt-1 border-t border-line-100">
         <div className="flex justify-between text-xs">
           <span className="text-ink-500">STT engagé</span>
-          <span className={`font-semibold ${sttPct > 90 ? "text-amber-600" : "text-[green-600]"}`}>{sttPct}%</span>
+          <span className={`font-semibold ${sttPct > 90 ? "text-amber-600" : "text-green-600"}`}>{sttPct}%</span>
         </div>
-        <ProgressBar pct={sttPct} color={sttPct > 90 ? "bg-amber-400" : "bg-[green-600]"} />
+        <ProgressBar pct={sttPct} color={sttPct > 90 ? "bg-amber-400" : "bg-green-600"} />
         <div className="flex justify-between text-xs text-ink-400 gap-2">
           <MoneyDisplay amount={sttEngage} variant="small" className="truncate min-w-0" />
           <MoneyDisplay amount={budgetTotal} variant="small" className="whitespace-nowrap" />
@@ -135,7 +135,7 @@ export default function ChantiersListPage() {
         subtitle={isLoading ? "Chargement…" : `${meta.total ?? 0} chantier${(meta.total ?? 0) !== 1 ? "s" : ""}`}
         action={
           <button onClick={openModal}
-            className="inline-flex items-center gap-2 bg-[green-600] text-white px-5 py-2.5 rounded-lg text-sm font-medium hover:bg-[green-700] transition-colors">
+            className="inline-flex items-center gap-2 bg-green-600 text-white px-5 py-2.5 rounded-lg text-sm font-medium hover:bg-green-700 transition-colors">
             <Plus size={16} /> Ajouter depuis Sage X3
           </button>
         }
@@ -151,16 +151,16 @@ export default function ChantiersListPage() {
             <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-ink-400" />
             <input placeholder="Nom, code, région, directeur ou conducteur de travaux…"
               value={search} onChange={e => setSearch(e.target.value)}
-              className="w-full pl-9 pr-4 py-2 border border-line-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[green-600]/30 focus:border-[green-600]" />
+              className="w-full pl-9 pr-4 py-2 border border-line-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-green-600/30 focus:border-green-600" />
           </div>
           <SearchSelect value={statut} onChange={e => { setStatut(e.target.value); setPage(1); }}
-            className="border border-line-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[green-600]/30">
+            className="border border-line-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-green-600/30">
             <option value="">Tous les statuts</option>
             {STATUTS.map(s => <option key={s.value} value={s.value}>{s.label}</option>)}
           </SearchSelect>
           {hasFilter && (
             <button onClick={() => { setSearch(""); setStatut(""); setPage(1); }}
-              className="flex items-center gap-1 text-sm text-ink-500 hover:text-[green-600] transition-colors">
+              className="flex items-center gap-1 text-sm text-ink-500 hover:text-green-600 transition-colors">
               <RotateCcw size={13} /> Réinitialiser
             </button>
           )}

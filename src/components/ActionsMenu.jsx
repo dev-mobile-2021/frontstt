@@ -71,7 +71,7 @@ export default function ActionsMenu({ items = [], label = "Actions" }) {
         aria-expanded={open}
         title={label}
         className={`inline-flex items-center justify-center w-8 h-8 rounded-lg border transition-colors ${
-          open ? "bg-[green-50] border-[green-600]/40 text-[green-600]" : "border-line-200 text-ink-500 hover:bg-surface-50 hover:text-ink-900"
+          open ? "bg-green-50 border-green-600/40 text-green-600" : "border-line-200 text-ink-500 hover:bg-surface-50 hover:text-ink-900"
         }`}
       >
         <MoreVertical size={16} />
@@ -101,7 +101,7 @@ export default function ActionsMenu({ items = [], label = "Actions" }) {
                     ? "text-ink-300 cursor-not-allowed"
                     : it.danger
                       ? "text-red-600 hover:bg-red-50"
-                      : "text-ink-700 hover:bg-[green-50]"
+                      : "text-ink-700 hover:bg-green-50"
                 }`}
               >
                 {Icon && <Icon size={15} className="mt-0.5 flex-shrink-0" />}

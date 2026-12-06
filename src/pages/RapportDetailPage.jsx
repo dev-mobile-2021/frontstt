@@ -134,7 +134,7 @@ function FilterPanel({ filterKeys, filters, onChange }) {
         <SlidersHorizontal size={14} className="text-ink-400" />
         <span className="text-xs font-semibold text-ink-500">Filtres</span>
         {activeCount > 0 && (
-          <span className="text-xs bg-[green-600] text-white px-2 py-0.5 rounded-full font-semibold">{activeCount} actif{activeCount > 1 ? "s" : ""}</span>
+          <span className="text-xs bg-green-600 text-white px-2 py-0.5 rounded-full font-semibold">{activeCount} actif{activeCount > 1 ? "s" : ""}</span>
         )}
         {activeCount > 0 && (
           <button
@@ -153,7 +153,7 @@ function FilterPanel({ filterKeys, filters, onChange }) {
               <SearchSelect
                 value={filters.chantier_id}
                 onChange={e => onChange({ chantier_id: e.target.value })}
-                className="appearance-none pl-3 pr-8 py-2 text-sm border border-line-200 rounded-lg bg-white min-w-[180px] focus:outline-none focus:ring-2 focus:ring-[green-600]/30 focus:border-[green-600]"
+                className="appearance-none pl-3 pr-8 py-2 text-sm border border-line-200 rounded-lg bg-white min-w-[180px] focus:outline-none focus:ring-2 focus:ring-green-600/30 focus:border-green-600"
               >
                 <option value="">Tous les chantiers</option>
                 {chantiers.map(c => <option key={c.id} value={c.id}>{c.designation}</option>)}
@@ -170,7 +170,7 @@ function FilterPanel({ filterKeys, filters, onChange }) {
               <SearchSelect
                 value={filters.soustraitant_id}
                 onChange={e => onChange({ soustraitant_id: e.target.value })}
-                className="appearance-none pl-3 pr-8 py-2 text-sm border border-line-200 rounded-lg bg-white min-w-[180px] focus:outline-none focus:ring-2 focus:ring-[green-600]/30 focus:border-[green-600]"
+                className="appearance-none pl-3 pr-8 py-2 text-sm border border-line-200 rounded-lg bg-white min-w-[180px] focus:outline-none focus:ring-2 focus:ring-green-600/30 focus:border-green-600"
               >
                 <option value="">Tous les sous-traitants</option>
                 {stts.map(s => <option key={s.id} value={s.id}>{s.raison_sociale}</option>)}
@@ -188,7 +188,7 @@ function FilterPanel({ filterKeys, filters, onChange }) {
               value={filters.annee}
               onChange={e => onChange({ annee: e.target.value })}
               min="2020" max="2099"
-              className="w-24 px-3 py-2 text-sm border border-line-200 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-[green-600]/30 focus:border-[green-600]"
+              className="w-24 px-3 py-2 text-sm border border-line-200 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-green-600/30 focus:border-green-600"
             />
           </div>
         )}
@@ -200,7 +200,7 @@ function FilterPanel({ filterKeys, filters, onChange }) {
               type="date"
               value={filters.date_debut}
               onChange={e => onChange({ date_debut: e.target.value })}
-              className="px-3 py-2 text-sm border border-line-200 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-[green-600]/30 focus:border-[green-600]"
+              className="px-3 py-2 text-sm border border-line-200 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-green-600/30 focus:border-green-600"
             />
           </div>
         )}
@@ -212,7 +212,7 @@ function FilterPanel({ filterKeys, filters, onChange }) {
               type="date"
               value={filters.date_fin}
               onChange={e => onChange({ date_fin: e.target.value })}
-              className="px-3 py-2 text-sm border border-line-200 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-[green-600]/30 focus:border-[green-600]"
+              className="px-3 py-2 text-sm border border-line-200 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-green-600/30 focus:border-green-600"
             />
           </div>
         )}
@@ -221,7 +221,7 @@ function FilterPanel({ filterKeys, filters, onChange }) {
           <div>
             <label className="block text-xs text-ink-500 mb-1">Mois début</label>
             <input type="month" value={filters.mois_debut} onChange={e => onChange({ mois_debut: e.target.value })}
-              className="pl-3 pr-3 py-2 text-sm border border-line-200 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-[green-600]/30 focus:border-[green-600]" />
+              className="pl-3 pr-3 py-2 text-sm border border-line-200 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-green-600/30 focus:border-green-600" />
           </div>
         )}
 
@@ -229,7 +229,7 @@ function FilterPanel({ filterKeys, filters, onChange }) {
           <div>
             <label className="block text-xs text-ink-500 mb-1">Mois fin</label>
             <input type="month" value={filters.mois_fin} onChange={e => onChange({ mois_fin: e.target.value })}
-              className="pl-3 pr-3 py-2 text-sm border border-line-200 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-[green-600]/30 focus:border-[green-600]" />
+              className="pl-3 pr-3 py-2 text-sm border border-line-200 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-green-600/30 focus:border-green-600" />
           </div>
         )}
 
@@ -240,7 +240,7 @@ function FilterPanel({ filterKeys, filters, onChange }) {
               <SearchSelect
                 value={filters.statut_circuit}
                 onChange={e => onChange({ statut_circuit: e.target.value })}
-                className="appearance-none pl-3 pr-8 py-2 text-sm border border-line-200 rounded-lg bg-white min-w-[220px] focus:outline-none focus:ring-2 focus:ring-[green-600]/30 focus:border-[green-600]"
+                className="appearance-none pl-3 pr-8 py-2 text-sm border border-line-200 rounded-lg bg-white min-w-[220px] focus:outline-none focus:ring-2 focus:ring-green-600/30 focus:border-green-600"
               >
                 <option value="">Toutes les étapes</option>
                 {STATUT_CIRCUIT_OPTIONS.map(o => <option key={o.value} value={o.value}>{o.label}</option>)}
@@ -277,7 +277,7 @@ function RamNote() {
 function TableFoot({ cols, totals }) {
   return (
     <tfoot>
-      <tr className="bg-[green-50] border-t-2 border-[green-600]">
+      <tr className="bg-green-50 border-t-2 border-green-600">
         {totals.map((cell, i) => (
           <td key={i} className="px-4 py-3 font-bold text-sm">
             {cell}
@@ -331,15 +331,15 @@ function ViewR1({ filters }) {
                 <td className="px-4 py-3"><MoneyDisplay amount={r.engage} variant="small" className="font-semibold" /></td>
                 <td className="px-4 py-3">
                   <MoneyDisplay amount={r.reste} variant="small"
-                    className={r.reste < 0 ? "text-red-600 font-semibold" : "text-[green-600] font-semibold"} />
+                    className={r.reste < 0 ? "text-red-600 font-semibold" : "text-green-600 font-semibold"} />
                 </td>
                 <td className="px-4 py-3">
                   <div className="flex items-center gap-2">
                     <div className="w-24 h-1.5 bg-line-100 rounded-full overflow-hidden">
-                      <div className={`h-full rounded-full ${r.pct > 100 ? "bg-red-500" : r.pct > 80 ? "bg-amber-500" : "bg-[green-600]"}`}
+                      <div className={`h-full rounded-full ${r.pct > 100 ? "bg-red-500" : r.pct > 80 ? "bg-amber-500" : "bg-green-600"}`}
                         style={{ width: `${Math.min(100, r.pct)}%` }} />
                     </div>
-                    <span className={`text-xs font-bold w-8 ${r.pct > 100 ? "text-red-600" : r.pct > 80 ? "text-amber-600" : "text-[green-600]"}`}>{r.pct}%</span>
+                    <span className={`text-xs font-bold w-8 ${r.pct > 100 ? "text-red-600" : r.pct > 80 ? "text-amber-600" : "text-green-600"}`}>{r.pct}%</span>
                   </div>
                 </td>
               </tr>
@@ -350,8 +350,8 @@ function ViewR1({ filters }) {
               <span className="text-ink-900">TOTAL</span>,
               <MoneyDisplay amount={totB} variant="small" />,
               <MoneyDisplay amount={totE} variant="small" />,
-              <MoneyDisplay amount={totB - totE} variant="small" className="text-[green-600]" />,
-              <span className="text-[green-600]">{totB > 0 ? `${Math.round(totE / totB * 100)}%` : "—"}</span>,
+              <MoneyDisplay amount={totB - totE} variant="small" className="text-green-600" />,
+              <span className="text-green-600">{totB > 0 ? `${Math.round(totE / totB * 100)}%` : "—"}</span>,
             ]} />
           )}
         </table>
@@ -396,7 +396,7 @@ function ViewContrats({ filters, statuts, label }) {
             {rows.map(c => (
               <tr key={c.id} className="hover:bg-surface-50">
                 <td className="px-4 py-3">
-                  <p className="font-mono font-semibold text-[green-600]">{c.code}</p>
+                  <p className="font-mono font-semibold text-green-600">{c.code}</p>
                   <p className="text-xs text-ink-400 truncate max-w-[180px]">{c.objet}</p>
                 </td>
                 <td className="px-4 py-3 text-sm text-ink-700">{c.chantier?.designation ?? "—"}</td>
@@ -411,7 +411,7 @@ function ViewContrats({ filters, statuts, label }) {
           {rows.length > 0 && (
             <TableFoot totals={[
               <span className="text-ink-900" colSpan={3}>TOTAL</span>, "", "",
-              <MoneyDisplay amount={total} variant="small" className="text-[green-600]" />,
+              <MoneyDisplay amount={total} variant="small" className="text-green-600" />,
               "",
             ]} />
           )}
@@ -478,8 +478,8 @@ function ViewCessions({ filters, groupBy }) {
             <TableFoot totals={[
               <span className="text-ink-900">TOTAL</span>,
               <span className="text-center block">{rows.reduce((s, r) => s + r.nb, 0)}</span>,
-              <MoneyDisplay amount={total} variant="small" className="text-[green-600]" />,
-              <span className="text-[green-600] font-bold">100%</span>,
+              <MoneyDisplay amount={total} variant="small" className="text-green-600" />,
+              <span className="text-green-600 font-bold">100%</span>,
             ]} />
           )}
         </table>
@@ -516,7 +516,7 @@ function ViewR7({ filters }) {
     <div className="bg-white rounded-xl border border-line-200 overflow-hidden">
       <div className="px-4 py-3 bg-surface-50 border-b border-line-200 flex items-center justify-between">
         <p className="text-xs font-semibold text-ink-500">{rows.length} règlement{rows.length !== 1 ? "s" : ""} réalisé{rows.length !== 1 ? "s" : ""}</p>
-        <MoneyDisplay amount={total} variant="small" className="font-bold text-[green-600]" />
+        <MoneyDisplay amount={total} variant="small" className="font-bold text-green-600" />
       </div>
       <table className="w-full text-sm">
         <thead>
@@ -547,7 +547,7 @@ function ViewR7({ filters }) {
         {rows.length > 0 && (
           <TableFoot totals={[
             <span className="text-ink-900" colSpan={3}>TOTAL</span>, "", "",
-            <MoneyDisplay amount={total} variant="small" className="text-[green-600]" />,
+            <MoneyDisplay amount={total} variant="small" className="text-green-600" />,
             "", "",
           ]} />
         )}
@@ -665,7 +665,7 @@ export default function RapportDetailPage() {
     return (
       <div className="text-center py-20 text-ink-500">
         Rapport introuvable.{" "}
-        <button onClick={() => navigate("/rapports")} className="text-[green-600] underline">Retour</button>
+        <button onClick={() => navigate("/rapports")} className="text-green-600 underline">Retour</button>
       </div>
     );
   }
@@ -712,7 +712,7 @@ export default function RapportDetailPage() {
             </button>
             <button
               onClick={handleDownload}
-              className="flex items-center gap-2 bg-[green-600] text-white hover:bg-[green-700] px-4 py-2 rounded-lg text-sm font-medium transition-colors"
+              className="flex items-center gap-2 bg-green-600 text-white hover:bg-green-700 px-4 py-2 rounded-lg text-sm font-medium transition-colors"
             >
               <Download size={14} /> {config.pdf ? "Télécharger PDF" : "Télécharger Excel"}
             </button>

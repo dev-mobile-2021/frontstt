@@ -209,7 +209,7 @@ function FilDiscussion({ att, currentUser, updateAttachement }) {
           rows={2}
           className="flex-1 text-sm border border-line-200 rounded-xl px-3 py-2 resize-none focus:outline-none focus:ring-2 focus:ring-blue-200"
         />
-        <button onClick={handleEnvoyer} disabled={!msg.trim()} className="flex items-center gap-1.5 px-4 py-2 bg-[green-600] text-white text-sm font-medium rounded-xl hover:bg-[green-700] transition-colors disabled:opacity-40 self-end">
+        <button onClick={handleEnvoyer} disabled={!msg.trim()} className="flex items-center gap-1.5 px-4 py-2 bg-green-600 text-white text-sm font-medium rounded-xl hover:bg-green-700 transition-colors disabled:opacity-40 self-end">
           <Send size={13} /> Envoyer
         </button>
       </div>
@@ -241,15 +241,15 @@ function TableauRows({ lignes, editable, isDTMode, onQteChange, onLibreChange, o
       {groups.map(group => (
         <React.Fragment key={group.rubrique}>
           {/* Rubrique header */}
-          <tr className="bg-[green-600]/8 border-b border-[green-600]/20">
+          <tr className="bg-green-600/8 border-b border-green-600/20">
             <td className="px-3 py-1.5">
               {group.rubriqueCode && <span className="font-mono text-[10px] text-ink-400 bg-line-100 px-1.5 py-0.5 rounded">{group.rubriqueCode}</span>}
             </td>
             <td className="py-1.5 pr-2">
-              {group.rubriqueCodeX3 && <span className="font-mono text-[10px] font-semibold text-[green-600] bg-[green-600]/10 px-1.5 py-0.5 rounded">{group.rubriqueCodeX3}</span>}
+              {group.rubriqueCodeX3 && <span className="font-mono text-[10px] font-semibold text-green-600 bg-green-600/10 px-1.5 py-0.5 rounded">{group.rubriqueCodeX3}</span>}
             </td>
             <td colSpan={colCount - 2} className="py-1.5 pr-3">
-              <span className="text-[10px] font-bold uppercase tracking-widest text-[green-600]">{group.rubrique}</span>
+              <span className="text-[10px] font-bold uppercase tracking-widest text-green-600">{group.rubrique}</span>
             </td>
           </tr>
           {group.postes.map(posteGroup => (
@@ -272,7 +272,7 @@ function TableauRows({ lignes, editable, isDTMode, onQteChange, onLibreChange, o
                     {l.refDQE && <span className="font-mono text-[10px] text-ink-400 bg-line-100 px-1.5 py-0.5 rounded">{l.refDQE}</span>}
                   </td>
                   <td className="pr-3 py-2.5">
-                    {l.refDQEX3 && <span className="font-mono text-[10px] font-semibold text-[green-600] bg-[green-600]/10 px-1.5 py-0.5 rounded">{l.refDQEX3}</span>}
+                    {l.refDQEX3 && <span className="font-mono text-[10px] font-semibold text-green-600 bg-green-600/10 px-1.5 py-0.5 rounded">{l.refDQEX3}</span>}
                   </td>
                   <td className="px-3 py-2.5">
                     <span className="text-ink-900 text-sm">{l.designation}</span>
@@ -429,7 +429,7 @@ function VueCT({ att, updateAttachement, soumettreAttachement, currentUser, read
                 {savedFlag ? <CheckCircle size={13} className="text-green-500" /> : <Save size={13} />}
                 {savedFlag ? "Enregistré" : "Enregistrer"}
               </button>
-              <button onClick={handleSoumettre} disabled={total === 0 || submitting} className="flex items-center gap-1.5 px-3 py-2 text-sm font-medium bg-[green-600] text-white rounded-xl hover:bg-[green-700] disabled:opacity-40">
+              <button onClick={handleSoumettre} disabled={total === 0 || submitting} className="flex items-center gap-1.5 px-3 py-2 text-sm font-medium bg-green-600 text-white rounded-xl hover:bg-green-700 disabled:opacity-40">
                 {submitting ? <div className="w-3.5 h-3.5 border-2 border-white border-t-transparent rounded-full animate-spin" /> : <CheckCircle size={13} />}
                 {att.statut === "Rejeté" ? "Resoumettre" : "Approuver"}
               </button>
@@ -468,7 +468,7 @@ function VueCT({ att, updateAttachement, soumettreAttachement, currentUser, read
             <tr className="border-t-2 border-line-200 bg-surface-50">
               <td colSpan={readOnly ? 7 : 8} className="px-3 py-3.5 text-right font-bold text-ink-700">Total valorisé</td>
               <td className="px-3 py-3.5 text-right whitespace-nowrap">
-                <span className="font-bold text-lg text-[green-600]"><AnimatedTotal value={total} /></span>
+                <span className="font-bold text-lg text-green-600"><AnimatedTotal value={total} /></span>
               </td>
               {!readOnly && <td />}
             </tr>
@@ -620,7 +620,7 @@ function VueDT({ att, updateAttachement, soumettreAttachement, rejeterAttachemen
                 <tr className="border-t-2 border-line-200 bg-surface-50">
                   <td colSpan={editable ? 8 : 7} className="px-3 py-3 text-right font-bold text-ink-700 text-sm">Total CSE</td>
                   <td className="px-3 py-3 text-right whitespace-nowrap">
-                    <span className="font-bold text-[green-600]"><AnimatedTotal value={total} /></span>
+                    <span className="font-bold text-green-600"><AnimatedTotal value={total} /></span>
                   </td>
                   {editable && <td />}
                 </tr>
@@ -638,7 +638,7 @@ function VueDT({ att, updateAttachement, soumettreAttachement, rejeterAttachemen
                   </button>
                   <button
                     onClick={handleSoumettreAuDacc}
-                    className="flex items-center gap-1.5 px-4 py-2.5 text-sm font-medium bg-[green-600] text-white rounded-xl hover:bg-[green-700]"
+                    className="flex items-center gap-1.5 px-4 py-2.5 text-sm font-medium bg-green-600 text-white rounded-xl hover:bg-green-700"
                   >
                     <Send size={13} /> Soumettre au DACC
                   </button>
@@ -799,7 +799,7 @@ function _VueAssistantDACC_UNUSED({ att, updateAttachement, soumettreAttachement
               <tr className="border-t-2 border-line-200 bg-surface-50">
                 <td colSpan={8} className="px-3 py-3 text-right font-bold text-ink-700 text-sm">Total CSE</td>
                 <td className="px-3 py-3 text-right whitespace-nowrap">
-                  <span className="font-bold text-[green-600]"><AnimatedTotal value={total} /></span>
+                  <span className="font-bold text-green-600"><AnimatedTotal value={total} /></span>
                 </td>
                 <td />
               </tr>
@@ -824,7 +824,7 @@ function _VueAssistantDACC_UNUSED({ att, updateAttachement, soumettreAttachement
               <button
                 onClick={handleValiderDirect}
                 disabled={validatingDirect || total === 0}
-                className="flex items-center gap-1.5 px-5 py-2.5 text-sm font-bold bg-[green-600] text-white rounded-xl hover:bg-[green-700] disabled:opacity-40 shadow-sm">
+                className="flex items-center gap-1.5 px-5 py-2.5 text-sm font-bold bg-green-600 text-white rounded-xl hover:bg-green-700 disabled:opacity-40 shadow-sm">
                 {validatingDirect ? <div className="w-3.5 h-3.5 border-2 border-white border-t-transparent rounded-full animate-spin" /> : <CheckCircle size={14} />}
                 Valider directement
               </button>
@@ -929,7 +929,7 @@ function VueDacc({ att, updateAttachement, validerAttachement, rejeterAttachemen
               <tfoot>
                 <tr className="border-t-2 border-line-200 bg-surface-50">
                   <td colSpan={6} className="px-3 py-3.5 text-right font-bold text-ink-700 text-sm">Total final</td>
-                  <td className="px-3 py-3.5 text-right font-bold text-lg text-[green-600]">{num(total)} FCFA</td>
+                  <td className="px-3 py-3.5 text-right font-bold text-lg text-green-600">{num(total)} FCFA</td>
                 </tr>
               </tfoot>
             </table>
@@ -958,7 +958,7 @@ function VueDacc({ att, updateAttachement, validerAttachement, rejeterAttachemen
           </div>
           <div className="col-span-2 flex justify-between pt-1">
             <span className="font-bold text-ink-900">TOTAL FINAL</span>
-            <span className="font-bold text-xl text-[green-600]">{num(total)} FCFA</span>
+            <span className="font-bold text-xl text-green-600">{num(total)} FCFA</span>
           </div>
         </div>
       </div>
@@ -971,7 +971,7 @@ function VueDacc({ att, updateAttachement, validerAttachement, rejeterAttachemen
               <button onClick={() => setShowRejet(true)} className="flex items-center gap-1.5 px-4 py-2.5 text-sm font-medium text-red-600 border border-red-200 rounded-xl hover:bg-red-50">
                 <X size={13} /> Rejeter le dossier
               </button>
-              <button onClick={handleValider} className="flex items-center gap-1.5 px-5 py-2.5 text-sm font-bold bg-[green-600] text-white rounded-xl hover:bg-[green-700] shadow-sm">
+              <button onClick={handleValider} className="flex items-center gap-1.5 px-5 py-2.5 text-sm font-bold bg-green-600 text-white rounded-xl hover:bg-green-700 shadow-sm">
                 <CheckCircle size={14} /> Valider le dossier
               </button>
             </div>
@@ -1121,7 +1121,7 @@ function ZoneDocuments({ att, canEdit, updateAttachement }) {
               <button
                 onClick={() => handleDownload(doc, false)}
                 title="Télécharger"
-                className="p-1.5 rounded-lg text-ink-400 hover:text-[green-600] hover:bg-green-50 transition-colors">
+                className="p-1.5 rounded-lg text-ink-400 hover:text-green-600 hover:bg-green-50 transition-colors">
                 <Download size={14} />
               </button>
               {canEdit && (
@@ -1157,7 +1157,7 @@ function ZoneDocuments({ att, canEdit, updateAttachement }) {
             />
             <div className="flex gap-2">
               <button onClick={() => { setShowForm(false); setPendingFile(null); setLibelle(""); }} className="px-3 py-2 text-xs text-ink-500 border border-line-200 rounded-lg hover:bg-surface-50">Annuler</button>
-              <button onClick={handleUpload} disabled={uploading} className="flex items-center gap-1.5 px-4 py-2 text-xs font-medium bg-[green-600] text-white rounded-lg hover:bg-[green-700] disabled:opacity-40">
+              <button onClick={handleUpload} disabled={uploading} className="flex items-center gap-1.5 px-4 py-2 text-xs font-medium bg-green-600 text-white rounded-lg hover:bg-green-700 disabled:opacity-40">
                 {uploading ? <><div className="w-3 h-3 border-2 border-white border-t-transparent rounded-full animate-spin" /> Upload…</> : <><Upload size={12} /> Joindre</>}
               </button>
             </div>
@@ -1165,7 +1165,7 @@ function ZoneDocuments({ att, canEdit, updateAttachement }) {
         ) : (
           <button
             onClick={() => uploadRef.current?.click()}
-            className="w-full flex items-center justify-center gap-2 px-4 py-2.5 border-2 border-dashed border-line-200 rounded-xl text-ink-500 text-xs font-medium hover:border-[green-600] hover:text-[green-600] hover:bg-[green-600]/5 transition-colors">
+            className="w-full flex items-center justify-center gap-2 px-4 py-2.5 border-2 border-dashed border-line-200 rounded-xl text-ink-500 text-xs font-medium hover:border-green-600 hover:text-green-600 hover:bg-green-600/5 transition-colors">
             <Upload size={13} /> Joindre un document (PDF, Word, Excel, image)
           </button>
         )}
@@ -1247,7 +1247,7 @@ export default function AttachementDetailPage() {
           </div>
           <p className="text-sm text-ink-500 mt-0.5">
             Contrat {att.contratId} · Période {fmtPeriode(att.periodeDebut)}
-            {att.montantFinal != null && <span className="ml-2 font-semibold text-[green-600]">{num(att.montantFinal)} FCFA</span>}
+            {att.montantFinal != null && <span className="ml-2 font-semibold text-green-600">{num(att.montantFinal)} FCFA</span>}
           </p>
         </div>
       </div>
@@ -1261,7 +1261,7 @@ export default function AttachementDetailPage() {
         </div>
         <div className="bg-white border border-line-200 rounded-2xl px-5 py-4">
           <p className="text-xs uppercase tracking-wide font-medium text-ink-400 mb-1">Montant cumulé</p>
-          <p className="text-lg font-bold text-[green-600]">{num(att.montantCumule ?? 0)} FCFA</p>
+          <p className="text-lg font-bold text-green-600">{num(att.montantCumule ?? 0)} FCFA</p>
           <p className="text-xs text-ink-400 mt-0.5">Attachements validés</p>
         </div>
         <div className="bg-white border border-line-200 rounded-2xl px-5 py-4">

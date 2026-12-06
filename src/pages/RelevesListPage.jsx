@@ -52,19 +52,19 @@ export default function RelevesListPage() {
               placeholder="Code relevé…"
               value={search}
               onChange={e => { setSearch(e.target.value); setPage(1); }}
-              className="w-full pl-9 pr-4 py-2 border border-line-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[green-600]/30 focus:border-[green-600]"
+              className="w-full pl-9 pr-4 py-2 border border-line-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-green-600/30 focus:border-green-600"
             />
           </div>
           <SearchSelect
             value={statut}
             onChange={e => { setStatut(e.target.value); setPage(1); }}
-            className="border border-line-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[green-600]/30"
+            className="border border-line-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-green-600/30"
           >
             <option value="">Tous les statuts</option>
             {STATUTS.map(s => <option key={s.value} value={s.value}>{s.label}</option>)}
           </SearchSelect>
           {hasFilter && (
-            <button onClick={reset} className="flex items-center gap-1 text-sm text-ink-500 hover:text-[green-600] transition-colors">
+            <button onClick={reset} className="flex items-center gap-1 text-sm text-ink-500 hover:text-green-600 transition-colors">
               <RotateCcw size={13} /> Réinitialiser
             </button>
           )}

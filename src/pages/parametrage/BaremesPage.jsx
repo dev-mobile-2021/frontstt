@@ -140,20 +140,20 @@ export default function BaremesPage() {
                   <label className="text-xs text-ink-500 block mb-1">Unité</label>
                   <input list="unites-bareme" value={nouveau.unite} onChange={e => setNouveau(n => ({ ...n, unite: e.target.value.toUpperCase() }))}
                     placeholder="Unité X3"
-                    className="w-full border border-line-200 rounded-lg px-3 py-2 text-sm uppercase focus:ring-2 focus:ring-[green-600]/30 focus:border-[green-600] outline-none" />
+                    className="w-full border border-line-200 rounded-lg px-3 py-2 text-sm uppercase focus:ring-2 focus:ring-green-600/30 focus:border-green-600 outline-none" />
                 </div>
                 <div>
                   <label className="text-xs text-ink-500 block mb-1">Prix de base (FCFA)</label>
                   <input type="number" min="0" step="any" value={nouveau.prix} onChange={e => setNouveau(n => ({ ...n, prix: e.target.value }))}
-                    className="w-full border border-line-200 rounded-lg px-3 py-2 text-sm text-right focus:ring-2 focus:ring-[green-600]/30 focus:border-[green-600] outline-none" />
+                    className="w-full border border-line-200 rounded-lg px-3 py-2 text-sm text-right focus:ring-2 focus:ring-green-600/30 focus:border-green-600 outline-none" />
                 </div>
                 <div>
                   <label className="text-xs text-ink-500 block mb-1">Date d'effet (option)</label>
                   <input type="date" value={nouveau.date_effet} onChange={e => setNouveau(n => ({ ...n, date_effet: e.target.value }))}
-                    className="w-full border border-line-200 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-[green-600]/30 focus:border-[green-600] outline-none" />
+                    className="w-full border border-line-200 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-green-600/30 focus:border-green-600 outline-none" />
                 </div>
                 <button onClick={handleAdd} disabled={addMut.isPending}
-                  className="inline-flex items-center gap-1.5 bg-[green-600] text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-[green-700] disabled:opacity-60">
+                  className="inline-flex items-center gap-1.5 bg-green-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-green-700 disabled:opacity-60">
                   {addMut.isPending ? <Loader2 size={14} className="animate-spin" /> : <Plus size={14} />} Ajouter
                 </button>
               </div>
@@ -164,7 +164,7 @@ export default function BaremesPage() {
             <div className="relative w-72">
               <Search size={13} className="absolute left-3 top-1/2 -translate-y-1/2 text-ink-400" />
               <input value={search} onChange={e => setSearch(e.target.value)} placeholder="Rechercher…"
-                className="w-full pl-8 pr-3 py-1.5 border border-line-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[green-600]/30 focus:border-[green-600]" />
+                className="w-full pl-8 pr-3 py-1.5 border border-line-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-green-600/30 focus:border-green-600" />
             </div>
             <span className="text-xs text-ink-400">{lignes.length} article{lignes.length > 1 ? "s" : ""}</span>
             <div className="ml-auto flex items-center gap-2">
@@ -175,7 +175,7 @@ export default function BaremesPage() {
               </button>
               {peutModifier && (
                 <button onClick={() => setShowImport(true)}
-                  className="inline-flex items-center gap-1.5 text-sm text-[green-600] font-medium border border-[green-600]/40 px-3 py-1.5 rounded-lg hover:bg-[green-50]">
+                  className="inline-flex items-center gap-1.5 text-sm text-green-600 font-medium border border-green-600/40 px-3 py-1.5 rounded-lg hover:bg-green-50">
                   <Upload size={14} /> Importer un fichier
                 </button>
               )}
@@ -233,7 +233,7 @@ export default function BaremesPage() {
                       <td className="px-3 py-3 text-ink-500">
                         {editing === l.id ? (
                           <input list="unites-bareme" value={edit.unite} onChange={e => setEdit(v => ({ ...v, unite: e.target.value.toUpperCase() }))}
-                            className="w-20 border border-line-200 rounded-lg px-2 py-1 text-sm uppercase focus:ring-2 focus:ring-[green-600] outline-none" />
+                            className="w-20 border border-line-200 rounded-lg px-2 py-1 text-sm uppercase focus:ring-2 focus:ring-green-600 outline-none" />
                         ) : (
                           <>
                             {l.unite}
@@ -247,7 +247,7 @@ export default function BaremesPage() {
                       <td className="px-3 py-3 text-right">
                         {editing === l.id ? (
                           <input type="number" min="0" step="any" value={edit.prix} autoFocus onChange={e => setEdit(v => ({ ...v, prix: e.target.value }))}
-                            className="w-28 border border-line-200 rounded-lg px-2 py-1 text-sm text-right focus:ring-2 focus:ring-[green-600] outline-none" />
+                            className="w-28 border border-line-200 rounded-lg px-2 py-1 text-sm text-right focus:ring-2 focus:ring-green-600 outline-none" />
                         ) : (
                           <span className="font-mono font-semibold text-ink-900">{fmtPrix(l.prix)}</span>
                         )}
@@ -268,7 +268,7 @@ export default function BaremesPage() {
                         <div className="flex items-center justify-end gap-1.5">
                           {editing === l.id ? (
                             <>
-                              <button onClick={() => handleSavePrix(l)} disabled={prixMut.isPending} className="p-1.5 rounded bg-[green-600] text-white hover:bg-[green-700]"><Save size={13} /></button>
+                              <button onClick={() => handleSavePrix(l)} disabled={prixMut.isPending} className="p-1.5 rounded bg-green-600 text-white hover:bg-green-700"><Save size={13} /></button>
                               <button onClick={() => setEditing(null)} className="p-1.5 rounded border border-line-200 text-ink-500 hover:bg-surface-50"><X size={13} /></button>
                             </>
                           ) : (
@@ -280,7 +280,7 @@ export default function BaremesPage() {
                               {peutModifier && (
                                 <>
                                   <button onClick={() => { setEditing(l.id); setEdit({ prix: String(l.prix ?? ""), unite: l.unite ?? "", date_effet: "", motif: "" }); }} title="Modifier le prix"
-                                    className="p-1.5 rounded-lg border border-line-200 text-ink-500 hover:text-[green-600] hover:bg-surface-50"><Edit2 size={13} /></button>
+                                    className="p-1.5 rounded-lg border border-line-200 text-ink-500 hover:text-green-600 hover:bg-surface-50"><Edit2 size={13} /></button>
                                   {confirmRetrait === l.id ? (
                                     <ConfirmDelete onConfirm={() => handleRetrait(l.id)} onCancel={() => setConfirmRetrait(null)} loading={removeMut.isPending} />
                                   ) : (

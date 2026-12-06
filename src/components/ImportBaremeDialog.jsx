@@ -134,7 +134,7 @@ export default function ImportBaremeDialog({ titre, description, avecDate = fals
     <div className="fixed inset-0 bg-black/40 z-50 flex items-center justify-center p-4">
       <div className="bg-white rounded-2xl shadow-2xl w-full max-w-3xl max-h-[90vh] flex flex-col">
         <div className="flex items-center justify-between px-6 py-4 border-b border-line-100">
-          <h2 className="text-base font-bold text-ink-900 flex items-center gap-2"><FileSpreadsheet size={17} className="text-[green-600]" />{titre}</h2>
+          <h2 className="text-base font-bold text-ink-900 flex items-center gap-2"><FileSpreadsheet size={17} className="text-green-600" />{titre}</h2>
           <button onClick={onClose} className="p-1.5 rounded-lg hover:bg-line-100 text-ink-400"><X size={18} /></button>
         </div>
 
@@ -145,7 +145,7 @@ export default function ImportBaremeDialog({ titre, description, avecDate = fals
             <input ref={inputRef} type="file" accept=".csv,.xlsx,.xls" className="hidden"
               onChange={(e) => { choisir(e.target.files[0]); e.target.value = ""; }} />
             <button onClick={() => inputRef.current?.click()} disabled={etat === "analyse" || etat === "applique"}
-              className="inline-flex items-center gap-2 bg-[green-600] text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-[green-700] disabled:opacity-60">
+              className="inline-flex items-center gap-2 bg-green-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-green-700 disabled:opacity-60">
               {etat === "analyse" ? <Loader2 size={14} className="animate-spin" /> : <Upload size={14} />}
               {fichier ? "Choisir un autre fichier" : "Choisir un fichier (CSV, Excel)"}
             </button>
@@ -157,7 +157,7 @@ export default function ImportBaremeDialog({ titre, description, avecDate = fals
               <label className="inline-flex items-center gap-2 text-sm text-ink-500 ml-auto">
                 Date d'effet
                 <input type="date" value={dateEffet} onChange={(e) => reanalyser(e.target.value)}
-                  className="border border-line-200 rounded-lg px-2 py-1.5 text-sm outline-none focus:ring-2 focus:ring-[green-600]/30" />
+                  className="border border-line-200 rounded-lg px-2 py-1.5 text-sm outline-none focus:ring-2 focus:ring-green-600/30" />
               </label>
             )}
           </div>
@@ -194,7 +194,7 @@ export default function ImportBaremeDialog({ titre, description, avecDate = fals
                   ["tous", `Toutes (${r.total})`],
                 ].map(([k, label]) => (
                   <button key={k} onClick={() => { setFiltre(k); setAffiche(PAGE); }}
-                    className={`px-2.5 py-1 rounded-full border font-medium ${filtre === k ? "bg-[green-600] text-white border-[green-600]" : "bg-white text-ink-500 border-line-200 hover:bg-surface-50"}`}>
+                    className={`px-2.5 py-1 rounded-full border font-medium ${filtre === k ? "bg-green-600 text-white border-green-600" : "bg-white text-ink-500 border-line-200 hover:bg-surface-50"}`}>
                     {label}
                   </button>
                 ))}
@@ -255,7 +255,7 @@ export default function ImportBaremeDialog({ titre, description, avecDate = fals
                 </table>
               </div>
               {visibles.length > affiche && (
-                <button onClick={() => setAffiche((n) => n + PAGE)} className="w-full text-xs text-[green-600] font-medium py-2 border border-dashed border-line-200 rounded-lg hover:bg-surface-50">
+                <button onClick={() => setAffiche((n) => n + PAGE)} className="w-full text-xs text-green-600 font-medium py-2 border border-dashed border-line-200 rounded-lg hover:bg-surface-50">
                   Afficher {Math.min(PAGE, visibles.length - affiche)} lignes de plus ({visibles.length - affiche} restantes)
                 </button>
               )}
@@ -269,7 +269,7 @@ export default function ImportBaremeDialog({ titre, description, avecDate = fals
             <button onClick={onClose} className="px-4 py-2 text-sm text-ink-500 border border-line-200 rounded-lg hover:bg-surface-50">{etat === "termine" ? "Fermer" : "Annuler"}</button>
             {etat !== "termine" && (
               <button onClick={appliquer} disabled={!rapport || aImporter === 0 || etat === "applique"}
-                className="inline-flex items-center gap-2 bg-[green-600] text-white px-5 py-2 rounded-lg text-sm font-medium hover:bg-[green-700] disabled:opacity-50">
+                className="inline-flex items-center gap-2 bg-green-600 text-white px-5 py-2 rounded-lg text-sm font-medium hover:bg-green-700 disabled:opacity-50">
                 {etat === "applique" && <Loader2 size={14} className="animate-spin" />}
                 Importer {aImporter > 0 ? `${aImporter} ligne${aImporter > 1 ? "s" : ""}` : ""}
               </button>

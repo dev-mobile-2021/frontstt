@@ -54,7 +54,7 @@ export default function ReleveDetailPage() {
   if (!releve) return (
     <div className="flex flex-col items-center justify-center py-24 text-ink-400">
       <p className="text-lg font-semibold">Relevé introuvable</p>
-      <button onClick={() => navigate("/releves")} className="mt-4 text-sm text-[green-600] hover:underline">Retour à la liste</button>
+      <button onClick={() => navigate("/releves")} className="mt-4 text-sm text-green-600 hover:underline">Retour à la liste</button>
     </div>
   );
 
@@ -120,7 +120,7 @@ export default function ReleveDetailPage() {
     <div className="space-y-5">
       {/* Breadcrumb */}
       <div className="flex items-center gap-2 text-sm text-ink-500">
-        <button onClick={() => navigate("/releves")} className="hover:text-[green-600] flex items-center gap-1 transition-colors">
+        <button onClick={() => navigate("/releves")} className="hover:text-green-600 flex items-center gap-1 transition-colors">
           <ArrowLeft size={14} /> Relevés
         </button>
         <ChevronRight size={14} />
@@ -146,13 +146,13 @@ export default function ReleveDetailPage() {
         </div>
         <div>
           <p className="text-xs text-ink-400 uppercase tracking-wide mb-1">Contrat</p>
-          <Link to={`/contrats/${releve.contrat_id}`} className="text-sm font-semibold text-[green-600] hover:underline">
+          <Link to={`/contrats/${releve.contrat_id}`} className="text-sm font-semibold text-green-600 hover:underline">
             {contrat?.code || "—"}
           </Link>
         </div>
         <div>
           <p className="text-xs text-ink-400 uppercase tracking-wide mb-1">Décompte concerné</p>
-          <Link to={`/decomptes/${releve.decompte_id}`} className="text-sm font-semibold text-[green-600] hover:underline">
+          <Link to={`/decomptes/${releve.decompte_id}`} className="text-sm font-semibold text-green-600 hover:underline">
             {decompte?.code || "—"}
           </Link>
           {decompte?.etat_cession?.periode_debut && (
@@ -208,9 +208,9 @@ export default function ReleveDetailPage() {
               <tr className="bg-surface-50 font-semibold">
                 <td className="px-5 py-3 text-ink-900">Marché actualisé</td>
                 <td className="px-5 py-3"></td>
-                <td className="px-5 py-3 text-[green-600]">{fmtNum(montantActuel)}</td>
+                <td className="px-5 py-3 text-green-600">{fmtNum(montantActuel)}</td>
                 <td className="px-5 py-3"></td>
-                <td className="px-5 py-3 text-[green-600]">{fmtNum(montantActuel * (1 + tauxTVA))}</td>
+                <td className="px-5 py-3 text-green-600">{fmtNum(montantActuel * (1 + tauxTVA))}</td>
                 <td className="px-5 py-3"></td>
               </tr>
             </tbody>
@@ -241,8 +241,8 @@ export default function ReleveDetailPage() {
                 cumulBrut += brut; cumulHTAcc += ht; cumulRGAcc += rg; cumulADAcc += ad;
                 const isCurrent = d.id === releve.decompte_id;
                 return (
-                  <tr key={d.id} className={`hover:bg-surface-50/50 ${isCurrent ? "bg-[green-50]/40" : ""}`}>
-                    <td className={`px-4 py-2.5 font-mono text-xs font-semibold ${isCurrent ? "text-[green-600]" : "text-ink-900"}`}>
+                  <tr key={d.id} className={`hover:bg-surface-50/50 ${isCurrent ? "bg-green-50/40" : ""}`}>
+                    <td className={`px-4 py-2.5 font-mono text-xs font-semibold ${isCurrent ? "text-green-600" : "text-ink-900"}`}>
                       <Link to={`/decomptes/${d.id}`} className="hover:underline">{d.code}</Link>
                     </td>
                     <td className="px-4 py-2.5 text-ink-500 text-xs whitespace-nowrap">{fmtDate(d.date_echeance ?? d.created_at)}</td>
@@ -250,7 +250,7 @@ export default function ReleveDetailPage() {
                     <td className="px-4 py-2.5 text-ink-500">{fmtNum(cumulBrut)}</td>
                     <td className="px-4 py-2.5 text-ink-500 text-xs">{fmtNum(ad)} / {fmtNum(cumulADAcc)} / {fmtNum(Math.max(0, cumulBrut * 0.15 - cumulADAcc))}</td>
                     <td className="px-4 py-2.5 text-ink-500 text-xs">{fmtNum(rg)} / {fmtNum(cumulRGAcc)}</td>
-                    <td className="px-4 py-2.5 font-semibold text-[green-600]">{fmtNum(ht)}</td>
+                    <td className="px-4 py-2.5 font-semibold text-green-600">{fmtNum(ht)}</td>
                     <td className="px-4 py-2.5 font-semibold text-ink-900">{fmtNum(parseFloat(d.montant_ttc ?? 0))}</td>
                   </tr>
                 );
@@ -264,7 +264,7 @@ export default function ReleveDetailPage() {
                   <td className="px-4 py-2.5">{fmtNum(cumulBrut)}</td>
                   <td className="px-4 py-2.5 text-xs">{fmtNum(cumulADAcc)} / {fmtNum(cumulADAcc)} / 0</td>
                   <td className="px-4 py-2.5 text-xs">{fmtNum(cumulRGAcc)} / {fmtNum(cumulRGAcc)}</td>
-                  <td className="px-4 py-2.5 text-[green-600]">{fmtNum(cumulHTAcc)}</td>
+                  <td className="px-4 py-2.5 text-green-600">{fmtNum(cumulHTAcc)}</td>
                   <td className="px-4 py-2.5">{fmtNum(tousDecomptes.reduce((s,d) => s + parseFloat(d.montant_ttc ?? 0), 0))}</td>
                 </tr>
               </tfoot>
@@ -282,8 +282,8 @@ export default function ReleveDetailPage() {
             <div className="flex justify-between"><span className="text-ink-500">Montant versé (cumulé)</span><span className="font-semibold">{fmtNum(cumulBrut * 0.15)} FCFA</span></div>
             <div className="flex justify-between"><span className="text-ink-500">Cumul remboursé</span><span className="font-semibold">{fmtNum(cumulADAcc)} FCFA</span></div>
             <div className="flex justify-between border-t pt-2 font-bold">
-              <span className={cumulBrut * 0.15 - cumulADAcc > 0 ? "text-amber-600" : "text-[green-600]"}>Reste à rembourser</span>
-              <span className={cumulBrut * 0.15 - cumulADAcc > 0 ? "text-amber-600" : "text-[green-600]"}>{fmtNum(Math.max(0, cumulBrut * 0.15 - cumulADAcc))} FCFA</span>
+              <span className={cumulBrut * 0.15 - cumulADAcc > 0 ? "text-amber-600" : "text-green-600"}>Reste à rembourser</span>
+              <span className={cumulBrut * 0.15 - cumulADAcc > 0 ? "text-amber-600" : "text-green-600"}>{fmtNum(Math.max(0, cumulBrut * 0.15 - cumulADAcc))} FCFA</span>
             </div>
           </div>
         </div>
@@ -304,15 +304,15 @@ export default function ReleveDetailPage() {
           <div className="space-y-2 text-sm">
             <div className="flex justify-between"><span className="text-ink-500">Montant actualisé</span><span className="font-semibold">{fmtNum(montantActuel)} FCFA</span></div>
             <div className="flex justify-between"><span className="text-ink-500">Cumul facturé</span><span className="font-semibold">{fmtNum(cumulHTAcc)} FCFA</span></div>
-            <div className="flex justify-between border-t pt-2 font-bold"><span className="text-[green-600]">Solde disponible</span><span className="text-[green-600]">{fmtNum(Math.max(0, solde))} FCFA</span></div>
+            <div className="flex justify-between border-t pt-2 font-bold"><span className="text-green-600">Solde disponible</span><span className="text-green-600">{fmtNum(Math.max(0, solde))} FCFA</span></div>
           </div>
         </div>
       </div>
 
       {/* Statut accepté */}
       {releve.statut === "accepte" && (
-        <div className="bg-[green-50] border border-[#b5ddc8] rounded-xl p-4">
-          <p className="text-sm text-[green-700]">
+        <div className="bg-green-50 border border-[#b5ddc8] rounded-xl p-4">
+          <p className="text-sm text-green-700">
             Relevé accepté le <strong>{formatDate(releve.date_retour)}</strong> — le sous-traitant peut émettre sa facture.
           </p>
         </div>
@@ -323,7 +323,7 @@ export default function ReleveDetailPage() {
 
         {releve.statut === "genere" && (
           <button onClick={handleEnvoyer} disabled={busy}
-            className="flex items-center gap-2 bg-[green-600] hover:bg-[green-700] disabled:opacity-50 text-white px-4 py-2.5 rounded-lg text-sm font-semibold transition-colors">
+            className="flex items-center gap-2 bg-green-600 hover:bg-green-700 disabled:opacity-50 text-white px-4 py-2.5 rounded-lg text-sm font-semibold transition-colors">
             {busy ? <Loader2 size={14} className="animate-spin" /> : <Send size={15} />} Envoyer au sous-traitant
           </button>
         )}
@@ -334,7 +334,7 @@ export default function ReleveDetailPage() {
             {!showContestForm ? (
               <div className="flex gap-2 flex-wrap">
                 <button onClick={handleAccepter} disabled={busy}
-                  className="flex items-center gap-2 bg-[green-600] hover:bg-[green-700] disabled:opacity-50 text-white px-4 py-2 rounded-lg text-sm font-semibold transition-colors">
+                  className="flex items-center gap-2 bg-green-600 hover:bg-green-700 disabled:opacity-50 text-white px-4 py-2 rounded-lg text-sm font-semibold transition-colors">
                   {busy ? <Loader2 size={14} className="animate-spin" /> : <CheckCircle2 size={15} />} Le sous-traitant accepte
                 </button>
                 <button onClick={() => setShowContestForm(true)} disabled={busy}
@@ -393,7 +393,7 @@ export default function ReleveDetailPage() {
         <div className="flex items-center gap-3 pt-2 border-t border-line-100 flex-wrap">
           {releve.statut === "accepte" && (
             <Link to="/factures/nouveau"
-              className="inline-flex items-center gap-2 bg-[green-600] text-white px-4 py-2.5 rounded-lg text-sm font-semibold hover:bg-[green-700] transition-colors">
+              className="inline-flex items-center gap-2 bg-green-600 text-white px-4 py-2.5 rounded-lg text-sm font-semibold hover:bg-green-700 transition-colors">
               <FileText size={15} /> Enregistrer la facture du sous-traitant
             </Link>
           )}

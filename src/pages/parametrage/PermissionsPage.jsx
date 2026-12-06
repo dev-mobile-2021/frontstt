@@ -12,9 +12,9 @@ function Dot({ checked, disabled, onChange }) {
       disabled={disabled}
       onClick={() => !disabled && onChange(!checked)}
       title={checked ? "Autorisé — cliquer pour retirer" : "Non autorisé — cliquer pour activer"}
-      className={`w-5 h-5 rounded-full border-2 transition-all duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-[green-600] focus-visible:ring-offset-1 flex items-center justify-center
+      className={`w-5 h-5 rounded-full border-2 transition-all duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-green-600 focus-visible:ring-offset-1 flex items-center justify-center
         ${checked
-          ? "bg-[green-600] border-[green-600]"
+          ? "bg-green-600 border-green-600"
           : "bg-white border-line-200 hover:border-ink-300"}
         ${disabled ? "opacity-50 cursor-not-allowed" : "cursor-pointer"}`}
     >
@@ -36,11 +36,11 @@ function PermRow({ perm, idx, allRoles, updateMut, toggleRole, hoveredRole, setH
 
   return (
     <tr
-      className={`transition-colors ${hovered ? "bg-[green-50]/60" : bg}`}
+      className={`transition-colors ${hovered ? "bg-green-50/60" : bg}`}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
     >
-      <td className={`sticky left-0 z-10 pl-4 pr-3 py-2.5 ${hovered ? "bg-[green-50]/60" : bg}`} style={{ minWidth: 260, maxWidth: 260 }}>
+      <td className={`sticky left-0 z-10 pl-4 pr-3 py-2.5 ${hovered ? "bg-green-50/60" : bg}`} style={{ minWidth: 260, maxWidth: 260 }}>
         <div className="flex items-center justify-between gap-2">
           <span className="text-xs font-medium text-ink-900 leading-snug truncate" title={perm.description || perm.label}>
             {perm.label}
@@ -55,7 +55,7 @@ function PermRow({ perm, idx, allRoles, updateMut, toggleRole, hoveredRole, setH
         return (
           <td
             key={role}
-            className={`py-2.5 text-center transition-colors ${isColHovered ? "bg-[green-50]/40" : ""}`}
+            className={`py-2.5 text-center transition-colors ${isColHovered ? "bg-green-50/40" : ""}`}
             onMouseEnter={() => setHoveredRole(role)}
             onMouseLeave={() => setHoveredRole(null)}
           >
@@ -157,7 +157,7 @@ export default function PermissionsPage() {
                     <span
                       style={{ writingMode: "vertical-lr", transform: "rotate(180deg)", transformOrigin: "center" }}
                       className={`text-[11px] font-semibold whitespace-nowrap transition-colors ${
-                        hoveredRole === role ? "text-[green-600]" : role === "Admin" ? "text-ink-400" : "text-ink-500"
+                        hoveredRole === role ? "text-green-600" : role === "Admin" ? "text-ink-400" : "text-ink-500"
                       }`}
                     >
                       {role}

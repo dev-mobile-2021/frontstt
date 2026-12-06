@@ -97,14 +97,14 @@ export default function UtilisateursPage() {
                 placeholder="Rechercher nom, login, email…"
                 value={search}
                 onChange={e => setSearch(e.target.value)}
-                className="w-full pl-8 pr-3 py-2 text-sm border border-line-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[green-600]/30 focus:border-[green-600]"
+                className="w-full pl-8 pr-3 py-2 text-sm border border-line-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-600/30 focus:border-green-600"
               />
             </div>
             {/* Filtre rôle */}
             <select
               value={filterRole}
               onChange={e => setFilterRole(e.target.value)}
-              className="text-sm border border-line-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[green-600]/30 focus:border-[green-600] text-ink-500"
+              className="text-sm border border-line-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-600/30 focus:border-green-600 text-ink-500"
             >
               <option value="">Tous les rôles</option>
               {roles.map(r => <option key={r.id} value={String(r.id)}>{r.designation}</option>)}
@@ -113,14 +113,14 @@ export default function UtilisateursPage() {
             <select
               value={filterStatut}
               onChange={e => setFilterStatut(e.target.value)}
-              className="text-sm border border-line-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[green-600]/30 focus:border-[green-600] text-ink-500"
+              className="text-sm border border-line-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-600/30 focus:border-green-600 text-ink-500"
             >
               <option value="">Tous les statuts</option>
               <option value="1">Actif</option>
               <option value="0">Inactif</option>
             </select>
             <span className="text-sm text-ink-400 whitespace-nowrap">{filtered.length} / {users.length}</span>
-            <button onClick={openNew} className="ml-auto flex items-center gap-1.5 text-xs text-[green-600] font-medium border border-[green-600] px-3 py-1.5 rounded-lg hover:bg-[green-50] transition-colors whitespace-nowrap">
+            <button onClick={openNew} className="ml-auto flex items-center gap-1.5 text-xs text-green-600 font-medium border border-green-600 px-3 py-1.5 rounded-lg hover:bg-green-50 transition-colors whitespace-nowrap">
               <Plus size={12} /> Nouvel utilisateur
             </button>
           </div>
@@ -149,7 +149,7 @@ export default function UtilisateursPage() {
                     <td className="px-4 py-3 text-sm text-ink-500">{u.role?.designation ?? "—"}</td>
                     <td className="px-4 py-3">
                       {u.etat == 1
-                        ? <span className="text-xs bg-[green-50] text-[green-700] px-2 py-0.5 rounded-full font-medium">Actif</span>
+                        ? <span className="text-xs bg-green-50 text-green-700 px-2 py-0.5 rounded-full font-medium">Actif</span>
                         : <span className="text-xs bg-red-50 text-red-600 px-2 py-0.5 rounded-full font-medium">Inactif</span>
                       }
                     </td>
@@ -162,7 +162,7 @@ export default function UtilisateursPage() {
                         />
                       ) : (
                         <div className="flex items-center gap-2">
-                          <button onClick={() => openEdit(u)} className="text-ink-400 hover:text-[green-600]"><Edit2 size={14} /></button>
+                          <button onClick={() => openEdit(u)} className="text-ink-400 hover:text-green-600"><Edit2 size={14} /></button>
                           <button onClick={() => setConfirmDeleteId(u.id)} className="text-ink-400 hover:text-red-500"><Trash2 size={14} /></button>
                         </div>
                       )}
@@ -196,7 +196,7 @@ export default function UtilisateursPage() {
                           type={type}
                           value={form[key]}
                           onChange={e => setForm(f => ({ ...f, [key]: e.target.value }))}
-                          className="w-full border border-line-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[green-600]/30 focus:border-[green-600]"
+                          className="w-full border border-line-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-green-600/30 focus:border-green-600"
                         />
                       </div>
                     ))}
@@ -205,7 +205,7 @@ export default function UtilisateursPage() {
                       <SearchSelect
                         value={form.role_id}
                         onChange={e => setForm(f => ({ ...f, role_id: e.target.value }))}
-                        className="w-full border border-line-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[green-600]/30 focus:border-[green-600]"
+                        className="w-full border border-line-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-green-600/30 focus:border-green-600"
                       >
                         <option value="">— Choisir un rôle —</option>
                         {roles.map(r => <option key={r.id} value={r.id}>{r.designation}</option>)}
@@ -216,7 +216,7 @@ export default function UtilisateursPage() {
                     <button
                       onClick={handleSave}
                       disabled={saveMut.isPending || !form.login || !form.nom}
-                      className="flex-1 flex items-center justify-center gap-1.5 bg-[green-600] hover:bg-[green-700] text-white px-4 py-2 rounded-lg text-sm font-medium disabled:opacity-50"
+                      className="flex-1 flex items-center justify-center gap-1.5 bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg text-sm font-medium disabled:opacity-50"
                     >
                       {saveMut.isPending ? <Loader2 size={14} className="animate-spin" /> : <Save size={14} />}
                       Enregistrer

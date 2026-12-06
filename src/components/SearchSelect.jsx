@@ -227,16 +227,16 @@ export default function SearchSelect({
                   onMouseEnter={() => setActive(i)}
                   onClick={() => choose(o)}
                   className={`flex items-center gap-2 px-3 py-1.5 text-sm cursor-pointer ${
-                    o.disabled ? "text-ink-300 cursor-not-allowed" : i === active ? "bg-[green-50]" : ""
-                  } ${isSel ? "font-medium text-[green-700]" : "text-ink-700"}`}
+                    o.disabled ? "text-ink-300 cursor-not-allowed" : i === active ? "bg-green-50" : ""
+                  } ${isSel ? "font-medium text-green-700" : "text-ink-700"}`}
                 >
                   {multiple && (
-                    <span className={`w-4 h-4 flex-shrink-0 rounded border flex items-center justify-center ${isSel ? "bg-[green-600] border-[green-600]" : "border-line-200"}`}>
+                    <span className={`w-4 h-4 flex-shrink-0 rounded border flex items-center justify-center ${isSel ? "bg-green-600 border-green-600" : "border-line-200"}`}>
                       {isSel && <Check size={11} className="text-white" />}
                     </span>
                   )}
                   <span className="flex-1 truncate">{o.label || "—"}</span>
-                  {!multiple && isSel && <Check size={14} className="flex-shrink-0 text-[green-600]" />}
+                  {!multiple && isSel && <Check size={14} className="flex-shrink-0 text-green-600" />}
                 </li>
               );
             })}

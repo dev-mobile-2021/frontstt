@@ -10,7 +10,7 @@ export default function MoneyDisplay({ amount = 0, sign = null, variant = "norma
     "text-sm font-semibold";
 
   const signColor =
-    sign === "+" ? "text-[green-600]" :
+    sign === "+" ? "text-green-600" :
     sign === "-" ? "text-red-600" :
     "";
 

@@ -80,7 +80,7 @@ export default function BtDocumentsPage() {
               <p className="text-xs text-ink-400 mt-0.5">Format attendu : <span className="font-mono bg-line-100 px-1 rounded">CODE_CHANTIER_CODE_SOUSTRAITANT_YYYY-MM.pdf</span></p>
             </div>
             <button onClick={() => inputRef.current?.click()} disabled={uploading}
-              className="inline-flex items-center gap-2 bg-[green-600] hover:bg-[green-700] text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors disabled:opacity-50">
+              className="inline-flex items-center gap-2 bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors disabled:opacity-50">
               {uploading ? <Loader2 size={14} className="animate-spin" /> : <Upload size={14} />}
               Uploader des BT
             </button>
@@ -93,8 +93,8 @@ export default function BtDocumentsPage() {
             onDragOver={e => { e.preventDefault(); setDragOver(true); }}
             onDragLeave={() => setDragOver(false)}
             onDrop={e => { e.preventDefault(); setDragOver(false); handleUpload(e.dataTransfer.files); }}
-            className={`border-2 border-dashed rounded-xl p-8 text-center transition-colors ${dragOver ? "border-[green-600] bg-green-50" : "border-line-200 bg-surface-50"}`}>
-            <FolderOpen size={28} className={`mx-auto mb-2 ${dragOver ? "text-[green-600]" : "text-ink-300"}`} />
+            className={`border-2 border-dashed rounded-xl p-8 text-center transition-colors ${dragOver ? "border-green-600 bg-green-50" : "border-line-200 bg-surface-50"}`}>
+            <FolderOpen size={28} className={`mx-auto mb-2 ${dragOver ? "text-green-600" : "text-ink-300"}`} />
             <p className="text-sm text-ink-400">Glissez-déposez vos fichiers PDF ici</p>
           </div>
 
@@ -119,7 +119,7 @@ export default function BtDocumentsPage() {
                     </div>
                     <div className="flex items-center gap-2">
                       <button onClick={() => handleDownload(doc)}
-                        className="p-1.5 text-ink-400 hover:text-[green-600] hover:bg-green-50 rounded-lg transition-colors">
+                        className="p-1.5 text-ink-400 hover:text-green-600 hover:bg-green-50 rounded-lg transition-colors">
                         <Download size={14} />
                       </button>
                       <button onClick={() => deleteMut.mutate(doc.id)}

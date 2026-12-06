@@ -49,7 +49,7 @@ function CellInput({ value, onChange, isTravauxA = false, warn = false }) {
         onChange={e => onChange(e.target.value)}
         className={`w-40 text-right rounded-lg px-2 py-1 text-sm focus:outline-none focus:ring-2 focus:ring-blue-300 bg-[#EBF5FF] tabular-nums
           ${warn ? "border border-amber-400 text-amber-700 focus:ring-amber-300" : "border border-blue-300"}
-          ${isTravauxA ? "font-semibold text-[green-600]" : ""}`}
+          ${isTravauxA ? "font-semibold text-green-600" : ""}`}
       />
     </div>
   );
@@ -386,7 +386,7 @@ export default function DecompteLineTable({
                   <td className="px-4 py-2.5">
                     <span className={`inline-flex items-center justify-center w-7 h-7 rounded-md text-xs font-bold ${
                       isInfoSigne  ? "bg-blue-50 text-blue-600 border border-blue-100" :
-                      isTravaux   ? "bg-[green-600] text-white" :
+                      isTravaux   ? "bg-green-600 text-white" :
                       isCession   ? "bg-green-100 text-green-700 border border-green-200" :
                       isAutoPaste ? "bg-amber-50 text-amber-600 border border-amber-100" :
                       "bg-line-100 text-ink-500 border border-line-200"
@@ -399,7 +399,7 @@ export default function DecompteLineTable({
                       {isInfoSigne ? (
                         <span className="text-xs px-1.5 py-0.5 rounded bg-blue-50 text-blue-600 border border-blue-100 font-medium">info</span>
                       ) : (
-                        <span className={`font-medium w-4 text-center text-xs ${row.signe === "+" ? "text-[green-600]" : row.signe === "-" ? "text-red-600" : "text-ink-400"}`}>
+                        <span className={`font-medium w-4 text-center text-xs ${row.signe === "+" ? "text-green-600" : row.signe === "-" ? "text-red-600" : "text-ink-400"}`}>
                           {row.signe === "+" ? "+" : row.signe === "-" ? "−" : ""}
                         </span>
                       )}
@@ -492,17 +492,17 @@ export default function DecompteLineTable({
 
         {/* ── Totaux ── */}
         <tfoot>
-          <tr className="border-t-2 border-[green-700] bg-[#0A9A4C]">
+          <tr className="border-t-2 border-green-700 bg-[#0A9A4C]">
             <td colSpan={3} className="px-4 py-3 text-sm font-semibold text-white/90">NET À RÉGLER (HT)</td>
             <td colSpan={2} className="px-4 py-3 text-right">
               <span className="text-xl font-bold text-white tabular-nums">{num(net)} FCFA</span>
             </td>
           </tr>
-          <tr className="bg-[green-600]">
+          <tr className="bg-green-600">
             <td colSpan={3} className="px-4 py-2 text-sm text-white/70 font-medium">TVA ({tauxTVA}%)</td>
             <td colSpan={2} className="px-4 py-2 text-right text-white/80 tabular-nums font-semibold">{num(tva)} FCFA</td>
           </tr>
-          <tr className="bg-[green-700]">
+          <tr className="bg-green-700">
             <td colSpan={3} className="px-4 py-3.5 text-base font-bold text-white tracking-wide">NET TTC À PAYER</td>
             <td colSpan={2} className="px-4 py-3.5 text-right">
               <span className="text-2xl font-bold text-white tabular-nums">{num(ttc)} FCFA</span>

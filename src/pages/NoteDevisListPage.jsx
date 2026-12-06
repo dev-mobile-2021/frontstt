@@ -143,7 +143,7 @@ export default function NoteDevisListPage() {
         subtitle="Factures générées depuis les états de cession validés"
         action={
           <button onClick={() => { setShowModal(true); setSelectedEcId(""); }}
-            className="relative inline-flex items-center gap-2 bg-[green-600] text-white px-5 py-2.5 rounded-lg text-sm font-medium hover:bg-[green-700] transition-colors">
+            className="relative inline-flex items-center gap-2 bg-green-600 text-white px-5 py-2.5 rounded-lg text-sm font-medium hover:bg-green-700 transition-colors">
             <Plus size={16} /> Nouvelle note de débit
             {nbPrets > 0 && (
               <span className="absolute -top-2 -right-2 inline-flex items-center justify-center w-5 h-5 text-[10px] font-bold bg-blue-500 text-white rounded-full">
@@ -185,7 +185,7 @@ export default function NoteDevisListPage() {
                   <TableCell>
                     <Link to={`/etats-cession/${n.etat_cession_id}`}
                       onClick={e => e.stopPropagation()}
-                      className="font-mono text-[green-600] hover:underline text-xs">
+                      className="font-mono text-green-600 hover:underline text-xs">
                       {n.etat_cession?.code ?? "—"}
                     </Link>
                   </TableCell>
@@ -249,7 +249,7 @@ export default function NoteDevisListPage() {
                     <Search size={13} className="absolute left-3 top-1/2 -translate-y-1/2 text-ink-400" />
                     <input type="text" placeholder="Rechercher…" value={ecCode}
                       onChange={e => { setEcCode(e.target.value); setSelectedEcId(""); }}
-                      className="w-full pl-8 pr-3 py-2 text-xs border border-line-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[green-600]/30 focus:border-[green-600]" />
+                      className="w-full pl-8 pr-3 py-2 text-xs border border-line-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-600/30 focus:border-green-600" />
                   </div>
                   <div className="flex gap-2">
                     <SearchSelect value={ecStatut} onChange={e => { setEcStatut(e.target.value); setSelectedEcId(""); }}
@@ -337,9 +337,9 @@ export default function NoteDevisListPage() {
                           <p className="text-[10px] text-ink-400 uppercase tracking-wide">Sous-traitant</p>
                           <p className="text-xs font-semibold text-ink-700 mt-0.5 truncate">{selectedEc.contrat?.soustraitant?.raison_sociale ?? "—"}</p>
                         </div>
-                        <div className="bg-[green-50] rounded-lg px-3 py-2">
-                          <p className="text-[10px] text-[green-600]/70 uppercase tracking-wide">Montant total</p>
-                          <p className="text-xs font-bold text-[green-600] mt-0.5">{fmtNum(Math.round(selectedEc.montant_total ?? 0))} FCFA</p>
+                        <div className="bg-green-50 rounded-lg px-3 py-2">
+                          <p className="text-[10px] text-green-600/70 uppercase tracking-wide">Montant total</p>
+                          <p className="text-xs font-bold text-green-600 mt-0.5">{fmtNum(Math.round(selectedEc.montant_total ?? 0))} FCFA</p>
                         </div>
                       </div>
                     </div>
@@ -388,7 +388,7 @@ export default function NoteDevisListPage() {
               </button>
               <button onClick={handleGenerer}
                 disabled={!selectedEcId || createMut.isPending}
-                className="px-6 py-2.5 rounded-lg bg-[green-600] text-white text-sm font-medium hover:bg-[green-700] transition-colors disabled:opacity-60 flex items-center gap-2">
+                className="px-6 py-2.5 rounded-lg bg-green-600 text-white text-sm font-medium hover:bg-green-700 transition-colors disabled:opacity-60 flex items-center gap-2">
                 {createMut.isPending && <Loader2 size={14} className="animate-spin" />}
                 {selectedEcId && selectedEc ? `Générer — ${selectedEc.code}` : "Générer la note de débit"}
               </button>

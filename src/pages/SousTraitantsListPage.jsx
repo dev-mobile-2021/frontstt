@@ -20,7 +20,7 @@ function CountLink({ n, to }) {
   if (!n) return <span className="text-ink-300">0</span>;
   return (
     <Link to={to} onClick={e => e.stopPropagation()}
-      className="inline-flex items-center justify-center min-w-[28px] px-2 py-0.5 rounded-full bg-[green-50] text-[green-700] text-sm font-semibold hover:bg-[#d4edd9] transition-colors">
+      className="inline-flex items-center justify-center min-w-[28px] px-2 py-0.5 rounded-full bg-green-50 text-green-700 text-sm font-semibold hover:bg-[#d4edd9] transition-colors">
       {n}
     </Link>
   );
@@ -81,7 +81,7 @@ export default function SousTraitantsListPage() {
         action={
           <button
             onClick={openModal}
-            className="inline-flex items-center gap-2 bg-[green-600] text-white px-5 py-2.5 rounded-lg text-sm font-medium hover:bg-[green-700] transition-colors"
+            className="inline-flex items-center gap-2 bg-green-600 text-white px-5 py-2.5 rounded-lg text-sm font-medium hover:bg-green-700 transition-colors"
           >
             <Plus size={16} /> Ajouter depuis Sage X3
           </button>
@@ -99,19 +99,19 @@ export default function SousTraitantsListPage() {
               placeholder="Raison sociale, NINEA, ville…"
               value={search}
               onChange={e => setSearch(e.target.value)}
-              className="w-full pl-9 pr-4 py-2 border border-line-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[green-600]/30 focus:border-[green-600]"
+              className="w-full pl-9 pr-4 py-2 border border-line-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-green-600/30 focus:border-green-600"
             />
           </div>
           <SearchSelect
             value={statut}
             onChange={e => { setStatut(e.target.value); setPage(1); }}
-            className="border border-line-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[green-600]/30"
+            className="border border-line-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-green-600/30"
           >
             <option value="">Tous les statuts</option>
             {STATUTS.map(s => <option key={s.value} value={s.value}>{s.label}</option>)}
           </SearchSelect>
           {hasFilter && (
-            <button onClick={reset} className="flex items-center gap-1 text-sm text-ink-500 hover:text-[green-600] transition-colors">
+            <button onClick={reset} className="flex items-center gap-1 text-sm text-ink-500 hover:text-green-600 transition-colors">
               <RotateCcw size={13} /> Réinitialiser
             </button>
           )}
@@ -162,7 +162,7 @@ export default function SousTraitantsListPage() {
                   <td className="px-4 py-3.5 text-right"><Montant v={stt.montant_realise} /></td>
                   <td className="px-4 py-3.5 text-right"><Montant v={stt.montant_a_realiser} color={stt.montant_a_realiser ? "text-blue-700" : undefined} /></td>
                   <td className="px-4 py-3.5 text-right"><Montant v={stt.nets_a_payer} /></td>
-                  <td className="px-4 py-3.5 text-right"><Montant v={stt.payes} color={stt.payes ? "text-[green-700]" : undefined} /></td>
+                  <td className="px-4 py-3.5 text-right"><Montant v={stt.payes} color={stt.payes ? "text-green-700" : undefined} /></td>
                   <td className="px-4 py-3.5 text-right"><Montant v={stt.restant_a_payer} color={stt.restant_a_payer ? "text-amber-700" : undefined} /></td>
                 </tr>
               ))}

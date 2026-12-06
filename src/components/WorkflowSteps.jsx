@@ -10,14 +10,14 @@ function StepIcon({ statut }) {
 }
 
 function stepCircleClass(statut) {
-  if (statut === "validé")     return "bg-[green-600] border-[green-600]";
+  if (statut === "validé")     return "bg-green-600 border-green-600";
   if (statut === "en attente") return "bg-yellow-50 border-yellow-400";
   if (statut === "rejeté")     return "bg-red-600 border-red-600";
   return "bg-line-100 border-line-200";
 }
 
 function connectorClass(statut) {
-  if (statut === "validé") return "bg-[green-600]";
+  if (statut === "validé") return "bg-green-600";
   return "bg-line-200";
 }
 
@@ -79,7 +79,7 @@ export default function WorkflowSteps({ steps, orientation = "horizontal" }) {
               <p className="text-xs font-semibold text-ink-900">{step.profil}</p>
               <p className="text-xs text-ink-500 leading-tight mt-0.5">{step.nom}</p>
               {step.date
-                ? <p className="text-xs text-[green-600] mt-0.5">{formatDate(step.date)}</p>
+                ? <p className="text-xs text-green-600 mt-0.5">{formatDate(step.date)}</p>
                 : step.statut === "en attente"
                   ? <p className="text-xs text-yellow-600 mt-0.5 font-medium">En attente</p>
                   : <p className="text-xs text-ink-400 mt-0.5">—</p>
@@ -91,7 +91,7 @@ export default function WorkflowSteps({ steps, orientation = "horizontal" }) {
           {i < steps.length - 1 && (
             <div className="flex items-center mt-5 mx-1 flex-shrink-0">
               <div className={`h-0.5 w-8 ${connectorClass(step.statut)}`} />
-              <ChevronRight className={`w-3.5 h-3.5 ${step.statut === "validé" ? "text-[green-600]" : "text-ink-300"}`} />
+              <ChevronRight className={`w-3.5 h-3.5 ${step.statut === "validé" ? "text-green-600" : "text-ink-300"}`} />
             </div>
           )}
         </div>

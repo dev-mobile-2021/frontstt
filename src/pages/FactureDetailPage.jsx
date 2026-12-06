@@ -67,7 +67,7 @@ export default function FactureDetailPage() {
     return (
       <div className="flex flex-col items-center justify-center py-24 text-ink-400">
         <p className="text-lg font-semibold">Facture introuvable</p>
-        <button onClick={() => navigate("/factures")} className="mt-4 text-sm text-[green-600] hover:underline">
+        <button onClick={() => navigate("/factures")} className="mt-4 text-sm text-green-600 hover:underline">
           Retour à la liste
         </button>
       </div>
@@ -112,7 +112,7 @@ export default function FactureDetailPage() {
     <div className="space-y-6">
       {/* Breadcrumb */}
       <div className="flex items-center gap-2 text-sm text-ink-500">
-        <button onClick={() => navigate("/factures")} className="hover:text-[green-600] flex items-center gap-1 transition-colors">
+        <button onClick={() => navigate("/factures")} className="hover:text-green-600 flex items-center gap-1 transition-colors">
           <ArrowLeft size={14} /> Factures
         </button>
         <ChevronRight size={14} />
@@ -147,7 +147,7 @@ export default function FactureDetailPage() {
         )}
         {f.contrat && (
           <InfoBlock icon={FileText} title="Contrat">
-            <Link to={`/contrats/${f.contrat_id}`} className="font-mono font-semibold text-[green-600] hover:underline">
+            <Link to={`/contrats/${f.contrat_id}`} className="font-mono font-semibold text-green-600 hover:underline">
               {f.contrat.code}
             </Link>
             {f.contrat.montant_actuel != null && (
@@ -158,7 +158,7 @@ export default function FactureDetailPage() {
         <InfoBlock title="Décompte concerné">
           {f.decompte ? (
             <>
-              <Link to={`/decomptes/${f.decompte_id}`} className="font-mono font-semibold text-[green-600] hover:underline">
+              <Link to={`/decomptes/${f.decompte_id}`} className="font-mono font-semibold text-green-600 hover:underline">
                 {f.decompte.code}
               </Link>
               {periode && <p className="text-xs text-ink-400 mt-0.5">{periode}</p>}
@@ -210,12 +210,12 @@ export default function FactureDetailPage() {
 
         {/* Payment / Annulation info */}
         {f.statut === "payee" && (
-          <div className="border-t border-[#b5ddc8] bg-[green-50] px-6 py-4 flex items-start gap-3">
-            <CheckCircle2 size={16} className="text-[green-600] mt-0.5 flex-shrink-0" />
-            <div className="text-sm text-[green-700]">
+          <div className="border-t border-[#b5ddc8] bg-green-50 px-6 py-4 flex items-start gap-3">
+            <CheckCircle2 size={16} className="text-green-600 mt-0.5 flex-shrink-0" />
+            <div className="text-sm text-green-700">
               <p>Facture payée le <strong>{fmtDate(f.date_paiement)}</strong></p>
               {f.reference_paiement && (
-                <p className="text-xs mt-0.5 font-mono text-[green-600]">référence {f.reference_paiement}</p>
+                <p className="text-xs mt-0.5 font-mono text-green-600">référence {f.reference_paiement}</p>
               )}
             </div>
           </div>
@@ -290,7 +290,7 @@ export default function FactureDetailPage() {
                 }
               }}
               disabled={statutMut.isPending}
-              className="px-4 py-2 bg-[green-600] hover:bg-[green-700] text-white rounded-lg text-sm font-medium transition-colors disabled:opacity-50 inline-flex items-center gap-2"
+              className="px-4 py-2 bg-green-600 hover:bg-green-700 text-white rounded-lg text-sm font-medium transition-colors disabled:opacity-50 inline-flex items-center gap-2"
             >
               {statutMut.isPending && <Loader2 size={14} className="animate-spin" />}
               Émettre la facture
@@ -300,7 +300,7 @@ export default function FactureDetailPage() {
           {f.statut === "emise" && !showPayDialog && !showAnnulDialog && (
             <div className="flex flex-wrap gap-3">
               <button onClick={() => setShowPayDialog(true)}
-                className="px-4 py-2 bg-[green-600] hover:bg-[green-700] text-white rounded-lg text-sm font-medium transition-colors">
+                className="px-4 py-2 bg-green-600 hover:bg-green-700 text-white rounded-lg text-sm font-medium transition-colors">
                 Marquer payée
               </button>
               <button onClick={() => setShowAnnulDialog(true)}
@@ -315,15 +315,15 @@ export default function FactureDetailPage() {
               <div className="min-w-[180px]">
                 <label className="text-xs font-medium text-ink-500 block mb-1">Date de paiement *</label>
                 <input type="date" value={datePaiement} onChange={e => setDatePaiement(e.target.value)}
-                  className="w-full border border-line-200 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-[green-600] focus:border-[green-600] outline-none" />
+                  className="w-full border border-line-200 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-green-600 focus:border-green-600 outline-none" />
               </div>
               <div className="flex-1 min-w-[200px]">
                 <label className="text-xs font-medium text-ink-500 block mb-1">Référence de paiement *</label>
                 <input autoFocus placeholder="Ex : VIR-2025-0042" value={refPaiement} onChange={e => setRefPaiement(e.target.value)}
-                  className="w-full border border-line-200 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-[green-600] focus:border-[green-600] outline-none" />
+                  className="w-full border border-line-200 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-green-600 focus:border-green-600 outline-none" />
               </div>
               <button onClick={handlePayer} disabled={!refPaiement.trim() || !datePaiement || statutMut.isPending}
-                className="px-4 py-2 bg-[green-600] hover:bg-[green-700] text-white rounded-lg text-sm font-medium disabled:opacity-50 inline-flex items-center gap-2">
+                className="px-4 py-2 bg-green-600 hover:bg-green-700 text-white rounded-lg text-sm font-medium disabled:opacity-50 inline-flex items-center gap-2">
                 {statutMut.isPending && <Loader2 size={14} className="animate-spin" />}
                 Confirmer
               </button>
