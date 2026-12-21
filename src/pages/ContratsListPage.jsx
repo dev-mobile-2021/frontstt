@@ -1,7 +1,7 @@
 import { useState, useEffect, Fragment } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import {
-  Search, RotateCcw, Plus, Eye, Loader2,
+  Search, RotateCcw, Plus, Eye, Loader2, X,
   FileText, FileSpreadsheet, ChevronDown, ChevronRight as ChevronRightIcon,
   Trash2, Archive, AlertTriangle, Pencil, FilePlus,
 } from "lucide-react";
@@ -416,99 +416,107 @@ export default function ContratsListPage() {
         </div>
       )}
 
-      {/* Modal création */}
-      <Dialog open={showModal} onOpenChange={setShowModal}>
-        <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
-          <DialogHeader>
-            <DialogTitle>Nouveau contrat</DialogTitle>
-          </DialogHeader>
-          <form onSubmit={handleSubmit}>
-            <DialogBody className="space-y-4">
-              <Field label="Chantier" required error={errors.chantier_id}>
-                <SearchSelect
-                  value={form.chantier_id}
-                  onChange={e => { set("chantier_id", e.target.value); set("soustraitant_id", ""); }}
-                  className={cn(SELECT_CLS, errors.chantier_id && "border-red-400")}
-                >
-                  <option value="">— Sélectionner un chantier —</option>
-                  {chantiers.map(c => <option key={c.id} value={c.id}>{c.designation} ({c.code})</option>)}
-                </SearchSelect>
-              </Field>
-
-              <Field label="Sous-traitant" required error={errors.soustraitant_id}>
-                <SousTraitantSelect
-                  chantierId={form.chantier_id}
-                  value={form.soustraitant_id}
-                  onChange={e => set("soustraitant_id", e.target.value)}
-                  className={cn(SELECT_CLS, errors.soustraitant_id && "border-red-400")}
-                />
-              </Field>
-
-              <Field label="Libellé" required error={errors.libelle}>
-                <Input
-                  value={form.libelle}
-                  onChange={e => set("libelle", e.target.value)}
-                  placeholder="Ex: Terrassement gros œuvre Bâtiment A"
-                  className={errors.libelle ? "border-red-400" : ""}
-                />
-              </Field>
-
-              <Field label="Objet du contrat" required error={errors.objet}>
-                <Input
-                  value={form.objet}
-                  onChange={e => set("objet", e.target.value)}
-                  placeholder="Description de la prestation"
-                  className={errors.objet ? "border-red-400" : ""}
-                />
-              </Field>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <Field label="Type de contrat">
-                  <SearchSelect value={form.type_contrat} onChange={e => set("type_contrat", e.target.value)} className={SELECT_CLS}>
-                    <option value="">— Type —</option>
-                    {TYPES.map(t => <option key={t.value} value={t.value}>{t.label}</option>)}
+      {/* Modal création — div classique (pas Radix) pour compatibilité SearchSelect portal */}
+      {showModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-ink-900/40 p-4" onClick={() => setShowModal(false)}>
+          <div
+            className="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-lg border border-line-200 bg-white shadow-popover"
+            onClick={e => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between border-b border-line-200 px-5 py-4">
+              <h2 className="text-sm font-semibold text-ink-900">Nouveau contrat</h2>
+              <button type="button" onClick={() => setShowModal(false)} className="rounded-md p-1 text-ink-500 transition-colors hover:bg-surface-50 hover:text-ink-900">
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+            <form onSubmit={handleSubmit}>
+              <div className="px-5 py-4 space-y-4">
+                <Field label="Chantier" required error={errors.chantier_id}>
+                  <SearchSelect
+                    value={form.chantier_id}
+                    onChange={e => { set("chantier_id", e.target.value); set("soustraitant_id", ""); }}
+                    className={cn(SELECT_CLS, errors.chantier_id && "border-red-400")}
+                  >
+                    <option value="">— Sélectionner un chantier —</option>
+                    {chantiers.map(c => <option key={c.id} value={c.id}>{c.designation} ({c.code})</option>)}
                   </SearchSelect>
                 </Field>
-                <div />
-                <Field label="Date de début">
-                  <Input type="date" value={form.date_debut} onChange={e => set("date_debut", e.target.value)} />
-                </Field>
-                <Field label="Date de fin prévue">
-                  <Input type="date" value={form.date_fin_prevue} onChange={e => set("date_fin_prevue", e.target.value)} />
-                </Field>
-              </div>
 
-              <div className="border-t border-line-200 pt-4">
-                <p className="mb-3 text-[11px] font-semibold uppercase tracking-wide text-ink-500">Conditions financières</p>
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-                  <Field label="Retenue de garantie (%)">
-                    <Input type="number" step="0.01" min="0" value={form.taux_rg} onChange={e => set("taux_rg", e.target.value)} />
+                <Field label="Sous-traitant" required error={errors.soustraitant_id}>
+                  <SousTraitantSelect
+                    chantierId={form.chantier_id}
+                    value={form.soustraitant_id}
+                    onChange={e => set("soustraitant_id", e.target.value)}
+                    className={cn(SELECT_CLS, errors.soustraitant_id && "border-red-400")}
+                  />
+                </Field>
+
+                <Field label="Libellé" required error={errors.libelle}>
+                  <Input
+                    value={form.libelle}
+                    onChange={e => set("libelle", e.target.value)}
+                    placeholder="Ex: Terrassement gros œuvre Bâtiment A"
+                    className={errors.libelle ? "border-red-400" : ""}
+                  />
+                </Field>
+
+                <Field label="Objet du contrat" required error={errors.objet}>
+                  <Input
+                    value={form.objet}
+                    onChange={e => set("objet", e.target.value)}
+                    placeholder="Description de la prestation"
+                    className={errors.objet ? "border-red-400" : ""}
+                  />
+                </Field>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <Field label="Type de contrat">
+                    <SearchSelect value={form.type_contrat} onChange={e => set("type_contrat", e.target.value)} className={SELECT_CLS}>
+                      <option value="">— Type —</option>
+                      {TYPES.map(t => <option key={t.value} value={t.value}>{t.label}</option>)}
+                    </SearchSelect>
                   </Field>
-                  <Field label="TVA (%)">
-                    <Input type="number" step="0.01" min="0" value={form.taux_tva} onChange={e => set("taux_tva", e.target.value)} />
+                  <div />
+                  <Field label="Date de début">
+                    <Input type="date" value={form.date_debut} onChange={e => set("date_debut", e.target.value)} />
                   </Field>
-                  <Field label="Révision de prix (%)">
-                    <Input type="number" step="0.01" min="0" value={form.taux_revision_prix} onChange={e => set("taux_revision_prix", e.target.value)} placeholder="0" />
-                  </Field>
-                  <Field label="Avance démarrage (%)">
-                    <Input type="number" step="0.01" min="0" value={form.taux_avance} onChange={e => set("taux_avance", e.target.value)} />
-                  </Field>
-                  <Field label="Remb. avance / décompte (%)">
-                    <Input type="number" step="0.01" min="0" value={form.taux_remboursement_avance} onChange={e => set("taux_remboursement_avance", e.target.value)} />
+                  <Field label="Date de fin prévue">
+                    <Input type="date" value={form.date_fin_prevue} onChange={e => set("date_fin_prevue", e.target.value)} />
                   </Field>
                 </div>
+
+                <div className="border-t border-line-200 pt-4">
+                  <p className="mb-3 text-[11px] font-semibold uppercase tracking-wide text-ink-500">Conditions financières</p>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                    <Field label="Retenue de garantie (%)">
+                      <Input type="number" step="0.01" min="0" value={form.taux_rg} onChange={e => set("taux_rg", e.target.value)} />
+                    </Field>
+                    <Field label="TVA (%)">
+                      <Input type="number" step="0.01" min="0" value={form.taux_tva} onChange={e => set("taux_tva", e.target.value)} />
+                    </Field>
+                    <Field label="Révision de prix (%)">
+                      <Input type="number" step="0.01" min="0" value={form.taux_revision_prix} onChange={e => set("taux_revision_prix", e.target.value)} placeholder="0" />
+                    </Field>
+                    <Field label="Avance démarrage (%)">
+                      <Input type="number" step="0.01" min="0" value={form.taux_avance} onChange={e => set("taux_avance", e.target.value)} />
+                    </Field>
+                    <Field label="Remb. avance / décompte (%)">
+                      <Input type="number" step="0.01" min="0" value={form.taux_remboursement_avance} onChange={e => set("taux_remboursement_avance", e.target.value)} />
+                    </Field>
+                  </div>
+                </div>
               </div>
-            </DialogBody>
-            <DialogFooter>
-              <Button type="button" variant="secondary" onClick={() => setShowModal(false)}>Annuler</Button>
-              <Button type="submit" disabled={saveMut.isPending}>
-                {saveMut.isPending && <Loader2 className="h-4 w-4 animate-spin" />}
-                Créer
-              </Button>
-            </DialogFooter>
-          </form>
-        </DialogContent>
-      </Dialog>
+              <div className="flex items-center justify-end gap-2 border-t border-line-200 px-5 py-3">
+                <Button type="button" variant="secondary" onClick={() => setShowModal(false)}>Annuler</Button>
+                <Button type="submit" disabled={saveMut.isPending}>
+                  {saveMut.isPending && <Loader2 className="h-4 w-4 animate-spin" />}
+                  Créer
+                </Button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
 
       {/* Confirmation suppression */}
       <Dialog open={!!confirmDelete} onOpenChange={o => !o && setConfirmDelete(null)}>
