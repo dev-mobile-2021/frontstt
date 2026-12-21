@@ -14,6 +14,10 @@ export function DialogContent({ className, children, ...props }) {
           const target = e.detail?.originalEvent?.target ?? e.target;
           if (target?.closest?.("[data-search-select-panel]")) e.preventDefault();
         }}
+        onFocusOutside={(e) => {
+          const target = e.detail?.originalEvent?.target ?? e.target;
+          if (target?.closest?.("[data-search-select-panel]")) e.preventDefault();
+        }}
         className={cn(
           "dialog-content fixed left-1/2 top-1/2 z-50 w-full max-w-lg -translate-x-1/2 -translate-y-1/2 rounded-lg border border-line-200 bg-white shadow-popover focus:outline-none",
           className
