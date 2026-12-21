@@ -108,6 +108,20 @@ export default function SearchSelect({
     if (open) inputRef.current?.focus();
   }, [open]);
 
+  // Empêche Radix Dialog de fermer le modal quand on clique dans le panel (portal hors du DOM du dialog).
+  // Les React synthetic events ne suffisent pas pour les portails body-level : il faut un listener natif.
+  useEffect(() => {
+    if (!open || !panelRef.current) return;
+    const el = panelRef.current;
+    const stop = (e) => e.stopPropagation();
+    el.addEventListener("pointerdown", stop);
+    el.addEventListener("mousedown", stop);
+    return () => {
+      el.removeEventListener("pointerdown", stop);
+      el.removeEventListener("mousedown", stop);
+    };
+  }, [open, pos]);
+
   useEffect(() => {
     if (!open) return;
     function onDown(e) {
@@ -196,7 +210,6 @@ export default function SearchSelect({
           ref={panelRef}
           role="listbox"
           data-search-select-panel=""
-          onMouseDown={(e) => e.stopPropagation()}
           style={{ position: "fixed", left: pos.left, top: pos.top, bottom: pos.bottom, width: pos.width, zIndex: 10000 }}
           className="bg-white border border-line-200 rounded-lg shadow-xl overflow-hidden"
         >
