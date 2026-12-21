@@ -418,9 +418,10 @@ export default function ContratsListPage() {
 
       {/* Modal création — div classique (pas Radix) pour compatibilité SearchSelect portal */}
       {showModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-ink-900/40 p-4" onClick={() => setShowModal(false)}>
+        <div className="fixed inset-0 z-50 overflow-y-auto bg-ink-900/40" onClick={() => setShowModal(false)}>
+          <div className="flex min-h-full items-center justify-center p-4">
           <div
-            className="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-lg border border-line-200 bg-white shadow-popover"
+            className="relative w-full max-w-2xl rounded-lg border border-line-200 bg-white shadow-popover"
             onClick={e => e.stopPropagation()}
           >
             <div className="flex items-center justify-between border-b border-line-200 px-5 py-4">
@@ -514,6 +515,7 @@ export default function ContratsListPage() {
                 </Button>
               </div>
             </form>
+          </div>
           </div>
         </div>
       )}
