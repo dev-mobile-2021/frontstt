@@ -10,6 +10,9 @@ export function DialogContent({ className, children, ...props }) {
     <DialogPrimitive.Portal>
       <DialogPrimitive.Overlay className="dialog-overlay fixed inset-0 z-50 bg-ink-900/40" />
       <DialogPrimitive.Content
+        onPointerDownOutside={(e) => {
+          if (e.target?.closest?.("[data-search-select-panel]")) e.preventDefault();
+        }}
         className={cn(
           "dialog-content fixed left-1/2 top-1/2 z-50 w-full max-w-lg -translate-x-1/2 -translate-y-1/2 rounded-lg border border-line-200 bg-white shadow-popover focus:outline-none",
           className

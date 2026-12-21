@@ -195,6 +195,7 @@ export default function SearchSelect({
         <div
           ref={panelRef}
           role="listbox"
+          data-search-select-panel=""
           style={{ position: "fixed", left: pos.left, top: pos.top, bottom: pos.bottom, width: pos.width, zIndex: 10000 }}
           className="bg-white border border-line-200 rounded-lg shadow-xl overflow-hidden"
         >
