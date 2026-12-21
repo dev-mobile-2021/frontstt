@@ -1903,7 +1903,7 @@ function DqeTab({ contratId, contrat }) {
 
   // Circuit de validation DQE
   const { data: circuitData } = useContratCircuitConfig(contratId, "dqe");
-  const circuitEtapes = circuitData?.etapes ?? circuitData ?? [];
+  const circuitEtapes = Array.isArray(circuitData?.etapes) ? circuitData.etapes : Array.isArray(circuitData) ? circuitData : [];
 
   // Etat local pour le panneau de validation
   const [validObs, setValidObs] = useState("");
