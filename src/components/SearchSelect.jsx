@@ -210,7 +210,7 @@ export default function SearchSelect({
           ref={panelRef}
           role="listbox"
           data-search-select-panel=""
-          style={{ position: "fixed", left: pos.left, top: pos.top, bottom: pos.bottom, width: pos.width, zIndex: 10000 }}
+          style={{ position: "fixed", left: pos.left, top: pos.top, bottom: pos.bottom, width: pos.width, zIndex: 10000, pointerEvents: "auto" }}
           className="bg-white border border-line-200 rounded-lg shadow-xl overflow-hidden"
         >
           <div className="relative border-b border-line-100">
