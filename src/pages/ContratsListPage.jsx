@@ -418,20 +418,20 @@ export default function ContratsListPage() {
 
       {/* Modal création — div classique (pas Radix) pour compatibilité SearchSelect portal */}
       {showModal && (
-        <div className="fixed inset-0 z-50 overflow-y-auto bg-ink-900/40" onClick={() => setShowModal(false)}>
-          <div className="flex min-h-full items-start justify-center px-4 py-8">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-ink-900/40 p-4" onClick={() => setShowModal(false)}>
           <div
-            className="relative w-full max-w-2xl rounded-lg border border-line-200 bg-white shadow-popover"
+            className="relative flex flex-col w-full max-w-2xl rounded-lg border border-line-200 bg-white shadow-popover"
+            style={{ maxHeight: "calc(100vh - 2rem)" }}
             onClick={e => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between border-b border-line-200 px-5 py-4">
+            <div className="flex-shrink-0 flex items-center justify-between border-b border-line-200 px-5 py-4">
               <h2 className="text-sm font-semibold text-ink-900">Nouveau contrat</h2>
               <button type="button" onClick={() => setShowModal(false)} className="rounded-md p-1 text-ink-500 transition-colors hover:bg-surface-50 hover:text-ink-900">
                 <X className="h-4 w-4" />
               </button>
             </div>
-            <form onSubmit={handleSubmit}>
-              <div className="px-5 py-4 space-y-4">
+            <form onSubmit={handleSubmit} className="flex flex-col flex-1 min-h-0">
+              <div className="flex-1 overflow-y-auto px-5 py-4 space-y-4">
                 <Field label="Chantier" required error={errors.chantier_id}>
                   <SearchSelect
                     value={form.chantier_id}
@@ -507,7 +507,7 @@ export default function ContratsListPage() {
                   </div>
                 </div>
               </div>
-              <div className="flex items-center justify-end gap-2 border-t border-line-200 px-5 py-3">
+              <div className="flex-shrink-0 flex items-center justify-end gap-2 border-t border-line-200 px-5 py-3">
                 <Button type="button" variant="secondary" onClick={() => setShowModal(false)}>Annuler</Button>
                 <Button type="submit" disabled={saveMut.isPending}>
                   {saveMut.isPending && <Loader2 className="h-4 w-4 animate-spin" />}
@@ -515,7 +515,6 @@ export default function ContratsListPage() {
                 </Button>
               </div>
             </form>
-          </div>
           </div>
         </div>
       )}
