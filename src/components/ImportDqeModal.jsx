@@ -168,9 +168,12 @@ function parseFormatX3(rows, headerRowIdx) {
     if (ra && dra && !it && !libellesRA[ra]) libellesRA[ra] = dra;
   }
 
-  const postesByNum  = {}; // "100" → poste obj
-  const rubriquesMap = {}; // "6A83" → rubrique obj
-  const rubriques    = [];
+  // Chaque poste est isolé PAR rubrique : un même numéro de poste (100) peut exister sous
+  // plusieurs rubriques (6A40, 6A63) avec des lignes différentes. On utilise une clé composée.
+  const posteDesignations = {}; // "100" → désignation (lue sur la ligne d'en-tête poste)
+  const postesByRubKey    = {}; // "6A40|100" → poste obj
+  const rubriquesMap      = {}; // "6A40" → rubrique obj
+  const rubriques         = [];
 
   for (let i = headerRowIdx + 1; i < rows.length; i++) {
     const row  = rows[i];
@@ -182,34 +185,35 @@ function parseFormatX3(rows, headerRowIdx) {
     if (!item && !des) continue;
 
     if (item && /^\d+$/.test(item) && des && !ra) {
-      // Ligne poste : item = "100", RA vide
-      postesByNum[item] = { numero: item, designation: des, lignes: [] };
+      // Ligne poste : item = "100", RA vide → on mémorise juste la désignation
+      posteDesignations[item] = des;
     } else if (item && /^\d+-\d+/.test(item) && des) {
       // Ligne DQE : item = "100-1"
       const posteNum = item.split("-")[0];
-
-      // Créer le poste s'il n'existe pas encore
-      if (!postesByNum[posteNum]) {
-        postesByNum[posteNum] = { numero: posteNum, designation: `Poste ${posteNum}`, lignes: [] };
-      }
+      const raKey    = ra || "__default__";
+      const posteKey = raKey + "|" + posteNum;
 
       // Créer/récupérer la rubrique via le code RA
-      const raKey = ra || "__default__";
       if (!rubriquesMap[raKey]) {
         const rub = { code: null, code_x3: ra || null, designation: dra || libellesRA[ra] || ra || "Rubrique", postes: [] };
         rubriquesMap[raKey] = rub;
         rubriques.push(rub);
       }
-
-      // Rattacher le poste à la rubrique s'il n'est pas encore dedans
       const rub = rubriquesMap[raKey];
-      if (!rub.postes.includes(postesByNum[posteNum])) {
-        rub.postes.push(postesByNum[posteNum]);
+
+      // Créer le poste pour CETTE rubrique (objet distinct par (rubrique, poste))
+      if (!postesByRubKey[posteKey]) {
+        postesByRubKey[posteKey] = {
+          numero: posteNum,
+          designation: posteDesignations[posteNum] || `Poste ${posteNum}`,
+          lignes: [],
+        };
+        rub.postes.push(postesByRubKey[posteKey]);
       }
 
       const qte = toNum(row[colQte]);
       const pu  = toNum(row[colPU]);
-      postesByNum[posteNum].lignes.push({
+      postesByRubKey[posteKey].lignes.push({
         code_x3:         item,
         designation:     des,
         unite:           String(row[colU] ?? "").trim() || null,
