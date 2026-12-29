@@ -1207,13 +1207,14 @@ export default function AttachementDetailPage() {
   const isAssistantDACC = roleCode === "Assistant DACC";
 
   // Vue active selon rôle + statut
-  const isCTEditable = isCT && (att.statut === "Ouvert" || att.statut === "En cours" || att.statut === "Rejeté");
+  // Asst DACC saisit les attachements comme le CT (statuts Ouvert / En cours / Rejeté)
+  const isCTEditable = (isCT || isAssistantDACC) && (att.statut === "Ouvert" || att.statut === "En cours" || att.statut === "Rejeté");
   const isDTView     = isDT && (att.statut === "Soumis au DT" || att.statut === "En rapprochement");
   const isDTEditable = isDTView;
   const isDACCView   = isDACC && (att.statut === "Soumis au DACC" || att.statut === "Validé");
 
-  // Asst DACC : lecture seule sur tous les statuts sauf Ouvert/En cours
-  const isAsstDACCReadOnly = isAssistantDACC && !["Ouvert", "En cours"].includes(att.statut);
+  // Asst DACC : lecture seule sur les autres statuts (Soumis, Validé…)
+  const isAsstDACCReadOnly = isAssistantDACC && !["Ouvert", "En cours", "Rejeté"].includes(att.statut);
 
   // Accès global
   const canView = isCTEditable || isDTView || isDACCView || isAsstDACCReadOnly
