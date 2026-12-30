@@ -2821,6 +2821,7 @@ function DqeTab({ contratId, contrat }) {
       {showImportDqe && (
         <ImportDqeModal
           contratId={contratId}
+          dqeId={activeDqeId}
           onImported={() => {
             qc.invalidateQueries({ queryKey: ["dqe", activeDqeId] });
             qc.invalidateQueries({ queryKey: ["dqe-list", contratId] });

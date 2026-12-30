@@ -334,7 +334,7 @@ async function parseFichier(file) {
   return { rubriques: cleaned, stats };
 }
 
-export default function ImportDqeModal({ contratId, onImported, onClose }) {
+export default function ImportDqeModal({ contratId, dqeId, onImported, onClose }) {
   const inputRef = useRef(null);
   const [fichier, setFichier]   = useState(null);
   const [parsed, setParsed]     = useState(null);   // { rubriques, stats }
@@ -360,7 +360,7 @@ export default function ImportDqeModal({ contratId, onImported, onClose }) {
     try {
       const { data } = await import("../services/http").then((m) => m.default.post(
         `/contrat/${contratId}/dqe/import`,
-        { rubriques: parsed.rubriques, remplacer }
+        { rubriques: parsed.rubriques, remplacer, dqe_id: dqeId }
       ));
       setEtat("done");
       onImported?.(data);
