@@ -94,7 +94,9 @@ export function useValiderDqe(contratId, dqeId) {
     mutationFn: ({ profil_code, observations }) =>
       http.post(`/dqe/${dqeId}/valider`, { profil_code, observations }).then((r) => r.data),
     onSuccess: () => {
-      qc.invalidateQueries({ queryKey: ["dqe", dqeId] });
+      // Invalider tous les DQE du contrat : la validation d'un DQE avenant
+      // doit rafraîchir le DQE Actualisé (fusion dynamique)
+      qc.invalidateQueries({ queryKey: ["dqe"] });
       qc.invalidateQueries({ queryKey: ["dqe-list", contratId] });
     },
   });
