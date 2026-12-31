@@ -36,6 +36,8 @@ export function useValiderAvenant() {
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ["avenants"] });
       qc.invalidateQueries({ queryKey: ["contrat"] });
+      qc.invalidateQueries({ queryKey: ["dqe"] });
+      qc.invalidateQueries({ queryKey: ["dqe-list"] });
       invalidateContrats(qc);
     },
   });
@@ -48,6 +50,8 @@ export function useDeleteAvenant() {
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ["avenants"] });
       qc.invalidateQueries({ queryKey: ["contrat"] });
+      qc.invalidateQueries({ queryKey: ["dqe"] });
+      qc.invalidateQueries({ queryKey: ["dqe-list"] });
       invalidateContrats(qc);
     },
   });
