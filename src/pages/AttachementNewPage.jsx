@@ -90,30 +90,44 @@ export default function AttachementNewPage() {
     setLoading(true);
     try {
       const rubriques = dqeData?.data ?? [];
-      const lignesCSE = [];
+      // Regrouper les lignes par code item (DQE Actualisé fusionne base +
+      // avenants → une ligne peut apparaître N fois). On somme les quantités
+      // marché et montants, on garde le PU (identique entre sources).
+      const map = new Map();
       for (const rubrique of rubriques) {
         for (const poste of rubrique.postes ?? []) {
           for (const ligne of poste.lignes ?? []) {
-            lignesCSE.push({
-              id: `dqe-ligne-${ligne.id}`,
-              source: "DQE",
-              refDQE:             ligne.code ?? "",
-              refDQEX3:           ligne.code_x3 ?? "",
-              rubriqueCode:       rubrique.code ?? `R${rubrique.id}`,
-              rubriqueCodeX3:     rubrique.code_x3 ?? "",
-              rubriqueDesignation: rubrique.designation,
-              posteNumero:        poste.numero ?? "",
-              posteDesignation:   poste.designation,
-              designation:        ligne.designation,
-              unite:              ligne.unite ?? "",
-              quantitePrevueDQE:  parseFloat(ligne.quantite_prevue ?? 0),
-              prixUnitaireHT:     parseFloat(ligne.prix_unitaire ?? 0),
-              quantiteRealisee:   0,
-              montant:            0,
-            });
+            const key = (ligne.code_x3 || ligne.code || `L${ligne.id}`).trim();
+            const qte = parseFloat(ligne.quantite_prevue ?? 0);
+            const pu  = parseFloat(ligne.prix_unitaire ?? 0);
+            const existing = map.get(key);
+            if (existing) {
+              existing.quantitePrevueDQE += qte;
+              existing.montantMarche     += qte * pu;
+            } else {
+              map.set(key, {
+                id: `dqe-ligne-${ligne.id}`,
+                source: "DQE",
+                refDQE:              ligne.code ?? "",
+                refDQEX3:            ligne.code_x3 ?? "",
+                rubriqueCode:        rubrique.code ?? `R${rubrique.id}`,
+                rubriqueCodeX3:      rubrique.code_x3 ?? "",
+                rubriqueDesignation: rubrique.designation,
+                posteNumero:         poste.numero ?? "",
+                posteDesignation:    poste.designation,
+                designation:         ligne.designation,
+                unite:               ligne.unite ?? "",
+                quantitePrevueDQE:   qte,
+                prixUnitaireHT:      pu,
+                montantMarche:       qte * pu,
+                quantiteRealisee:    0,
+                montant:             0,
+              });
+            }
           }
         }
       }
+      const lignesCSE = Array.from(map.values());
       const contrat = contrats.find(c => String(c.id) === String(contratId));
       const nouveau = await addAttachement({
         contratId: String(contratId),
