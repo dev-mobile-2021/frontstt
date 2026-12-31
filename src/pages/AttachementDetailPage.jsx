@@ -1142,7 +1142,7 @@ function ZoneDocuments({ att, canEdit, updateAttachement }) {
           ref={uploadRef}
           type="file"
           accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png"
-          className="sr-only"
+          className="sr-only top-0 left-0"
           onChange={handleFileChange}
         />
         {showForm ? (
