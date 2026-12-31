@@ -235,10 +235,11 @@ export default function AttachementNewPage() {
         <div className="flex justify-end pt-2">
           <button
             onClick={handleCreer}
-            disabled={!contratId || !periodeDebut || !periodeFin || loading}
+            disabled={!contratId || !periodeDebut || !periodeFin || loading || (contratId && !dqeData)}
+            title={contratId && !dqeData ? "Chargement du DQE en cours…" : ""}
             className="inline-flex items-center gap-2 px-5 py-2.5 bg-green-600 text-white text-sm font-semibold rounded-xl hover:bg-green-700 disabled:opacity-40 transition-colors"
           >
-            {loading ? <><Loader2 size={14} className="animate-spin" /> Création…</> : "Créer le dossier"}
+            {loading ? <><Loader2 size={14} className="animate-spin" /> Création…</> : (contratId && !dqeData ? <><Loader2 size={14} className="animate-spin" /> Chargement DQE…</> : "Créer le dossier")}
           </button>
         </div>
       </div>
