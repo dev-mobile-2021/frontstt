@@ -2245,7 +2245,9 @@ function DqeTab({ contratId, contrat }) {
             </button>
             <button
               onClick={() => setShowImportDqe(true)}
-              className="inline-flex h-9 items-center gap-1.5 rounded-md border border-green-600 bg-white px-3 text-[13px] font-medium text-green-600 transition-colors hover:bg-green-50"
+              disabled={data?.dqe?.statut === "valide"}
+              title={data?.dqe?.statut === "valide" ? "DQE validé — dévalidez avant de réimporter" : ""}
+              className="inline-flex h-9 items-center gap-1.5 rounded-md border border-green-600 bg-white px-3 text-[13px] font-medium text-green-600 transition-colors hover:bg-green-50 disabled:cursor-not-allowed disabled:border-line-200 disabled:text-ink-400 disabled:hover:bg-white"
             >
               <Upload className="h-3.5 w-3.5" /> Importer
             </button>
