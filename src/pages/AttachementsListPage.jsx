@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
-import { Plus, Paperclip, Search } from "lucide-react";
+import { Plus, Paperclip, Search, Trash2, AlertTriangle } from "lucide-react";
 import { useAttachements } from "../hooks/useAttachements";
+import { useToast } from "../context/ToastContext";
 import { fmtNum } from "../utils/formatters";
 
 const num = (v) => fmtNum(Math.round(v || 0));
@@ -27,9 +28,25 @@ const STATUT_ORDER = ["Soumis au DACC", "Soumis à l'Asst DACC", "Soumis au DT",
 
 export default function AttachementsListPage() {
   const navigate = useNavigate();
-  const { attachements } = useAttachements();
+  const { addToast } = useToast();
+  const { attachements, deleteAttachement } = useAttachements();
   const [search, setSearch] = useState("");
   const [filtrStatut, setFiltrStatut] = useState("Tous");
+  const [confirmDelete, setConfirmDelete] = useState(null);
+  const [deleting, setDeleting] = useState(false);
+
+  async function handleDelete(id) {
+    setDeleting(true);
+    try {
+      await deleteAttachement(id);
+      addToast("Attachement supprimé.", "success");
+      setConfirmDelete(null);
+    } catch (e) {
+      addToast(e?.response?.data?.message ?? "Erreur lors de la suppression.", "error");
+    } finally {
+      setDeleting(false);
+    }
+  }
 
   const filtered = attachements
     .filter(a => {
@@ -88,6 +105,7 @@ export default function AttachementsListPage() {
                 <th className="text-left px-4 py-3 font-semibold text-ink-500">Période</th>
                 <th className="text-center px-3 py-3 font-semibold text-ink-500">Statut</th>
                 <th className="text-right px-5 py-3 font-semibold text-ink-500">Montant final</th>
+                <th className="w-12 px-3 py-3"></th>
               </tr>
             </thead>
             <tbody className="divide-y divide-line-100">
@@ -114,11 +132,42 @@ export default function AttachementsListPage() {
                     <td className="px-5 py-3.5 text-right tabular-nums font-semibold text-green-600">
                       {a.montantFinal != null ? `${num(a.montantFinal)} FCFA` : <span className="text-ink-400 font-normal">—</span>}
                     </td>
+                    <td className="px-3 py-3.5 text-center">
+                      <button
+                        onClick={(e) => { e.stopPropagation(); setConfirmDelete(a); }}
+                        title="Supprimer l'attachement"
+                        className="text-ink-400 transition-colors hover:text-red-600"
+                      >
+                        <Trash2 size={14} />
+                      </button>
+                    </td>
                   </tr>
                 );
               })}
             </tbody>
           </table>
+        </div>
+      )}
+
+      {confirmDelete && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-ink-900/40 p-4" onClick={() => !deleting && setConfirmDelete(null)}>
+          <div className="w-full max-w-md rounded-lg border border-line-200 bg-white shadow-popover" onClick={e => e.stopPropagation()}>
+            <div className="flex items-start gap-3 border-b border-line-200 px-5 py-4">
+              <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-amber-500" />
+              <div>
+                <h3 className="text-sm font-semibold text-ink-900">Supprimer l'attachement</h3>
+                <p className="mt-1 text-[13px] text-ink-700">
+                  Cette action est irréversible. L'attachement <strong>{confirmDelete.code}</strong> sera définitivement supprimé. Confirmer ?
+                </p>
+              </div>
+            </div>
+            <div className="flex justify-end gap-2 px-5 py-3">
+              <button onClick={() => setConfirmDelete(null)} disabled={deleting} className="h-8 rounded-md border border-line-200 px-3 text-[13px] font-medium text-ink-700 hover:bg-surface-50 disabled:opacity-40">Annuler</button>
+              <button onClick={() => handleDelete(confirmDelete.id)} disabled={deleting} className="h-8 rounded-md bg-red-600 px-3 text-[13px] font-medium text-white hover:bg-red-700 disabled:opacity-40">
+                {deleting ? "Suppression…" : "Supprimer"}
+              </button>
+            </div>
+          </div>
         </div>
       )}
     </div>

@@ -87,6 +87,15 @@ export function useAttachements() {
     await refresh();
   }, [attachements, refresh]);
 
+  // ── Supprimer un attachement ─────────────────────────────────────────────
+  const deleteAttachement = useCallback(async (id) => {
+    const att = attachements.find(a => a.id === id);
+    if (!att) return;
+    await attachementService.delete(att.code);
+    setAttachements(prev => prev.filter(a => a.id !== id));
+    await refresh();
+  }, [attachements, refresh]);
+
   // ── Helpers ───────────────────────────────────────────────────────────────
   const getAttachementForPeriode = useCallback((contratId, periodeDebut, periodeFin) =>
     attachements.find(a =>
@@ -126,6 +135,7 @@ export function useAttachements() {
     soumettreAttachement,
     validerAttachement,
     rejeterAttachement,
+    deleteAttachement,
     getAttachementForPeriode,
     getAttachementForPeriodeRange,
     getAttachementsForContrat,
