@@ -1343,13 +1343,20 @@ function AvenantsTab({ contratId, isNew, montantInitial }) {
     }
   }
 
+  const [blocageMessage, setBlocageMessage] = useState(null);
   async function handleDelete(id) {
     try {
       await deleteMut.mutateAsync(id);
       addToast("Avenant supprimé.", "success");
       setConfirmDelete(null);
     } catch (err) {
-      addToast(err.response?.data?.errors?.[0] ?? "Erreur.", "error");
+      const data = err.response?.data;
+      if (data?.blocage === "references_existantes") {
+        setBlocageMessage(data.message);
+        setConfirmDelete(null);
+      } else {
+        addToast(data?.message ?? data?.errors?.[0] ?? "Erreur.", "error");
+      }
     }
   }
 
@@ -1464,11 +1471,32 @@ function AvenantsTab({ contratId, isNew, montantInitial }) {
       <ConfirmModal
         open={!!confirmDelete}
         title="Supprimer l'avenant"
-        message="Cette action est irréversible. L'avenant sera définitivement supprimé. Confirmer ?"
+        message={
+          avenants.find(a => a.id === confirmDelete)?.statut === "valide"
+            ? "Cet avenant est VALIDÉ. Le supprimer retirera son montant du contrat, supprimera son DQE avenant et recalculera le DQE Actualisé. La suppression sera refusée si des attachements ou décomptes existent déjà pour ce contrat. Confirmer ?"
+            : "Cette action est irréversible. L'avenant sera définitivement supprimé. Confirmer ?"
+        }
         confirmLabel="Supprimer"
-        onConfirm={() => { handleDelete(confirmDelete); setConfirmDelete(null); }}
+        onConfirm={() => { handleDelete(confirmDelete); }}
         onCancel={() => setConfirmDelete(null)}
       />
+
+      {blocageMessage && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-ink-900/40 p-4" onClick={() => setBlocageMessage(null)}>
+          <div className="w-full max-w-md rounded-lg border border-line-200 bg-white shadow-popover" onClick={e => e.stopPropagation()}>
+            <div className="flex items-start gap-3 border-b border-line-200 px-5 py-4">
+              <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-amber-500" />
+              <div>
+                <h3 className="text-sm font-semibold text-ink-900">Suppression refusée</h3>
+                <p className="mt-1 text-[13px] text-ink-700">{blocageMessage}</p>
+              </div>
+            </div>
+            <div className="flex justify-end gap-2 px-5 py-3">
+              <button onClick={() => setBlocageMessage(null)} className="h-8 rounded-md border border-line-200 px-3 text-[13px] font-medium text-ink-700 hover:bg-surface-50">OK</button>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Modal overlay */}
       {showForm && (
