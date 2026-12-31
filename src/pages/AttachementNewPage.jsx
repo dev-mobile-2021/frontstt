@@ -4,7 +4,7 @@ import { ArrowLeft, Loader2 } from "lucide-react";
 import { useAttachements } from "../hooks/useAttachements";
 import { useChantiersList } from "../hooks/useChantiers";
 import { useContratsPaginated } from "../hooks/useContrats";
-import { useDqe } from "../hooks/useDqe";
+import { useDqe, useDqeList } from "../hooks/useDqe";
 import { useToast } from "../context/ToastContext";
 import SearchSelect from "../components/SearchSelect";
 
@@ -28,7 +28,11 @@ export default function AttachementNewPage() {
   const contrats = contratsData?.data ?? [];
 
   const contratIdInt = contratId ? parseInt(contratId, 10) : null;
-  const { data: dqeData } = useDqe(contratIdInt);
+  // Récupérer la liste des DQE du contrat et utiliser le DQE Actualisé
+  // (= DQE en vigueur = base + avenants dont le DQE avenant est validé)
+  const { data: dqeListData } = useDqeList(contratIdInt);
+  const dqeActualise = (dqeListData?.data ?? []).find(d => d.type === "actualise");
+  const { data: dqeData } = useDqe(dqeActualise?.id ?? null);
 
   // Suggestion de période quand on choisit un contrat
   useEffect(() => {
